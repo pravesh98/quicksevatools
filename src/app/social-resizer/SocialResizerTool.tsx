@@ -29,6 +29,8 @@ export function SocialResizerTool() {
         canvas.height = active.h;
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
 
         const scale = Math.max(active.w / img.width, active.h / img.height);
         const sw = active.w / scale;

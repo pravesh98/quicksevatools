@@ -40,9 +40,26 @@ export function ExamPhotoTool() {
         canvas.height = height;
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, width, height);
-        ctx.drawImage(img, 0, 0, width, height);
+
+        // Preserve aspect ratio: center-crop for photos, contain-fit for wide signatures
+        const isSignature = presetId === "ssc_sig";
+        if (isSignature) {
+          const scale = Math.min(width / img.width, height / img.height);
+          const dw = img.width * scale;
+          const dh = img.height * scale;
+          ctx.drawImage(img, (width - dw) / 2, (height - dh) / 2, dw, dh);
+        } else {
+          const scale = Math.max(width / img.width, height / img.height);
+          const sw = width / scale;
+          const sh = height / scale;
+          const sx = (img.width - sw) / 2;
+          const sy = (img.height - sh) / 2;
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, width, height);
+        }
 
         let low = 0.08;
         let high = 0.96;
