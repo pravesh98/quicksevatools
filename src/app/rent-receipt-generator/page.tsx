@@ -77,7 +77,7 @@ export default function RentReceiptPage() {
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
           Preparing investment proofs for HR or filing your income tax return? Create clean,
           print-ready monthly rent receipts with Indian Rupee amount-in-words and verify your exact
-          HRA tax exemption in seconds—without sharing your salary or PAN on any server.
+          HRA tax exemption in seconds.
         </p>
       </header>
 

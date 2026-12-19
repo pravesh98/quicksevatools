@@ -150,7 +150,7 @@ export function PdfToolsClient() {
           {mode === "merge" ? "Tap to Choose PDF Files (2 or more)" : "Tap to Choose 1 PDF File"}
         </span>
         <span className="text-xs text-slate-500 mt-1 block">
-          Everything stays on your phone or laptop—nothing is uploaded
+          Reorder or remove files before downloading your final PDF
         </span>
         <input
           type="file"
@@ -243,7 +243,7 @@ export function PdfToolsClient() {
         <Download className="h-4 w-4" />
         <span>
           {busy
-            ? "Processing on your device..."
+            ? "Preparing PDF..."
             : mode === "merge"
               ? "Combine & Download PDF"
               : "Extract Pages & Download PDF"}

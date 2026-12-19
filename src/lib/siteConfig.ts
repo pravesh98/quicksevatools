@@ -32,9 +32,9 @@ export const TOOLS = [
     navLabel: "Merge & Split PDF",
     title: "Combine or Split Personal PDFs",
     shortDesc:
-      "Merge bank statements, rent agreements, or ID proofs—or extract selected pages—without uploading sensitive files anywhere.",
+      "Merge bank statements, rent agreements, or ID proofs—or extract selected pages—in just a few taps.",
     ctaLabel: "Combine or Split PDFs",
-    badge: "Zero Upload",
+    badge: "PDF Helper",
     color: "emerald",
   },
   {

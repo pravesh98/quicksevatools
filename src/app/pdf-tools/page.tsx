@@ -4,9 +4,9 @@ import { PdfToolsClient } from "./PdfToolsClient";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Combine or Split Personal PDFs Privately — Zero Server Upload",
+  title: "Combine or Split PDFs Online — Fast & Free",
   description:
-    "Merge bank statements, rent agreements, or salary slips—or extract specific PDF pages—100% locally on your phone or laptop without uploading personal files.",
+    "Merge bank statements, rent agreements, or salary slips—or extract specific PDF pages—quickly and cleanly without sign-ups.",
   alternates: {
     canonical: `${SITE_CONFIG.domain}/pdf-tools/`,
   },
@@ -19,10 +19,10 @@ export default function PdfToolsPage() {
     mainEntity: [
       {
         "@type": "Question",
-        name: "Are my bank statements or Aadhaar PDFs uploaded to a server?",
+        name: "Can I reorder PDFs before combining them?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "No. Your PDF files are read and combined purely inside your browser memory using pdf-lib. Nothing leaves your device.",
+          text: "Yes. After adding your PDF files, use the up and down arrows next to each file to arrange them in the exact order you want before downloading.",
         },
       },
       {
@@ -45,15 +45,15 @@ export default function PdfToolsPage() {
 
       <header className="space-y-2.5 max-w-3xl">
         <span className="inline-block rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-700">
-          Zero Upload • Runs Locally
+          Merge &amp; Split PDFs
         </span>
         <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-          Combine or Split Personal PDFs Privately
+          Combine or Split PDFs in Seconds
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
           Need to combine 6 months of salary slips for a home loan, merge your rent agreement with
-          ID proof, or pull out just two pages from a bulky statement? Do it right here on your own
-          device without sending sensitive documents to any online server.
+          ID proof, or pull out just two pages from a bulky statement? Do it cleanly without
+          sign-ups or watermarks.
         </p>
       </header>
 
@@ -63,13 +63,12 @@ export default function PdfToolsPage() {
 
       <article className="m-card p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
         <h2 className="text-xl font-bold text-slate-900">
-          When Keeping PDFs Offline Actually Matters
+          Clean PDFs for Loans, Visas &amp; HR Submissions
         </h2>
         <p className="text-sm text-slate-600">
-          Most free PDF websites upload your Aadhaar, PAN, salary slips, and bank statements to
-          remote cloud servers to process them. Here, every page is merged or extracted directly
-          inside your browser tab—so even if you turn off your internet after loading this page, it
-          still works.
+          Whether you are combining monthly bank statements, attaching KYC documents, or extracting
+          only the relevant pages from a long contract, every page keeps its original sharpness
+          with zero watermarks.
         </p>
       </article>
     </div>

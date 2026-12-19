@@ -153,7 +153,7 @@ export function ExamPhotoTool() {
           Tap to Upload Photo or Signature (JPG / PNG)
         </span>
         <span className="text-xs text-slate-500 mt-1 block">
-          Resized to {width}×{height}px and compressed under {targetKb} KB on your device
+          Resized to {width}×{height}px and compressed under {targetKb} KB
         </span>
         <input
           type="file"

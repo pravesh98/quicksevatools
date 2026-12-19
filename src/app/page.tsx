@@ -24,7 +24,7 @@ export default function HomePage() {
       {/* Human-Centric Hero */}
       <section className="text-center space-y-4 max-w-3xl mx-auto">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 border border-sky-200 px-3.5 py-1 text-xs font-semibold text-sky-700">
-          Made for Everyday Indian Workflows • Works Offline on Your Phone
+          Made for Everyday Indian Workflows • Free &amp; Instant
         </span>
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
           Everyday Paperwork &amp; Photo Tasks,{" "}
@@ -33,7 +33,7 @@ export default function HomePage() {
         <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
           Whether you are submitting rent receipts to HR for HRA tax exemption, combining bank
           statements for a loan, resizing a UPSC/SSC exam photo, or formatting a LinkedIn post—get
-          it done cleanly right on your own device without sign-ups or file uploads.
+          it done cleanly without sign-ups or watermarks.
         </p>
       </section>
 
@@ -71,24 +71,24 @@ export default function HomePage() {
         })}
       </section>
 
-      {/* Why People Prefer On-Device Processing */}
+      {/* Why People Use QuickSevaTool */}
       <section className="m-card p-6 sm:p-8 space-y-6">
         <div className="max-w-2xl space-y-1.5">
           <h2 className="text-xl sm:text-2xl font-bold text-slate-900">
-            Why keep personal documents on your own phone?
+            Why people use {SITE_CONFIG.name}
           </h2>
           <p className="text-sm text-slate-600">
-            Salary details, landlord PAN numbers, Aadhaar PDFs, and passport photos shouldn&apos;t
-            sit on random third-party servers.
+            Built to get your paperwork and photo formatting done cleanly without clutter,
+            accounts, or watermarks.
           </p>
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           <div className="space-y-1.5">
             <Lock className="h-5 w-5 text-emerald-600" />
-            <h3 className="font-bold text-slate-900">100% Private on Your Device</h3>
+            <h3 className="font-bold text-slate-900">Clean &amp; Crisp Output</h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Every PDF, receipt, and image is generated right inside your browser memory. Nothing
-              is uploaded or stored.
+              Print-ready A4 rent receipts, lossless PDF merges, and sharp exam photos sized to
+              exact portal specifications.
             </p>
           </div>
           <div className="space-y-1.5">

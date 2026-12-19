@@ -46,7 +46,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-700">
             <ShieldCheck className="h-3.5 w-3.5" />
-            100% On-Device
+            Free &amp; Instant
           </span>
 
           <button
@@ -99,8 +99,8 @@ export function Footer() {
         <div className="space-y-2">
           <div className="font-bold text-slate-900 text-base">{SITE_CONFIG.name}</div>
           <p className="text-xs leading-relaxed text-slate-500">
-            Everyday Indian paperwork, tax, exam photo, and creator helpers — built to run
-            privately on your own phone or laptop without uploading personal files.
+            Simple, fast paperwork, tax, exam photo, and creator helpers built for everyday
+            Indian workflows.
           </p>
         </div>
 
@@ -128,7 +128,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-slate-100 py-4 text-center text-xs text-slate-400 px-4">
-        © {new Date().getFullYear()} {SITE_CONFIG.name}. Everything runs locally in your browser.
+        © {new Date().getFullYear()} {SITE_CONFIG.name}. Built for everyday Indian paperwork &amp; photo tasks.
       </div>
     </footer>
   );

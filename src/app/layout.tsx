@@ -14,11 +14,11 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_CONFIG.name}`,
   },
   description:
-    "100% free, private, browser-based tools for India: HRA Rent Receipt PDF Generator, PDF Merge & Split, UPSC/SSC/Passport Photo KB Resizer, and Reels/LinkedIn Image Resizer.",
+    "Free, fast online helpers for India: HRA Rent Receipt PDF Generator, PDF Merge & Split, UPSC/SSC/Passport Photo KB Resizer, and Reels/LinkedIn Image Resizer.",
   keywords: [
     "rent receipt generator india",
     "hra calculator",
-    "merge pdf online free no upload",
+    "merge pdf online free",
     "upsc photo resizer 20kb to 300kb",
     "ssc photo signature resizer",
     "passport photo size india",
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    title: `${SITE_CONFIG.name} — Free Private Browser Tools`,
+    title: `${SITE_CONFIG.name} — Free Everyday Paperwork & Photo Helpers`,
     description:
-      "Fast, private browser utilities for Rent Receipts, PDFs, Exam Photos, and Social Media resizing.",
+      "Fast, free helpers for Rent Receipts, HRA, PDFs, Exam Photos, and Social Media resizing.",
     siteName: SITE_CONFIG.name,
   },
   robots: {

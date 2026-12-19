@@ -93,7 +93,7 @@ export function SocialResizerTool() {
           Tap to Upload Photo ({active.w}×{active.h} px)
         </span>
         <span className="text-xs text-slate-500 mt-1 block">
-          Center-cropped cleanly on your device with zero quality loss
+          Center-cropped cleanly to exact platform dimensions
         </span>
         <input
           type="file"
