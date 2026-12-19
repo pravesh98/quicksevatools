@@ -2,7 +2,209 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --m-primary: #0284c7;
+  --m-primary-dark: #0369a1;
+  --m-teal: #00897b;
+  --m-border: #9e9e9e;
+  --m-bg: #f8fafc;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
-  background-color: #f8fafc;
+  background-color: var(--m-bg);
   color: #0f172a;
+  overflow-x: hidden;
+}
+
+/* ── Materialize CSS Inspired Form Controls (Mobile-First, Zero Tailwind Conflict) ── */
+.m-card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  border: 1px solid #e2e8f0;
+}
+
+.m-input-field {
+  position: relative;
+  margin-top: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.m-input-field input,
+.m-input-field textarea,
+.m-input-field select {
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1.5px solid #cbd5e1;
+  border-radius: 0;
+  outline: none;
+  min-height: 46px;
+  padding: 1.25rem 0.25rem 0.4rem 0.25rem;
+  font-size: 16px; /* Prevents iOS Safari auto-zoom on mobile */
+  color: #0f172a;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.m-input-field input:focus,
+.m-input-field textarea:focus,
+.m-input-field select:focus {
+  border-bottom: 2px solid var(--m-primary);
+  box-shadow: 0 1px 0 0 var(--m-primary);
+}
+
+.m-input-field label {
+  position: absolute;
+  top: 0;
+  left: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.m-input-field input:focus + label,
+.m-input-field textarea:focus + label,
+.m-input-field select:focus + label {
+  color: var(--m-primary);
+}
+
+.m-helper-text {
+  display: block;
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 0.25rem;
+  padding-left: 0.25rem;
+}
+
+/* Materialize-style Elevated Button */
+.m-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.65rem 1.35rem;
+  border-radius: 8px;
+  font-size: 0.925rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  background-color: var(--m-primary);
+  box-shadow: 0 2px 5px rgba(2, 132, 199, 0.28);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+  cursor: pointer;
+}
+
+.m-btn:hover:not(:disabled) {
+  background-color: var(--m-primary-dark);
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.35);
+}
+
+.m-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.m-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Materialize-style Choice Chips (Touch-friendly >= 44px) */
+.m-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border: 1.5px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #334155;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.m-chip.active {
+  background-color: #e0f2fe;
+  border-color: var(--m-primary);
+  color: #0369a1;
+}
+
+/* Materialize Switch */
+.m-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.m-switch-track {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 9999px;
+  background-color: #cbd5e1;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.m-switch-track.on {
+  background-color: #7dd3fc;
+}
+
+.m-switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.m-switch-track.on .m-switch-thumb {
+  transform: translateX(20px);
+  background-color: var(--m-primary);
+}
+
+/* Materialize Range Slider */
+.m-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  outline: none;
+}
+
+.m-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--m-primary);
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(2, 132, 199, 0.35);
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
 }

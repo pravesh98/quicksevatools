@@ -12,7 +12,6 @@ declare global {
 export function AdSlot({
   slotId,
   format = "auto",
-  label = "Advertisement",
   className = "",
 }: {
   slotId: string;
@@ -31,20 +30,13 @@ export function AdSlot({
     }
   }, [pubId, slotId]);
 
+  // Keep pages clean & SEO-first until AdSense Publisher ID is configured in siteConfig.ts
   if (!pubId) {
-    // Clean, unobtrusive placeholder until AdSense Publisher ID is added in siteConfig.ts
-    return (
-      <div
-        className={`rounded-xl border border-dashed border-slate-200 bg-slate-50/80 px-4 py-3 text-center text-[11px] text-slate-400 ${className}`}
-      >
-        {label} Slot (Configure <code className="text-slate-500">adsenseClientId</code> in{" "}
-        <code className="text-slate-500">src/lib/siteConfig.ts</code>)
-      </div>
-    );
+    return null;
   }
 
   return (
-    <div className={`overflow-hidden text-center ${className}`}>
+    <div className={`overflow-hidden text-center my-4 ${className}`}>
       <ins
         className="adsbygoogle"
         style={{ display: "block" }}

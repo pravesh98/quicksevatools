@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { PDFDocument } from "pdf-lib";
-import { FilePlus2, Scissors, Download, Trash2 } from "lucide-react";
+import { FilePlus2, Scissors, Download, Trash2, ArrowUp, ArrowDown, Upload } from "lucide-react";
 
 export function PdfToolsClient() {
   const [mode, setMode] = useState<"merge" | "split">("merge");
@@ -11,9 +11,30 @@ export function PdfToolsClient() {
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
 
+  const addFiles = (list: FileList | null) => {
+    if (!list) return;
+    const pdfs = Array.from(list).filter((f) => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf"));
+    if (pdfs.length === 0) {
+      setStatus("Please choose valid PDF files.");
+      return;
+    }
+    setFiles((prev) => (mode === "split" ? [pdfs[0]] : [...prev, ...pdfs]));
+    setStatus("");
+  };
+
+  const moveFile = (idx: number, dir: -1 | 1) => {
+    const nextIdx = idx + dir;
+    if (nextIdx < 0 || nextIdx >= files.length) return;
+    setFiles((prev) => {
+      const copy = [...prev];
+      [copy[idx], copy[nextIdx]] = [copy[nextIdx], copy[idx]];
+      return copy;
+    });
+  };
+
   const handleMerge = async () => {
     if (files.length < 2) {
-      setStatus("Please select at least 2 PDF files to merge.");
+      setStatus("Please add at least 2 PDF files to combine.");
       return;
     }
     setBusy(true);
@@ -31,12 +52,12 @@ export function PdfToolsClient() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "merged-quicksevatools.pdf";
+      a.download = "combined-document.pdf";
       a.click();
       URL.revokeObjectURL(url);
-      setStatus(`Merged ${files.length} PDFs (${merged.getPageCount()} pages total).`);
+      setStatus(`Done! Combined ${files.length} PDFs (${merged.getPageCount()} pages total).`);
     } catch (err) {
-      setStatus(`Error: ${err instanceof Error ? err.message : "Could not process PDF"}`);
+      setStatus(`Could not process PDF: ${err instanceof Error ? err.message : "Encrypted or invalid PDF"}`);
     } finally {
       setBusy(false);
     }
@@ -44,7 +65,7 @@ export function PdfToolsClient() {
 
   const handleSplit = async () => {
     if (files.length === 0) {
-      setStatus("Please select a PDF file.");
+      setStatus("Please select a PDF file first.");
       return;
     }
     setBusy(true);
@@ -69,7 +90,7 @@ export function PdfToolsClient() {
       }
 
       if (indices.size === 0) {
-        setStatus(`No valid pages found. Document has ${total} pages.`);
+        setStatus(`No matching pages found. Your PDF has ${total} page(s).`);
         setBusy(false);
         return;
       }
@@ -85,93 +106,155 @@ export function PdfToolsClient() {
       a.download = `extracted-${files[0].name}`;
       a.click();
       URL.revokeObjectURL(url);
-      setStatus(`Extracted ${indices.size} page(s) out of ${total}.`);
+      setStatus(`Done! Extracted ${indices.size} page(s) out of ${total}.`);
     } catch (err) {
-      setStatus(`Error: ${err instanceof Error ? err.message : "Could not split PDF"}`);
+      setStatus(`Could not split PDF: ${err instanceof Error ? err.message : "Encrypted or invalid PDF"}`);
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-6">
-      <div className="flex gap-2">
+    <div className="m-card p-5 sm:p-7 space-y-6">
+      {/* Mode Switcher */}
+      <div className="flex flex-wrap gap-2">
         <button
           type="button"
-          onClick={() => { setMode("merge"); setStatus(""); }}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold cursor-pointer ${
-            mode === "merge" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-700"
-          }`}
+          onClick={() => {
+            setMode("merge");
+            setStatus("");
+          }}
+          className={`m-chip gap-2 ${mode === "merge" ? "active" : ""}`}
         >
           <FilePlus2 className="h-4 w-4" />
-          Merge PDFs
+          <span>Combine Multiple PDFs</span>
         </button>
         <button
           type="button"
-          onClick={() => { setMode("split"); setStatus(""); }}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold cursor-pointer ${
-            mode === "split" ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-700"
-          }`}
+          onClick={() => {
+            setMode("split");
+            setStatus("");
+            setFiles((prev) => prev.slice(0, 1));
+          }}
+          className={`m-chip gap-2 ${mode === "split" ? "active" : ""}`}
         >
           <Scissors className="h-4 w-4" />
-          Split / Extract Pages
+          <span>Extract Specific Pages</span>
         </button>
       </div>
 
-      <label className="block rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center cursor-pointer hover:border-sky-400">
-        <span className="text-sm font-semibold text-slate-700 block">
-          {mode === "merge" ? "Click to select 2 or more PDF files" : "Click to select a PDF file"}
+      {/* Materialize-friendly Touch Upload Zone */}
+      <label className="block rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/80 p-6 sm:p-8 text-center cursor-pointer hover:border-sky-500 transition-colors">
+        <Upload className="h-7 w-7 text-sky-600 mx-auto mb-2" />
+        <span className="text-sm sm:text-base font-bold text-slate-800 block">
+          {mode === "merge" ? "Tap to Choose PDF Files (2 or more)" : "Tap to Choose 1 PDF File"}
         </span>
-        <span className="text-xs text-slate-500 mt-1 block">Processed 100% locally — zero server upload</span>
+        <span className="text-xs text-slate-500 mt-1 block">
+          Everything stays on your phone or laptop—nothing is uploaded
+        </span>
         <input
           type="file"
-          accept="application/pdf"
+          accept="application/pdf,.pdf"
           multiple={mode === "merge"}
-          onChange={(e) => setFiles(Array.from(e.target.files || []))}
+          onChange={(e) => addFiles(e.target.files)}
           className="hidden"
         />
       </label>
 
+      {/* Selected Files List */}
       {files.length > 0 && (
-        <ul className="space-y-2 text-sm">
-          {files.map((f, idx) => (
-            <li key={`${f.name}-${idx}`} className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2">
-              <span className="truncate font-medium text-slate-800">{f.name} ({Math.round(f.size / 1024)} KB)</span>
-              <button
-                type="button"
-                onClick={() => setFiles(files.filter((_, i) => i !== idx))}
-                className="text-slate-400 hover:text-rose-600 cursor-pointer"
+        <div className="space-y-2">
+          <div className="text-xs font-semibold text-slate-600">
+            Selected Files ({files.length})
+          </div>
+          <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
+            {files.map((f, idx) => (
+              <li
+                key={`${f.name}-${idx}`}
+                className="flex items-center justify-between gap-3 px-3.5 py-3 text-xs sm:text-sm"
               >
-                <Trash2 className="h-4 w-4" />
-              </button>
-            </li>
-          ))}
-        </ul>
+                <div className="min-w-0">
+                  <div className="font-semibold text-slate-800 truncate">{f.name}</div>
+                  <div className="text-[11px] text-slate-400">
+                    {(f.size / 1024).toFixed(0)} KB
+                  </div>
+                </div>
+                <div className="flex items-center gap-1 shrink-0">
+                  {mode === "merge" && (
+                    <>
+                      <button
+                        type="button"
+                        aria-label="Move up"
+                        onClick={() => moveFile(idx, -1)}
+                        disabled={idx === 0}
+                        className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30"
+                      >
+                        <ArrowUp className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Move down"
+                        onClick={() => moveFile(idx, 1)}
+                        disabled={idx === files.length - 1}
+                        className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30"
+                      >
+                        <ArrowDown className="h-4 w-4" />
+                      </button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    aria-label="Remove file"
+                    onClick={() => setFiles((prev) => prev.filter((_, i) => i !== idx))}
+                    className="p-2 rounded-lg text-rose-500 hover:bg-rose-50"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
+      {/* Split Page Range Input (Materialize CSS) */}
       {mode === "split" && (
-        <label className="block space-y-1 text-sm max-w-xs">
-          <span className="text-xs font-semibold text-slate-600">Pages to Extract (e.g. 1-3, 5)</span>
-          <input
-            value={pageRange}
-            onChange={(e) => setPageRange(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2"
-          />
-        </label>
+        <div className="max-w-sm">
+          <div className="m-input-field">
+            <input
+              id="pageRange"
+              type="text"
+              value={pageRange}
+              onChange={(e) => setPageRange(e.target.value)}
+              placeholder="e.g. 1-3, 5"
+            />
+            <label htmlFor="pageRange">Pages to Keep (e.g. 1-3, 5)</label>
+            <span className="m-helper-text">Separate single pages or ranges with commas</span>
+          </div>
+        </div>
       )}
 
-      <div className="flex flex-wrap items-center gap-4">
-        <button
-          type="button"
-          disabled={busy || files.length === 0}
-          onClick={mode === "merge" ? handleMerge : handleSplit}
-          className="inline-flex items-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-700 disabled:opacity-50 px-5 py-2.5 text-sm font-semibold text-white cursor-pointer"
-        >
-          <Download className="h-4 w-4" />
-          <span>{busy ? "Processing..." : mode === "merge" ? "Merge & Download PDF" : "Extract & Download PDF"}</span>
-        </button>
-        {status && <span className="text-xs font-medium text-slate-600">{status}</span>}
-      </div>
+      <button
+        type="button"
+        disabled={busy}
+        onClick={mode === "merge" ? handleMerge : handleSplit}
+        className="m-btn w-full sm:w-auto"
+      >
+        <Download className="h-4 w-4" />
+        <span>
+          {busy
+            ? "Processing on your device..."
+            : mode === "merge"
+              ? "Combine & Download PDF"
+              : "Extract Pages & Download PDF"}
+        </span>
+      </button>
+
+      {status && (
+        <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs sm:text-sm font-medium text-slate-700">
+          {status}
+        </div>
+      )}
     </div>
   );
 }

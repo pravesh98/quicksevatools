@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Download } from "lucide-react";
+import { Download, Upload } from "lucide-react";
 
 const PRESETS = [
-  { id: "upsc", label: "UPSC Civil Services Photo", width: 550, height: 550, targetKb: 150 },
+  { id: "upsc", label: "UPSC Photo (550×550)", width: 550, height: 550, targetKb: 150 },
   { id: "ssc", label: "SSC Photo (3.5×4.5 cm)", width: 413, height: 531, targetKb: 45 },
-  { id: "ssc_sig", label: "SSC Signature", width: 472, height: 236, targetKb: 18 },
+  { id: "ssc_sig", label: "SSC Signature (<20 KB)", width: 472, height: 236, targetKb: 18 },
   { id: "passport", label: "Indian Passport (35×45 mm)", width: 413, height: 531, targetKb: 250 },
-  { id: "pan", label: "PAN Card (NSDL/UTIITSL)", width: 213, height: 213, targetKb: 45 },
+  { id: "pan", label: "PAN Card (NSDL / UTI)", width: 213, height: 213, targetKb: 45 },
 ];
 
 export function ExamPhotoTool() {
@@ -44,7 +44,6 @@ export function ExamPhotoTool() {
         ctx.fillRect(0, 0, width, height);
         ctx.drawImage(img, 0, 0, width, height);
 
-        // Binary search JPEG quality to hit <= targetKb
         let low = 0.08;
         let high = 0.96;
         let bestBlob: Blob | null = null;
@@ -78,57 +77,96 @@ export function ExamPhotoTool() {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-6">
-      <div className="flex flex-wrap gap-2">
-        {PRESETS.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            onClick={() => selectPreset(p.id)}
-            className={`rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer ${
-              presetId === p.id ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-            }`}
-          >
-            {p.label}
-          </button>
-        ))}
+    <div className="m-card p-5 sm:p-7 space-y-6">
+      <div className="space-y-2">
+        <div className="text-xs font-semibold text-slate-600">
+          Choose Exam or Document Preset
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {PRESETS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => selectPreset(p.id)}
+              className={`m-chip ${presetId === p.id ? "active" : ""}`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3 text-sm">
-        <label className="space-y-1">
-          <span className="text-xs font-semibold text-slate-600">Width (px)</span>
-          <input type="number" value={width} onChange={(e) => setWidth(Number(e.target.value) || 200)} className="w-full rounded-lg border border-slate-300 px-3 py-2" />
-        </label>
-        <label className="space-y-1">
-          <span className="text-xs font-semibold text-slate-600">Height (px)</span>
-          <input type="number" value={height} onChange={(e) => setHeight(Number(e.target.value) || 200)} className="w-full rounded-lg border border-slate-300 px-3 py-2" />
-        </label>
-        <label className="space-y-1">
-          <span className="text-xs font-semibold text-slate-600">Max File Size (KB)</span>
-          <input type="number" value={targetKb} onChange={(e) => setTargetKb(Number(e.target.value) || 20)} className="w-full rounded-lg border border-slate-300 px-3 py-2" />
-        </label>
+      {/* Materialize CSS Form Inputs */}
+      <div className="grid gap-x-5 gap-y-2 sm:grid-cols-3">
+        <div className="m-input-field">
+          <input
+            id="photoW"
+            type="number"
+            inputMode="numeric"
+            value={width}
+            onChange={(e) => setWidth(Number(e.target.value) || 200)}
+          />
+          <label htmlFor="photoW">Width (px)</label>
+        </div>
+        <div className="m-input-field">
+          <input
+            id="photoH"
+            type="number"
+            inputMode="numeric"
+            value={height}
+            onChange={(e) => setHeight(Number(e.target.value) || 200)}
+          />
+          <label htmlFor="photoH">Height (px)</label>
+        </div>
+        <div className="m-input-field">
+          <input
+            id="targetKb"
+            type="number"
+            inputMode="numeric"
+            value={targetKb}
+            onChange={(e) => setTargetKb(Number(e.target.value) || 20)}
+          />
+          <label htmlFor="targetKb">Maximum File Size (KB)</label>
+        </div>
       </div>
 
-      <label className="block rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center cursor-pointer hover:border-sky-400">
-        <span className="text-sm font-semibold text-slate-700 block">Upload Photo or Signature (JPG / PNG)</span>
-        <span className="text-xs text-slate-500 mt-1 block">Automatically resized &amp; compressed below {targetKb} KB in-browser</span>
-        <input type="file" accept="image/*" onChange={(e) => handleFile(e.target.files?.[0])} className="hidden" />
+      <label className="block rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/80 p-6 sm:p-8 text-center cursor-pointer hover:border-sky-500 transition-colors">
+        <Upload className="h-7 w-7 text-sky-600 mx-auto mb-2" />
+        <span className="text-sm sm:text-base font-bold text-slate-800 block">
+          Tap to Upload Photo or Signature (JPG / PNG)
+        </span>
+        <span className="text-xs text-slate-500 mt-1 block">
+          Resized to {width}×{height}px and compressed under {targetKb} KB on your device
+        </span>
+        <input
+          type="file"
+          accept="image/*"
+          onChange={(e) => handleFile(e.target.files?.[0])}
+          className="hidden"
+        />
       </label>
 
       {previewUrl && (
-        <div className="flex flex-col sm:flex-row items-center gap-6 rounded-xl border border-slate-200 p-4 bg-slate-50">
-          <img src={previewUrl} alt="Resized output" className="max-h-44 rounded-lg border border-slate-300 bg-white" />
-          <div className="space-y-3">
+        <div className="flex flex-col sm:flex-row items-center gap-6 rounded-2xl border border-slate-200 p-4 sm:p-5 bg-slate-50">
+          <img
+            src={previewUrl}
+            alt="Resized exam photo preview"
+            className="max-h-44 rounded-lg border border-slate-300 bg-white shadow-sm"
+          />
+          <div className="space-y-3 text-center sm:text-left w-full sm:w-auto">
             <div className="text-sm font-bold text-slate-900">
-              Output: {width}×{height}px • {resultSizeKb} KB
+              Ready: {width}×{height}px • {resultSizeKb} KB
             </div>
+            <p className="text-xs text-slate-600">
+              Compressed to JPG with a clean white background so government portals accept it.
+            </p>
             <a
               href={previewUrl}
-              download={`exam-photo-${presetId}-${resultSizeKb}kb.jpg`}
-              className="inline-flex items-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-700 px-5 py-2.5 text-sm font-semibold text-white"
+              download={`quickseva-${presetId}-${resultSizeKb}kb.jpg`}
+              className="m-btn w-full sm:w-auto"
             >
               <Download className="h-4 w-4" />
-              Download Resized JPG
+              <span>Download Photo ({resultSizeKb} KB)</span>
             </a>
           </div>
         </div>

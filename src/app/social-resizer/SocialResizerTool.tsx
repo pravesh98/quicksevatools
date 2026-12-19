@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Download } from "lucide-react";
+import { Download, Upload } from "lucide-react";
 
 const SOCIAL_PRESETS = [
   { id: "reels", label: "Instagram Reels / Story (9:16)", w: 1080, h: 1920 },
@@ -30,7 +30,6 @@ export function SocialResizerTool() {
         const ctx = canvas.getContext("2d");
         if (!ctx) return;
 
-        // Center-crop cover fit
         const scale = Math.max(active.w / img.width, active.h / img.height);
         const sw = active.w / scale;
         const sh = active.h / scale;
@@ -54,53 +53,72 @@ export function SocialResizerTool() {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-6">
-      <div className="flex flex-wrap gap-2">
-        {SOCIAL_PRESETS.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            onClick={() => setPresetId(p.id)}
-            className={`rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer ${
-              presetId === p.id ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-            }`}
-          >
-            {p.label}
-          </button>
-        ))}
+    <div className="m-card p-5 sm:p-7 space-y-6">
+      <div className="space-y-2">
+        <div className="text-xs font-semibold text-slate-600">Select Platform Format</div>
+        <div className="flex flex-wrap gap-2">
+          {SOCIAL_PRESETS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => setPresetId(p.id)}
+              className={`m-chip ${presetId === p.id ? "active" : ""}`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <label className="block max-w-xs space-y-1 text-sm">
-        <span className="text-xs font-semibold text-slate-600">JPEG Quality: {quality}%</span>
+      <div className="max-w-sm space-y-2">
+        <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
+          <span>Export Image Quality</span>
+          <span className="text-sky-700">{quality}%</span>
+        </div>
         <input
           type="range"
           min={50}
           max={100}
           value={quality}
           onChange={(e) => setQuality(Number(e.target.value))}
-          className="w-full"
+          className="m-range"
+        />
+      </div>
+
+      <label className="block rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/80 p-6 sm:p-8 text-center cursor-pointer hover:border-sky-500 transition-colors">
+        <Upload className="h-7 w-7 text-sky-600 mx-auto mb-2" />
+        <span className="text-sm sm:text-base font-bold text-slate-800 block">
+          Tap to Upload Photo ({active.w}×{active.h} px)
+        </span>
+        <span className="text-xs text-slate-500 mt-1 block">
+          Center-cropped cleanly on your device with zero quality loss
+        </span>
+        <input
+          type="file"
+          accept="image/*"
+          onChange={(e) => handleFile(e.target.files?.[0])}
+          className="hidden"
         />
       </label>
 
-      <label className="block rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center cursor-pointer hover:border-sky-400">
-        <span className="text-sm font-semibold text-slate-700 block">Upload Image to Crop &amp; Resize ({active.w}×{active.h})</span>
-        <input type="file" accept="image/*" onChange={(e) => handleFile(e.target.files?.[0])} className="hidden" />
-      </label>
-
       {previewUrl && (
-        <div className="flex flex-col sm:flex-row items-center gap-6 rounded-xl border border-slate-200 p-4 bg-slate-50">
-          <img src={previewUrl} alt="Social output" className="max-h-52 rounded-lg border border-slate-300" />
-          <div className="space-y-3">
+        <div className="flex flex-col sm:flex-row items-center gap-6 rounded-2xl border border-slate-200 p-4 sm:p-5 bg-slate-50">
+          <img
+            src={previewUrl}
+            alt="Formatted social post preview"
+            className="max-h-56 rounded-lg border border-slate-300 shadow-sm"
+          />
+          <div className="space-y-3 text-center sm:text-left w-full sm:w-auto">
             <div className="text-sm font-bold text-slate-900">
-              {active.w}×{active.h}px • {sizeKb} KB
+              {active.w}×{active.h} px • {sizeKb} KB
             </div>
             <a
               href={previewUrl}
               download={`quickseva-${active.id}-${active.w}x${active.h}.jpg`}
-              className="inline-flex items-center gap-2 rounded-xl bg-sky-600 hover:bg-sky-700 px-5 py-2.5 text-sm font-semibold text-white"
+              className="m-btn w-full sm:w-auto"
             >
               <Download className="h-4 w-4" />
-              Download Cropped Image
+              <span>Download Cropped Image</span>
             </a>
           </div>
         </div>
