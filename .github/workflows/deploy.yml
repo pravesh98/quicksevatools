@@ -30,7 +30,7 @@ jobs:
       - name: Static Export Build
         env:
           GITHUB_PAGES: "true"
-          CUSTOM_DOMAIN: "true"
+          CUSTOM_DOMAIN: "false"
         run: npm run build
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

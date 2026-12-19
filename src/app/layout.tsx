@@ -31,6 +31,16 @@ export const metadata: Metadata = {
       "Fast, free helpers for Rent Receipts, HRA, PDFs, Exam Photos, and Social Media resizing.",
     siteName: SITE_CONFIG.name,
   },
+  twitter: {
+    card: "summary",
+    title: `${SITE_CONFIG.name} — Free Rent Receipt, HRA, PDF & Photo Helpers`,
+    description:
+      "Fast, free online helpers for India: Rent Receipts, HRA Calculator, PDF Merge/Split/Compress, Exam Photos & Social Sizing.",
+  },
+  icons: {
+    icon: "icon.svg",
+  },
+  manifest: "manifest.webmanifest",
   robots: {
     index: true,
     follow: true,

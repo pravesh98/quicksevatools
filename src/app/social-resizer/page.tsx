@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
+import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { SocialResizerTool } from "./SocialResizerTool";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
@@ -41,6 +42,11 @@ export default function SocialResizerPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
+      <SeoJsonLd
+        name="Reels, LinkedIn & YouTube Image Sizing"
+        description="Frame photos cleanly for Instagram Reels 9:16, LinkedIn 4:5 portrait posts, Square 1:1 carousels, or YouTube 16:9 thumbnails."
+        path="/social-resizer/"
       />
 
       <header className="space-y-2.5 max-w-3xl">

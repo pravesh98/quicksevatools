@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
+import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { RentReceiptTool } from "./RentReceiptTool";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
@@ -65,6 +66,12 @@ export default function RentReceiptPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
+      <SeoJsonLd
+        name="Rent Receipt Generator & HRA Calculator"
+        description="Create monthly or quarterly HRA rent receipt PDFs and calculate HRA tax exemption under Indian Income Tax Rule 2A."
+        path="/rent-receipt-generator/"
+        category="FinanceApplication"
       />
 
       <header className="space-y-2.5 max-w-3xl">

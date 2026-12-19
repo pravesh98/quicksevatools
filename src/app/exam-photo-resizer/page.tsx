@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
+import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { ExamPhotoTool } from "./ExamPhotoTool";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
@@ -41,6 +42,11 @@ export default function ExamPhotoPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
+      <SeoJsonLd
+        name="Exam & Passport Photo Prep"
+        description="Resize and compress photos and signatures to exact KB limits for UPSC, SSC, Indian Passport, and PAN Card forms."
+        path="/exam-photo-resizer/"
       />
 
       <header className="space-y-2.5 max-w-3xl">

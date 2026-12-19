@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quicksevatool.com/sitemap.xml
+Sitemap: https://pravesh98.github.io/quicksevatools/sitemap.xml

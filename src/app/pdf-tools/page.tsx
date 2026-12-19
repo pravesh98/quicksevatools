@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
+import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { PdfToolsClient } from "./PdfToolsClient";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
@@ -41,6 +42,11 @@ export default function PdfToolsPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
+      <SeoJsonLd
+        name="Combine, Split & Compress PDFs"
+        description="Merge multiple PDFs, extract specific pages, or compress PDF size cleanly without sign-ups."
+        path="/pdf-tools/"
       />
 
       <header className="space-y-2.5 max-w-3xl">

@@ -1,0 +1,16 @@
+{
+  "name": "QuickSevaTool",
+  "short_name": "QuickSevaTool",
+  "description": "Free Indian Rent Receipt Generator, HRA Calculator, PDF Merge/Split/Compress, Exam Photo & Social Resizer.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

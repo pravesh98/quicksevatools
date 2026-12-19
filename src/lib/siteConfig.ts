@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   name: "QuickSevaTool",
   tagline: "Everyday Indian Paperwork, Tax & Photo Helpers — Free & Private",
-  domain: "https://quicksevatool.com",
+  domain: "https://pravesh98.github.io/quicksevatools",
   contactEmail: "reply@propernivas.in",
 
   // ── MONETIZATION: Paste your Google AdSense Publisher ID (ca-pub-...) ──────
