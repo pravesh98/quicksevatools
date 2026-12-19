@@ -2,7 +2,9 @@ export const SITE_CONFIG = {
   name: "QuickSevaTool",
   tagline: "Everyday Indian Paperwork, Tax & Photo Helpers — Free & Private",
   domain: "https://quicksevatool.com",
-  contactEmail: "reply@propernivas.in",
+  contactEmail: "support@quicksevatool.com",
+  // Optional: Paste a Formspree or Web3Forms endpoint to receive Contact Form submissions directly
+  contactFormEndpoint: "",
 
   // ── MONETIZATION: Paste your Google AdSense Publisher ID (ca-pub-...) ──────
   // Also update public/ads.txt with your publisher ID when approved.
