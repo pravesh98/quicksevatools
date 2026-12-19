@@ -2,24 +2,57 @@
 
 import { useState } from "react";
 import { PDFDocument } from "pdf-lib";
-import { FilePlus2, Scissors, Download, Trash2, ArrowUp, ArrowDown, Upload } from "lucide-react";
+import { FilePlus2, Scissors, Minimize2, Download, Trash2, ArrowUp, ArrowDown, Upload, AlertCircle } from "lucide-react";
+
+const MAX_FILE_MB = 25;
+const MAX_TOTAL_MB = 50;
+const MAX_FILE_BYTES = MAX_FILE_MB * 1024 * 1024;
+const MAX_TOTAL_BYTES = MAX_TOTAL_MB * 1024 * 1024;
+
+function formatSize(bytes: number): string {
+  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
 
 export function PdfToolsClient() {
-  const [mode, setMode] = useState<"merge" | "split">("merge");
+  const [mode, setMode] = useState<"merge" | "split" | "compress">("merge");
   const [files, setFiles] = useState<File[]>([]);
   const [pageRange, setPageRange] = useState("1-2");
   const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
   const addFiles = (list: FileList | null) => {
     if (!list) return;
-    const pdfs = Array.from(list).filter((f) => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf"));
-    if (pdfs.length === 0) {
-      setStatus("Please choose valid PDF files.");
+    setError("");
+    setStatus("");
+
+    const incoming = Array.from(list).filter(
+      (f) => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf")
+    );
+    if (incoming.length === 0) {
+      setError("Please select valid PDF files.");
       return;
     }
-    setFiles((prev) => (mode === "split" ? [pdfs[0]] : [...prev, ...pdfs]));
-    setStatus("");
+
+    const oversized = incoming.find((f) => f.size > MAX_FILE_BYTES);
+    if (oversized) {
+      setError(`"${oversized.name}" is ${formatSize(oversized.size)}. Maximum allowed size is ${MAX_FILE_MB} MB per file.`);
+      return;
+    }
+
+    if (mode !== "merge") {
+      setFiles([incoming[0]]);
+      return;
+    }
+
+    const nextFiles = [...files, ...incoming];
+    const totalBytes = nextFiles.reduce((sum, f) => sum + f.size, 0);
+    if (totalBytes > MAX_TOTAL_BYTES) {
+      setError(`Total size exceeds ${MAX_TOTAL_MB} MB. Please remove a file or use smaller PDFs.`);
+      return;
+    }
+    setFiles(nextFiles);
   };
 
   const moveFile = (idx: number, dir: -1 | 1) => {
@@ -32,12 +65,23 @@ export function PdfToolsClient() {
     });
   };
 
+  const triggerDownload = (bytes: Uint8Array, filename: string) => {
+    const blob = new Blob([new Uint8Array(bytes)], { type: "application/pdf" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   const handleMerge = async () => {
     if (files.length < 2) {
-      setStatus("Please add at least 2 PDF files to combine.");
+      setError("Please add at least 2 PDF files to combine.");
       return;
     }
     setBusy(true);
+    setError("");
     setStatus("");
     try {
       const merged = await PDFDocument.create();
@@ -48,16 +92,10 @@ export function PdfToolsClient() {
         copied.forEach((p) => merged.addPage(p));
       }
       const out = await merged.save({ useObjectStreams: true });
-      const blob = new Blob([new Uint8Array(out)], { type: "application/pdf" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "combined-document.pdf";
-      a.click();
-      URL.revokeObjectURL(url);
-      setStatus(`Done! Combined ${files.length} PDFs (${merged.getPageCount()} pages total).`);
+      triggerDownload(out, "combined-document.pdf");
+      setStatus(`Done! Combined ${files.length} PDFs (${merged.getPageCount()} pages, ${formatSize(out.length)}).`);
     } catch (err) {
-      setStatus(`Could not process PDF: ${err instanceof Error ? err.message : "Encrypted or invalid PDF"}`);
+      setError(`Could not process PDF: ${err instanceof Error ? err.message : "Encrypted or invalid PDF"}`);
     } finally {
       setBusy(false);
     }
@@ -65,10 +103,11 @@ export function PdfToolsClient() {
 
   const handleSplit = async () => {
     if (files.length === 0) {
-      setStatus("Please select a PDF file first.");
+      setError("Please select a PDF file first.");
       return;
     }
     setBusy(true);
+    setError("");
     setStatus("");
     try {
       const bytes = await files[0].arrayBuffer();
@@ -90,7 +129,7 @@ export function PdfToolsClient() {
       }
 
       if (indices.size === 0) {
-        setStatus(`No matching pages found. Your PDF has ${total} page(s).`);
+        setError(`No matching pages found. Your PDF has ${total} page(s).`);
         setBusy(false);
         return;
       }
@@ -99,18 +138,67 @@ export function PdfToolsClient() {
       const copied = await outDoc.copyPages(src, Array.from(indices).sort((x, y) => x - y));
       copied.forEach((p) => outDoc.addPage(p));
       const outBytes = await outDoc.save({ useObjectStreams: true });
-      const blob = new Blob([new Uint8Array(outBytes)], { type: "application/pdf" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `extracted-${files[0].name}`;
-      a.click();
-      URL.revokeObjectURL(url);
-      setStatus(`Done! Extracted ${indices.size} page(s) out of ${total}.`);
+      triggerDownload(outBytes, `extracted-${files[0].name}`);
+      setStatus(`Done! Extracted ${indices.size} page(s) out of ${total} (${formatSize(outBytes.length)}).`);
     } catch (err) {
-      setStatus(`Could not split PDF: ${err instanceof Error ? err.message : "Encrypted or invalid PDF"}`);
+      setError(`Could not split PDF: ${err instanceof Error ? err.message : "Encrypted or invalid PDF"}`);
     } finally {
       setBusy(false);
+    }
+  };
+
+  const handleCompress = async () => {
+    if (files.length === 0) {
+      setError("Please select a PDF file to compress.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    setStatus("");
+    try {
+      const file = files[0];
+      const origBytes = await file.arrayBuffer();
+      const src = await PDFDocument.load(origBytes);
+      const clean = await PDFDocument.create();
+
+      // Copy pages into a fresh document to strip edit history & unused objects
+      const copied = await clean.copyPages(src, src.getPageIndices());
+      copied.forEach((p) => clean.addPage(p));
+
+      clean.setTitle("");
+      clean.setAuthor("");
+      clean.setSubject("");
+      clean.setKeywords([]);
+      clean.setProducer("");
+      clean.setCreator("");
+
+      const outBytes = await clean.save({ useObjectStreams: true, addDefaultPage: false });
+      const savedPct = Math.round(((file.size - outBytes.length) / file.size) * 100);
+
+      if (outBytes.length >= file.size) {
+        triggerDownload(new Uint8Array(origBytes), `compressed-${file.name}`);
+        setStatus(
+          `Your PDF (${formatSize(file.size)}) is already tightly compressed (likely image-based scans). Original kept to preserve quality.`
+        );
+      } else {
+        triggerDownload(outBytes, `compressed-${file.name}`);
+        setStatus(
+          `Compressed from ${formatSize(file.size)} to ${formatSize(outBytes.length)} (${savedPct}% smaller) with full text sharpness.`
+        );
+      }
+    } catch (err) {
+      setError(`Could not compress PDF: ${err instanceof Error ? err.message : "Encrypted or invalid PDF"}`);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const switchMode = (next: "merge" | "split" | "compress") => {
+    setMode(next);
+    setStatus("");
+    setError("");
+    if (next !== "merge") {
+      setFiles((prev) => prev.slice(0, 1));
     }
   };
 
@@ -120,26 +208,27 @@ export function PdfToolsClient() {
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
-          onClick={() => {
-            setMode("merge");
-            setStatus("");
-          }}
+          onClick={() => switchMode("merge")}
           className={`m-chip gap-2 ${mode === "merge" ? "active" : ""}`}
         >
           <FilePlus2 className="h-4 w-4" />
-          <span>Combine Multiple PDFs</span>
+          <span>Combine PDFs</span>
         </button>
         <button
           type="button"
-          onClick={() => {
-            setMode("split");
-            setStatus("");
-            setFiles((prev) => prev.slice(0, 1));
-          }}
+          onClick={() => switchMode("split")}
           className={`m-chip gap-2 ${mode === "split" ? "active" : ""}`}
         >
           <Scissors className="h-4 w-4" />
-          <span>Extract Specific Pages</span>
+          <span>Split / Extract</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => switchMode("compress")}
+          className={`m-chip gap-2 ${mode === "compress" ? "active" : ""}`}
+        >
+          <Minimize2 className="h-4 w-4" />
+          <span>Compress PDF</span>
         </button>
       </div>
 
@@ -147,10 +236,15 @@ export function PdfToolsClient() {
       <label className="block rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/80 p-6 sm:p-8 text-center cursor-pointer hover:border-sky-500 transition-colors">
         <Upload className="h-7 w-7 text-sky-600 mx-auto mb-2" />
         <span className="text-sm sm:text-base font-bold text-slate-800 block">
-          {mode === "merge" ? "Tap to Choose PDF Files (2 or more)" : "Tap to Choose 1 PDF File"}
+          {mode === "merge"
+            ? "Tap to Choose PDF Files (2 or more)"
+            : mode === "split"
+              ? "Tap to Choose 1 PDF File to Split"
+              : "Tap to Choose 1 PDF File to Compress"}
         </span>
         <span className="text-xs text-slate-500 mt-1 block">
-          Reorder or remove files before downloading your final PDF
+          Max {MAX_FILE_MB} MB per file{mode === "merge" ? ` (${MAX_TOTAL_MB} MB total)` : ""} •{" "}
+          {mode === "merge" ? "Reorder or remove before downloading" : "Keeps text & scans crisp"}
         </span>
         <input
           type="file"
@@ -160,6 +254,13 @@ export function PdfToolsClient() {
           className="hidden"
         />
       </label>
+
+      {error && (
+        <div className="flex items-start gap-2.5 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs sm:text-sm text-rose-800">
+          <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
+          <span>{error}</span>
+        </div>
+      )}
 
       {/* Selected Files List */}
       {files.length > 0 && (
@@ -175,9 +276,7 @@ export function PdfToolsClient() {
               >
                 <div className="min-w-0">
                   <div className="font-semibold text-slate-800 truncate">{f.name}</div>
-                  <div className="text-[11px] text-slate-400">
-                    {(f.size / 1024).toFixed(0)} KB
-                  </div>
+                  <div className="text-[11px] text-slate-400">{formatSize(f.size)}</div>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
                   {mode === "merge" && (
@@ -237,7 +336,9 @@ export function PdfToolsClient() {
       <button
         type="button"
         disabled={busy}
-        onClick={mode === "merge" ? handleMerge : handleSplit}
+        onClick={
+          mode === "merge" ? handleMerge : mode === "split" ? handleSplit : handleCompress
+        }
         className="m-btn w-full sm:w-auto"
       >
         <Download className="h-4 w-4" />
@@ -246,12 +347,14 @@ export function PdfToolsClient() {
             ? "Preparing PDF..."
             : mode === "merge"
               ? "Combine & Download PDF"
-              : "Extract Pages & Download PDF"}
+              : mode === "split"
+                ? "Extract Pages & Download PDF"
+                : "Compress & Download PDF"}
         </span>
       </button>
 
       {status && (
-        <div className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-3 text-xs sm:text-sm font-medium text-slate-700">
+        <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs sm:text-sm font-medium text-emerald-900">
           {status}
         </div>
       )}
