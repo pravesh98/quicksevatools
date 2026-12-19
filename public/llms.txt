@@ -4,6 +4,6 @@
 
 ## Helpers
 - [Rent Receipt & HRA Calculator](https://quicksevatool.com/rent-receipt-generator/): Generate HRA tax-compliant rent receipt PDFs and calculate HRA exemption.
-- [Combine or Split PDFs](https://quicksevatool.com/pdf-tools/): Merge multiple PDFs or extract selected pages cleanly.
+- [Combine, Split & Compress PDFs](https://quicksevatool.com/pdf-tools/): Merge multiple PDFs, extract selected pages, or compress PDF size cleanly.
 - [Exam & Passport Photo Prep](https://quicksevatool.com/exam-photo-resizer/): Resize and compress images to exact KB limits for UPSC, SSC, Passport, and PAN.
 - [Reels, LinkedIn & YouTube Sizing](https://quicksevatool.com/social-resizer/): Crop and compress images for Instagram Reels (9:16), LinkedIn (4:5), and YouTube (16:9).
