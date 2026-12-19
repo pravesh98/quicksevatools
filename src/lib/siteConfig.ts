@@ -1,8 +1,7 @@
 export const SITE_CONFIG = {
   name: "QuickSevaTool",
   tagline: "Everyday Indian Paperwork, Tax & Photo Helpers — Free & Private",
-  // When you connect your custom domain (e.g. https://quicksevatool.in), update this URL:
-  domain: "https://pravesh98.github.io/quicksevatools",
+  domain: "https://quicksevatool.com",
   contactEmail: "reply@propernivas.in",
 
   // ── MONETIZATION: Paste your Google AdSense Publisher ID (ca-pub-...) ──────
