@@ -1,0 +1,9 @@
+# QuickSevaTools
+
+> Free, 100% private, browser-based utility tools for India (zero file uploads).
+
+## Tools
+- [Rent Receipt & HRA Calculator](https://pravesh98.github.io/quicksevatools/rent-receipt-generator/): Generate HRA tax-compliant rent receipt PDFs and calculate HRA exemption.
+- [Private PDF Merge & Split](https://pravesh98.github.io/quicksevatools/pdf-tools/): Merge, split, and re-save PDF files locally in the browser.
+- [Exam & Passport Photo Resizer](https://pravesh98.github.io/quicksevatools/exam-photo-resizer/): Resize and compress images to exact KB limits for UPSC, SSC, Passport, and PAN.
+- [Social Media Image Resizer](https://pravesh98.github.io/quicksevatools/social-resizer/): Crop and compress images for Instagram Reels (9:16), LinkedIn (4:5), and YouTube (16:9).

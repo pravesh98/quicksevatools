@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pravesh98.github.io/quicksevatools/sitemap.xml
