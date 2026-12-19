@@ -128,7 +128,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-slate-100 py-4 text-center text-xs text-slate-400 px-4">
-        © {new Date().getFullYear()} {SITE_CONFIG.name}. Built for everyday Indian paperwork &amp; photo tasks.
+        © {new Date().getFullYear()} {SITE_CONFIG.name}. Made with ❤️ in India.
       </div>
     </footer>
   );
