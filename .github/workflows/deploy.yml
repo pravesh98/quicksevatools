@@ -1,4 +1,4 @@
-name: Deploy QuickSevaTools to GitHub Pages
+name: Deploy QuickSevaTool to GitHub Pages
 
 on:
   push:

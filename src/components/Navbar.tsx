@@ -22,7 +22,7 @@ export function Navbar() {
             <Wrench className="h-4 w-4" />
           </span>
           <span>
-            Quick<span className="text-sky-600">Seva</span>
+            Quick<span className="text-sky-600">SevaTool</span>
           </span>
         </Link>
 
