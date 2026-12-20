@@ -18,11 +18,11 @@ export function Navbar() {
           onClick={() => setOpen(false)}
           className="flex items-center gap-2.5 font-extrabold text-slate-900 text-lg tracking-tight shrink-0"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-900 text-white text-xs font-black tracking-tighter">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-700 text-white text-xs font-black tracking-tighter">
             QS
           </span>
           <span>
-            Quick<span className="text-sky-700">SevaTool</span>
+            Quick<span className="text-purple-700">SevaTool</span>
           </span>
         </Link>
 
@@ -34,7 +34,7 @@ export function Navbar() {
                 key={t.slug}
                 href={t.slug}
                 className={`transition-colors whitespace-nowrap ${
-                  active ? "text-sky-700" : "hover:text-slate-900"
+                  active ? "text-purple-700" : "hover:text-slate-900"
                 }`}
               >
                 {t.navLabel}
@@ -65,7 +65,7 @@ export function Navbar() {
                 onClick={() => setOpen(false)}
                 className={`block rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                   active
-                    ? "bg-sky-50 text-sky-800 border border-sky-200"
+                    ? "bg-purple-50 text-purple-800 border border-purple-200"
                     : "text-slate-700 hover:bg-slate-50"
                 }`}
               >
@@ -105,7 +105,7 @@ export function Footer() {
           <ul className="space-y-1.5 text-xs">
             {TOOLS.map((t) => (
               <li key={t.slug}>
-                <Link href={t.slug} className="hover:text-sky-700 py-0.5 inline-block">
+                <Link href={t.slug} className="hover:text-purple-700 py-0.5 inline-block">
                   {t.title}
                 </Link>
               </li>
@@ -116,10 +116,10 @@ export function Footer() {
         <div className="space-y-2">
           <div className="font-semibold text-slate-900">About &amp; Policies</div>
           <ul className="space-y-1.5 text-xs">
-            <li><Link href="/about/" className="hover:text-sky-700 py-0.5 inline-block">About Us</Link></li>
-            <li><Link href="/privacy-policy/" className="hover:text-sky-700 py-0.5 inline-block">Privacy Policy</Link></li>
-            <li><Link href="/terms/" className="hover:text-sky-700 py-0.5 inline-block">Terms of Use</Link></li>
-            <li><Link href="/contact/" className="hover:text-sky-700 py-0.5 inline-block">Contact Us</Link></li>
+            <li><Link href="/about/" className="hover:text-purple-700 py-0.5 inline-block">About Us</Link></li>
+            <li><Link href="/privacy-policy/" className="hover:text-purple-700 py-0.5 inline-block">Privacy Policy</Link></li>
+            <li><Link href="/terms/" className="hover:text-purple-700 py-0.5 inline-block">Terms of Use</Link></li>
+            <li><Link href="/contact/" className="hover:text-purple-700 py-0.5 inline-block">Contact Us</Link></li>
           </ul>
         </div>
       </div>

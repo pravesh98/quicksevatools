@@ -233,8 +233,8 @@ export function PdfToolsClient() {
       </div>
 
       {/* Materialize-friendly Touch Upload Zone */}
-      <label className="block rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/80 p-6 sm:p-8 text-center cursor-pointer hover:border-sky-500 transition-colors">
-        <Upload className="h-7 w-7 text-sky-600 mx-auto mb-2" />
+      <label className="block rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/80 p-6 sm:p-8 text-center cursor-pointer hover:border-purple-500 transition-colors">
+        <Upload className="h-7 w-7 text-purple-600 mx-auto mb-2" />
         <span className="text-sm sm:text-base font-bold text-slate-800 block">
           {mode === "merge"
             ? "Tap to Choose PDF Files (2 or more)"

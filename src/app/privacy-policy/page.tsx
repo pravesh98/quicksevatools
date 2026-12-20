@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
       </p>
       <p>
         <strong>Contact:</strong> For privacy questions, email{" "}
-        <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-sky-600 underline">
+        <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="text-purple-600 underline">
           {SITE_CONFIG.contactEmail}
         </a>.
       </p>

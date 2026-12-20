@@ -84,7 +84,7 @@ export function SocialResizerTool() {
       <div className="max-w-sm space-y-2">
         <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
           <span>Export Image Quality</span>
-          <span className="text-sky-700">{quality}%</span>
+          <span className="text-purple-700">{quality}%</span>
         </div>
         <input
           type="range"
@@ -96,8 +96,8 @@ export function SocialResizerTool() {
         />
       </div>
 
-      <label className="block rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/80 p-6 sm:p-8 text-center cursor-pointer hover:border-sky-500 transition-colors">
-        <Upload className="h-7 w-7 text-sky-600 mx-auto mb-2" />
+      <label className="block rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/80 p-6 sm:p-8 text-center cursor-pointer hover:border-purple-500 transition-colors">
+        <Upload className="h-7 w-7 text-purple-600 mx-auto mb-2" />
         <span className="text-sm sm:text-base font-bold text-slate-800 block">
           Tap to Upload Photo ({active.w}×{active.h} px)
         </span>

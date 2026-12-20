@@ -121,7 +121,7 @@ export function TaxRegimeTool() {
         <div className="pt-2 border-t border-slate-100 space-y-3">
           <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
             <span>Old Regime Deductions (Optional)</span>
-            <Link href="/rent-receipt-generator/" className="text-sky-700 hover:underline">
+            <Link href="/rent-receipt-generator/" className="text-purple-700 hover:underline">
               Check your HRA →
             </Link>
           </div>
@@ -181,7 +181,7 @@ export function TaxRegimeTool() {
             result.better === "new"
               ? "bg-emerald-50 border-emerald-200"
               : result.better === "old"
-                ? "bg-sky-50 border-sky-200"
+                ? "bg-purple-50 border-purple-200"
                 : "bg-slate-50 border-slate-200"
           }`}
         >
@@ -233,13 +233,13 @@ export function TaxRegimeTool() {
 
           <div
             className={`m-card p-5 space-y-3 ${
-              result.better === "old" ? "ring-2 ring-sky-500" : ""
+              result.better === "old" ? "ring-2 ring-purple-500" : ""
             }`}
           >
             <div className="flex items-center justify-between">
               <span className="text-sm font-bold text-slate-900">Old Regime</span>
               {result.better === "old" && (
-                <span className="rounded bg-sky-100 px-2 py-0.5 text-[11px] font-bold text-sky-800">
+                <span className="rounded bg-purple-100 px-2 py-0.5 text-[11px] font-bold text-purple-800">
                   Better
                 </span>
               )}
@@ -257,7 +257,7 @@ export function TaxRegimeTool() {
 
         <Link
           href="/rent-receipt-generator/"
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-sky-700 hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-purple-700 hover:underline"
         >
           <span>Need rent receipts for Old Regime HRA proof? Create them here</span>
           <ArrowRight className="h-4 w-4" />

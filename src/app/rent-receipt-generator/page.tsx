@@ -75,7 +75,7 @@ export default function RentReceiptPage() {
       />
 
       <header className="space-y-2.5 max-w-3xl">
-        <span className="inline-block rounded-full bg-sky-50 border border-sky-200 px-3 py-1 text-xs font-semibold text-sky-700">
+        <span className="inline-block rounded-full bg-purple-50 border border-purple-200 px-3 py-1 text-xs font-semibold text-purple-700">
           Section 10(13A) • HRA Proof &amp; Exemption
         </span>
         <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">

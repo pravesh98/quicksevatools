@@ -22,9 +22,9 @@ const ACCENT_STYLES: Record<ToolItem["accent"], { border: string; tag: string; l
     link: "text-emerald-700 group-hover:text-emerald-800",
   },
   sky: {
-    border: "border-t-sky-600",
-    tag: "text-sky-700 bg-sky-50",
-    link: "text-sky-700 group-hover:text-sky-800",
+    border: "border-t-purple-600",
+    tag: "text-purple-700 bg-purple-50",
+    link: "text-purple-700 group-hover:text-purple-800",
   },
   amber: {
     border: "border-t-amber-600",
@@ -99,7 +99,7 @@ export function ToolDirectory() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by task (e.g. HRA, Aadhaar, SSC 50KB, tax, PDF)..."
             aria-label="Search tools"
-            className="w-full min-h-[46px] rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-10 text-base text-slate-900 placeholder:text-slate-400 focus:border-sky-600 focus:bg-white focus:outline-none transition-colors"
+            className="w-full min-h-[46px] rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-10 text-base text-slate-900 placeholder:text-slate-400 focus:border-purple-600 focus:bg-white focus:outline-none transition-colors"
           />
           {query && (
             <button

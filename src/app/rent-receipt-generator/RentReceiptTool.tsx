@@ -342,7 +342,7 @@ export function RentReceiptTool() {
           onClick={() => setActiveTab("receipt")}
           className={`flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl py-2.5 px-3 text-sm font-semibold transition-all cursor-pointer ${
             activeTab === "receipt"
-              ? "bg-white text-sky-700 shadow-sm"
+              ? "bg-white text-purple-700 shadow-sm"
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
@@ -354,7 +354,7 @@ export function RentReceiptTool() {
           onClick={() => setActiveTab("hra")}
           className={`flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl py-2.5 px-3 text-sm font-semibold transition-all cursor-pointer ${
             activeTab === "hra"
-              ? "bg-white text-sky-700 shadow-sm"
+              ? "bg-white text-purple-700 shadow-sm"
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
@@ -522,8 +522,8 @@ export function RentReceiptTool() {
             )}
 
             {needsRevenueStamp && (
-              <div className="flex items-start gap-2.5 rounded-xl bg-sky-50 border border-sky-200 p-3.5 text-xs text-sky-900">
-                <CheckCircle2 className="h-4 w-4 text-sky-600 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2.5 rounded-xl bg-purple-50 border border-purple-200 p-3.5 text-xs text-purple-900">
+                <CheckCircle2 className="h-4 w-4 text-purple-600 shrink-0 mt-0.5" />
                 <span>
                   Since cash rent exceeds ₹5,000, we&apos;ve included a{" "}
                   <strong>₹1 Revenue Stamp</strong> box on each receipt PDF.
@@ -551,12 +551,12 @@ export function RentReceiptTool() {
           {/* Live Receipt Preview */}
           <div className="lg:col-span-5 space-y-3">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-800 px-1">
-              <Eye className="h-4 w-4 text-sky-600" />
+              <Eye className="h-4 w-4 text-purple-600" />
               <span>Live Receipt Preview (Sample #1)</span>
             </div>
 
-            <div className="m-card overflow-hidden border-2 border-sky-600/80">
-              <div className="bg-sky-50 px-5 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-sky-100">
+            <div className="m-card overflow-hidden border-2 border-purple-600/80">
+              <div className="bg-purple-50 px-5 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-purple-100">
                 <span className="font-extrabold tracking-wide text-slate-900 text-sm">
                   RENT RECEIPT
                 </span>

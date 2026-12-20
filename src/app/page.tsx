@@ -84,7 +84,7 @@ export default function HomePage() {
               desc: "Front & back placed cleanly on one A4 PDF page for printing or uploads.",
               href: "/image-to-pdf/",
               cta: "Create PDF →",
-              color: "text-sky-700",
+              color: "text-purple-700",
             },
           ].map((item) => (
             <Link
@@ -152,7 +152,7 @@ export default function HomePage() {
                   Front &amp; back placed cleanly on one A4 PDF page for printing or uploads.
                 </td>
                 <td className="py-3 whitespace-nowrap">
-                  <Link href="/image-to-pdf/" className="font-semibold text-sky-700 hover:underline">
+                  <Link href="/image-to-pdf/" className="font-semibold text-purple-700 hover:underline">
                     Create PDF →
                   </Link>
                 </td>
