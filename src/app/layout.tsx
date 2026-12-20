@@ -45,6 +45,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  ...(SITE_CONFIG.googleSiteVerification
+    ? { verification: { google: SITE_CONFIG.googleSiteVerification } }
+    : {}),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

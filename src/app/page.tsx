@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AdSlot } from "@/components/AdSlot";
 import { SITE_CONFIG, TOOLS, type ToolItem } from "@/lib/siteConfig";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: `${SITE_CONFIG.domain}/`,
+  },
+};
 
 const ACCENT_STYLES: Record<ToolItem["accent"], { border: string; tag: string; link: string }> = {
   teal: {

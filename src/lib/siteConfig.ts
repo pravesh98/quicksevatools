@@ -14,6 +14,9 @@ export const SITE_CONFIG = {
 
   // Optional zero-cookie analytics (GoatCounter) - e.g. "quicksevatool"
   goatCounterCode: "",
+
+  // Optional Google Search Console HTML verification token
+  googleSiteVerification: "",
 };
 
 export interface ToolItem {
