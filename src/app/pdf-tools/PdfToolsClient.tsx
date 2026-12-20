@@ -286,7 +286,7 @@ export function PdfToolsClient() {
                         aria-label="Move up"
                         onClick={() => moveFile(idx, -1)}
                         disabled={idx === 0}
-                        className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30"
                       >
                         <ArrowUp className="h-4 w-4" />
                       </button>
@@ -295,7 +295,7 @@ export function PdfToolsClient() {
                         aria-label="Move down"
                         onClick={() => moveFile(idx, 1)}
                         disabled={idx === files.length - 1}
-                        className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30"
                       >
                         <ArrowDown className="h-4 w-4" />
                       </button>
@@ -305,7 +305,7 @@ export function PdfToolsClient() {
                     type="button"
                     aria-label="Remove file"
                     onClick={() => setFiles((prev) => prev.filter((_, i) => i !== idx))}
-                    className="p-2 rounded-lg text-rose-500 hover:bg-rose-50"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-rose-500 hover:bg-rose-50"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

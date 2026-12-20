@@ -336,29 +336,29 @@ export function RentReceiptTool() {
   return (
     <div className="space-y-6">
       {/* Mobile-First Section Switcher */}
-      <div className="flex rounded-2xl bg-slate-200/70 p-1.5 max-w-md">
+      <div className="flex rounded-2xl bg-slate-200/70 p-1.5 w-full sm:max-w-md">
         <button
           type="button"
           onClick={() => setActiveTab("receipt")}
-          className={`flex-1 inline-flex items-center justify-center gap-2 rounded-xl py-2.5 px-3 text-sm font-semibold transition-all cursor-pointer ${
+          className={`flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl py-2.5 px-3 text-sm font-semibold transition-all cursor-pointer ${
             activeTab === "receipt"
               ? "bg-white text-sky-700 shadow-sm"
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
-          <Receipt className="h-4 w-4" />
+          <Receipt className="h-4 w-4 shrink-0" />
           <span>1. Rent Receipts</span>
         </button>
         <button
           type="button"
           onClick={() => setActiveTab("hra")}
-          className={`flex-1 inline-flex items-center justify-center gap-2 rounded-xl py-2.5 px-3 text-sm font-semibold transition-all cursor-pointer ${
+          className={`flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl py-2.5 px-3 text-sm font-semibold transition-all cursor-pointer ${
             activeTab === "hra"
               ? "bg-white text-sky-700 shadow-sm"
               : "text-slate-600 hover:text-slate-900"
           }`}
         >
-          <Calculator className="h-4 w-4" />
+          <Calculator className="h-4 w-4 shrink-0" />
           <span>2. HRA Calculator</span>
         </button>
       </div>

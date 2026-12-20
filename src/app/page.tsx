@@ -67,7 +67,7 @@ export default function HomePage() {
             <Link
               key={t.slug}
               href={t.slug}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-400 hover:text-slate-900 transition-colors"
+              className="inline-flex items-center min-h-[40px] rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:border-slate-400 hover:text-slate-900 transition-colors"
             >
               {t.navLabel}
             </Link>
@@ -123,7 +123,54 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Stacked Reference Cards */}
+        <div className="grid gap-3 md:hidden">
+          {[
+            {
+              title: "HRA Rent Receipts",
+              desc: "Landlord PAN mandatory if annual rent exceeds ₹1,00,000; ₹1 revenue stamp only for cash > ₹5,000.",
+              href: "/rent-receipt-generator/",
+              cta: "Open →",
+              color: "text-teal-700",
+            },
+            {
+              title: "New Tax Regime",
+              desc: "₹75,000 standard deduction for salaried; zero tax up to ₹12,00,000 taxable income.",
+              href: "/tax-regime-calculator/",
+              cta: "Compare →",
+              color: "text-rose-700",
+            },
+            {
+              title: "SSC Photo & Signature",
+              desc: "3.5 × 4.5 cm JPG under 50 KB; Signature under 20 KB.",
+              href: "/exam-photo-resizer/",
+              cta: "Resize →",
+              color: "text-amber-700",
+            },
+            {
+              title: "Aadhaar / PAN KYC",
+              desc: "Front & back placed cleanly on one A4 PDF page for printing or uploads.",
+              href: "/image-to-pdf/",
+              cta: "Create PDF →",
+              color: "text-sky-700",
+            },
+          ].map((item) => (
+            <Link
+              key={item.title}
+              href={item.href}
+              className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-1.5 block"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-slate-900 text-sm">{item.title}</span>
+                <span className={`text-xs font-bold ${item.color}`}>{item.cta}</span>
+              </div>
+              <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+            </Link>
+          ))}
+        </div>
+
+        {/* Desktop Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr className="border-b border-slate-200 text-slate-500 font-semibold">
