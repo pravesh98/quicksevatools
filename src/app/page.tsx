@@ -62,14 +62,13 @@ export default function HomePage() {
       />
 
       {/* Editorial Hero */}
-      <section className="max-w-3xl space-y-3">
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
-          Practical paperwork, tax &amp; photo helpers for India.
+      <section className="max-w-2xl space-y-3">
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+          Simple tax, PDF &amp; photo tools for everyday India.
         </h1>
         <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-          Create HR-ready rent receipts, compare Old vs New income tax, combine bank PDFs, put ID
-          cards onto an A4 sheet, or resize exam photos to exact KB limits without sign-ups or
-          watermarks.
+          Generate rent receipts, plan EMIs and SIPs, edit PDFs, and format exam or passport
+          photos in seconds with zero sign-up.
         </p>
       </section>
 
