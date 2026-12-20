@@ -123,6 +123,31 @@ export function Footer() {
           </ul>
         </div>
       </div>
+      <div className="mx-auto max-w-6xl px-4 pb-6 pt-2 border-t border-slate-100">
+        <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
+          Quick Links
+        </div>
+        <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-500">
+          {[
+            { href: "/hra-calculator/", label: "HRA Calculator" },
+            { href: "/merge-pdf/", label: "Merge PDF" },
+            { href: "/split-pdf/", label: "Split PDF" },
+            { href: "/compress-pdf/", label: "Compress PDF" },
+            { href: "/id-card-pdf/", label: "Aadhaar / ID to PDF" },
+            { href: "/upsc-photo-resizer/", label: "UPSC Photo Resizer" },
+            { href: "/ssc-photo-resizer/", label: "SSC Photo & Signature" },
+            { href: "/passport-photo-resizer/", label: "Passport Photo" },
+            { href: "/reels-image-resizer/", label: "Reels 9:16" },
+            { href: "/linkedin-image-resizer/", label: "LinkedIn 4:5" },
+            { href: "/youtube-thumbnail-resizer/", label: "YouTube Thumbnail" },
+          ].map((l) => (
+            <Link key={l.href} href={l.href} className="hover:text-purple-700 py-0.5">
+              {l.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+
       <div className="border-t border-slate-100 py-4 text-center text-xs text-slate-400 px-4">
         © {new Date().getFullYear()} {SITE_CONFIG.name}. Made with ❤️ in India.
       </div>

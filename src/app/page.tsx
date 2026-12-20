@@ -19,11 +19,46 @@ export default function HomePage() {
     description: SITE_CONFIG.tagline,
   };
 
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "When is Landlord PAN required on Indian rent receipts?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Landlord PAN is mandatory if your total annual rent exceeds Rs. 1,00,000 (above Rs. 8,333 per month) when claiming HRA exemption.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How do I put Front and Back of Aadhaar or PAN on one PDF page?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Use QuickSevaTool's ID Card to PDF helper, choose the 2-Up Front & Back layout, upload both images, and download a single A4 PDF.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What photo size does SSC and UPSC require?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "SSC requires a 3.5x4.5 cm JPG under 50 KB (signature under 20 KB). UPSC accepts 550x550 px JPGs between 20 KB and 300 KB.",
+        },
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12 space-y-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
 
       {/* Editorial Hero */}
