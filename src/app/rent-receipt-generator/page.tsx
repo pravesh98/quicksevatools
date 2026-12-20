@@ -74,20 +74,6 @@ export default function RentReceiptPage() {
         category="FinanceApplication"
       />
 
-      <header className="space-y-2.5 max-w-3xl">
-        <span className="inline-block rounded-full bg-purple-50 border border-purple-200 px-3 py-1 text-xs font-semibold text-purple-700">
-          Section 10(13A) • HRA Proof &amp; Exemption
-        </span>
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-          Rent Receipt Generator &amp; HRA Exemption Calculator
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Preparing investment proofs for HR or filing your income tax return? Create clean,
-          print-ready monthly rent receipts with Indian Rupee amount-in-words and verify your exact
-          HRA tax exemption in seconds.
-        </p>
-      </header>
-
       <RentReceiptTool />
 
       <AdSlot slotId={SITE_CONFIG.adSlots.rentReceiptBottom} format="horizontal" />

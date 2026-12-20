@@ -96,8 +96,27 @@ function wrapText(text: string, maxChars: number): string[] {
   return lines;
 }
 
-export function RentReceiptTool() {
-  const [activeTab, setActiveTab] = useState<"receipt" | "hra">("receipt");
+const TAB_COPY = {
+  receipt: {
+    badge: "Section 10(13A) • HR Proof",
+    title: "Rent Receipt Generator (Printable A4 PDF)",
+    desc: "Create clean monthly or consolidated rent receipts with Indian Rupee amount-in-words, Landlord PAN checks, and ₹1 revenue stamp rules.",
+  },
+  hra: {
+    badge: "Income Tax Rule 2A",
+    title: "HRA Tax Exemption Calculator (India)",
+    desc: "Calculate your exact tax-exempt and taxable HRA under the Old Tax Regime with Metro (50%) vs Non-Metro (40%) 3-rule breakdown.",
+  },
+} as const;
+
+export function RentReceiptTool({
+  initialTab = "receipt",
+  showDynamicHeader = true,
+}: {
+  initialTab?: "receipt" | "hra";
+  showDynamicHeader?: boolean;
+}) {
+  const [activeTab, setActiveTab] = useState<"receipt" | "hra">(initialTab);
 
   // Receipt State
   const [tenantName, setTenantName] = useState("Rahul Sharma");
@@ -333,8 +352,22 @@ export function RentReceiptTool() {
     }
   };
 
+  const tabCopy = TAB_COPY[activeTab];
+
   return (
     <div className="space-y-6">
+      {showDynamicHeader && (
+        <header className="space-y-2.5 max-w-3xl">
+          <span className="inline-block rounded-full bg-purple-50 border border-purple-200 px-3 py-1 text-xs font-semibold text-purple-700">
+            {tabCopy.badge}
+          </span>
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+            {tabCopy.title}
+          </h1>
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{tabCopy.desc}</p>
+        </header>
+      )}
+
       {/* Mobile-First Section Switcher */}
       <div className="flex rounded-2xl bg-slate-200/70 p-1.5 w-full sm:max-w-md">
         <button

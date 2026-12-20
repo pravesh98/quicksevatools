@@ -49,20 +49,6 @@ export default function PdfToolsPage() {
         path="/pdf-tools/"
       />
 
-      <header className="space-y-2.5 max-w-3xl">
-        <span className="inline-block rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-700">
-          Merge • Split • Compress PDFs
-        </span>
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-          Combine, Split &amp; Compress PDFs in Seconds
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Need to combine 6 months of salary slips for a home loan, pull out just two pages from a
-          bulky statement, or trim unused PDF bloat before uploading to a portal? Do it cleanly
-          without sign-ups or watermarks.
-        </p>
-      </header>
-
       <PdfToolsClient />
 
       <AdSlot slotId={SITE_CONFIG.adSlots.pdfToolsBottom} format="horizontal" />

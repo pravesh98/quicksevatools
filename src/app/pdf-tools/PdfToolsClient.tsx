@@ -14,8 +14,32 @@ function formatSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-export function PdfToolsClient() {
-  const [mode, setMode] = useState<"merge" | "split" | "compress">("merge");
+const MODE_COPY = {
+  merge: {
+    badge: "Merge PDFs",
+    title: "Combine Multiple PDFs Into One",
+    desc: "Need to combine 6 months of salary slips for a home loan or merge your rent agreement with ID proof? Arrange them in order and download one clean PDF.",
+  },
+  split: {
+    badge: "Split / Extract Pages",
+    title: "Extract Specific Pages From a PDF",
+    desc: "Pull out only the exact pages you need (like 1-3, 5) from a bulky bank statement or long contract without watermarks.",
+  },
+  compress: {
+    badge: "Compress PDF",
+    title: "Reduce PDF File Size Cleanly",
+    desc: "Trim unused PDF bloat and metadata before uploading documents to government, HR, or loan portals while keeping text sharp.",
+  },
+} as const;
+
+export function PdfToolsClient({
+  initialMode = "merge",
+  showDynamicHeader = true,
+}: {
+  initialMode?: "merge" | "split" | "compress";
+  showDynamicHeader?: boolean;
+}) {
+  const [mode, setMode] = useState<"merge" | "split" | "compress">(initialMode);
   const [files, setFiles] = useState<File[]>([]);
   const [pageRange, setPageRange] = useState("1-2");
   const [status, setStatus] = useState("");
@@ -202,8 +226,25 @@ export function PdfToolsClient() {
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
+  const activeCopy = MODE_COPY[mode];
+
   return (
-    <div className="m-card p-5 sm:p-7 space-y-6">
+    <div className="space-y-8">
+      {showDynamicHeader && (
+        <header className="space-y-2.5 max-w-3xl">
+          <span className="inline-block rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-semibold text-emerald-700">
+            {activeCopy.badge}
+          </span>
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+            {activeCopy.title}
+          </h1>
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            {activeCopy.desc}
+          </p>
+        </header>
+      )}
+
+      <div className="m-card p-5 sm:p-7 space-y-6">
       {/* Mode Switcher */}
       <div className="flex flex-wrap gap-2">
         <button
@@ -359,6 +400,7 @@ export function PdfToolsClient() {
           {status}
         </div>
       )}
+      </div>
     </div>
   );
 }
