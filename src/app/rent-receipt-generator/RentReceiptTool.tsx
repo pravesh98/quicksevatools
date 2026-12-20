@@ -1,8 +1,18 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import { Download, Calculator, Receipt, AlertCircle, CheckCircle2, Eye } from "lucide-react";
+import {
+  Download,
+  Calculator,
+  Receipt,
+  AlertCircle,
+  CheckCircle2,
+  Eye,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
 const ONES = [
   "",
@@ -53,7 +63,6 @@ function numberToIndianWords(num: number): string {
 
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const PAN_REGEX = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
-const YEAR_OPTIONS = [2023, 2024, 2025, 2026, 2027, 2028];
 
 function MonthYearSelect({
   id,
@@ -66,45 +75,94 @@ function MonthYearSelect({
   value: string;
   onChange: (ym: string) => void;
 }) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
   const [yrStr, moStr] = value.split("-");
   const curYear = Number(yrStr) || 2026;
   const curMonth = Number(moStr) || 4;
+  const [viewYear, setViewYear] = useState(curYear);
+
+  useEffect(() => {
+    setViewYear(curYear);
+  }, [curYear]);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDocClick);
+    return () => document.removeEventListener("mousedown", onDocClick);
+  }, []);
+
+  const displayValue = `${MONTH_NAMES[curMonth - 1] || "Apr"} ${curYear}`;
 
   return (
-    <div className="space-y-1 pt-2">
-      <div className="text-xs font-semibold text-slate-600">{label}</div>
-      <div className="grid grid-cols-2 gap-2">
-        <select
-          id={`${id}-month`}
-          aria-label={`${label} Month`}
-          value={curMonth}
-          onChange={(e) =>
-            onChange(`${curYear}-${String(Number(e.target.value)).padStart(2, "0")}`)
-          }
-          className="h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900 focus:border-purple-600 focus:outline-none"
-        >
-          {MONTH_NAMES.map((m, idx) => (
-            <option key={m} value={idx + 1}>
-              {m}
-            </option>
-          ))}
-        </select>
-        <select
-          id={`${id}-year`}
-          aria-label={`${label} Year`}
-          value={curYear}
-          onChange={(e) =>
-            onChange(`${e.target.value}-${String(curMonth).padStart(2, "0")}`)
-          }
-          className="h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900 focus:border-purple-600 focus:outline-none"
-        >
-          {YEAR_OPTIONS.map((y) => (
-            <option key={y} value={y}>
-              {y}
-            </option>
-          ))}
-        </select>
-      </div>
+    <div ref={wrapRef} className="m-input-field relative">
+      <button
+        id={id}
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className={`w-full text-left flex items-center justify-between border-b-[1.5px] min-h-[46px] pt-5 pb-1.5 px-1 text-[16px] text-slate-900 transition-colors cursor-pointer ${
+          open ? "border-purple-600 shadow-[0_1px_0_0_#6d28d9]" : "border-slate-300"
+        }`}
+      >
+        <span>{displayValue}</span>
+        <Calendar className="h-4 w-4 text-slate-400 shrink-0" />
+      </button>
+      <label htmlFor={id} className={open ? "!text-purple-600" : ""}>
+        {label}
+      </label>
+
+      {open && (
+        <div className="absolute left-0 right-0 sm:w-64 top-full mt-1.5 z-30 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xl space-y-3">
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              aria-label="Previous year"
+              onClick={() => setViewYear((y) => Math.max(2020, y - 1))}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg hover:bg-slate-100 text-slate-600 cursor-pointer"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <span className="text-sm font-bold text-slate-900">{viewYear}</span>
+            <button
+              type="button"
+              aria-label="Next year"
+              onClick={() => setViewYear((y) => Math.min(2030, y + 1))}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg hover:bg-slate-100 text-slate-600 cursor-pointer"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-3 gap-1.5">
+            {MONTH_NAMES.map((m, idx) => {
+              const mNum = idx + 1;
+              const isSelected = viewYear === curYear && mNum === curMonth;
+              return (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => {
+                    onChange(`${viewYear}-${String(mNum).padStart(2, "0")}`);
+                    setOpen(false);
+                  }}
+                  className={`h-9 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                    isSelected
+                      ? "bg-purple-600 text-white"
+                      : "text-slate-700 hover:bg-purple-50 hover:text-purple-700"
+                  }`}
+                >
+                  {m}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
