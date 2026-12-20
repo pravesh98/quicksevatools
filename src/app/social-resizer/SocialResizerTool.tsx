@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Download, Upload } from "lucide-react";
 
 const SOCIAL_PRESETS = [
@@ -15,6 +15,15 @@ export function SocialResizerTool() {
   const [quality, setQuality] = useState(90);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [sizeKb, setSizeKb] = useState<number | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const selectPreset = (id: string) => {
+    setPresetId(id);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(null);
+    setSizeKb(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
 
   const active = SOCIAL_PRESETS.find((p) => p.id === presetId) || SOCIAL_PRESETS[0];
 
@@ -63,7 +72,7 @@ export function SocialResizerTool() {
             <button
               key={p.id}
               type="button"
-              onClick={() => setPresetId(p.id)}
+              onClick={() => selectPreset(p.id)}
               className={`m-chip ${presetId === p.id ? "active" : ""}`}
             >
               {p.label}
@@ -96,6 +105,7 @@ export function SocialResizerTool() {
           Center-cropped cleanly to exact platform dimensions
         </span>
         <input
+          ref={fileInputRef}
           type="file"
           accept="image/*"
           onChange={(e) => handleFile(e.target.files?.[0])}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { PDFDocument } from "pdf-lib";
 import { Upload, Download, Trash2, ArrowUp, ArrowDown, AlertCircle } from "lucide-react";
 
@@ -51,6 +51,15 @@ export function ImageToPdfTool() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const switchLayout = (next: "single" | "id_card") => {
+    setLayout(next);
+    setFiles([]);
+    setError("");
+    setStatus("");
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  };
 
   const addFiles = (list: FileList | null) => {
     if (!list) return;
@@ -152,14 +161,14 @@ export function ImageToPdfTool() {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => setLayout("single")}
+            onClick={() => switchLayout("single")}
             className={`m-chip ${layout === "single" ? "active" : ""}`}
           >
             1 Image per A4 Page (Documents / Bills)
           </button>
           <button
             type="button"
-            onClick={() => setLayout("id_card")}
+            onClick={() => switchLayout("id_card")}
             className={`m-chip ${layout === "id_card" ? "active" : ""}`}
           >
             2-Up Front &amp; Back on 1 Page (Aadhaar / PAN / DL)
@@ -178,6 +187,7 @@ export function ImageToPdfTool() {
             : "Fitted cleanly onto crisp A4 pages"}
         </span>
         <input
+          ref={fileInputRef}
           type="file"
           accept="image/*"
           multiple

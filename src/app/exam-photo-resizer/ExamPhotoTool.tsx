@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Download, Upload } from "lucide-react";
 
 const PRESETS = [
@@ -18,9 +18,14 @@ export function ExamPhotoTool() {
   const [targetKb, setTargetKb] = useState(45);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [resultSizeKb, setResultSizeKb] = useState<number | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const selectPreset = (id: string) => {
     setPresetId(id);
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(null);
+    setResultSizeKb(null);
+    if (fileInputRef.current) fileInputRef.current.value = "";
     const p = PRESETS.find((x) => x.id === id);
     if (p) {
       setWidth(p.width);
@@ -156,6 +161,7 @@ export function ExamPhotoTool() {
           Resized to {width}×{height}px and compressed under {targetKb} KB
         </span>
         <input
+          ref={fileInputRef}
           type="file"
           accept="image/*"
           onChange={(e) => handleFile(e.target.files?.[0])}

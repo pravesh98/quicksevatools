@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { PDFDocument } from "pdf-lib";
 import { FilePlus2, Scissors, Minimize2, Download, Trash2, ArrowUp, ArrowDown, Upload, AlertCircle } from "lucide-react";
 
@@ -21,6 +21,7 @@ export function PdfToolsClient() {
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const addFiles = (list: FileList | null) => {
     if (!list) return;
@@ -195,11 +196,10 @@ export function PdfToolsClient() {
 
   const switchMode = (next: "merge" | "split" | "compress") => {
     setMode(next);
+    setFiles([]);
     setStatus("");
     setError("");
-    if (next !== "merge") {
-      setFiles((prev) => prev.slice(0, 1));
-    }
+    if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
   return (
@@ -247,6 +247,7 @@ export function PdfToolsClient() {
           {mode === "merge" ? "Reorder or remove before downloading" : "Keeps text & scans crisp"}
         </span>
         <input
+          ref={fileInputRef}
           type="file"
           accept="application/pdf,.pdf"
           multiple={mode === "merge"}
