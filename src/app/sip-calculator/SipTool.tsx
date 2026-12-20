@@ -79,6 +79,7 @@ export function SipTool() {
           <label htmlFor="sipAmount">
             {mode === "sip" ? "Monthly SIP Amount (₹)" : "Lumpsum Investment (₹)"}
           </label>
+          <span className="m-helper-text">₹{amount.toLocaleString("en-IN")}</span>
         </div>
 
         <div className="grid gap-x-5 gap-y-2 sm:grid-cols-2">

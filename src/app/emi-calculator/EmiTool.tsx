@@ -78,6 +78,7 @@ export function EmiTool() {
             onChange={(e) => setPrincipal(Number(e.target.value) || 0)}
           />
           <label htmlFor="loanAmount">Loan Amount (₹)</label>
+          <span className="m-helper-text">₹{principal.toLocaleString("en-IN")}</span>
         </div>
 
         <div className="grid gap-x-5 gap-y-2 sm:grid-cols-2">

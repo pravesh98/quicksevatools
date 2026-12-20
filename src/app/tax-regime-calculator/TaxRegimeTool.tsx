@@ -116,6 +116,7 @@ export function TaxRegimeTool() {
             onChange={(e) => setAnnualSalary(Number(e.target.value) || 0)}
           />
           <label htmlFor="annualSalary">Annual Gross Salary (₹ / year)</label>
+          <span className="m-helper-text">₹{annualSalary.toLocaleString("en-IN")} per year</span>
         </div>
 
         <div className="pt-2 border-t border-slate-100 space-y-3">

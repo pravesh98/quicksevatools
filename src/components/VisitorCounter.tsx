@@ -44,8 +44,8 @@ export function VisitorCounter() {
   if (count === null) return null;
 
   return (
-    <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600">
-      <Users className="h-3.5 w-3.5 text-purple-600" />
+    <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-slate-100/70 px-3 py-1 text-xs font-medium text-slate-500">
+      <Users className="h-3.5 w-3.5 text-slate-400" />
       <span>{count.toLocaleString("en-IN")} visitors so far</span>
     </div>
   );
