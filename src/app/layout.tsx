@@ -48,6 +48,9 @@ export const metadata: Metadata = {
   ...(SITE_CONFIG.googleSiteVerification
     ? { verification: { google: SITE_CONFIG.googleSiteVerification } }
     : {}),
+  ...(SITE_CONFIG.adsenseClientId
+    ? { other: { "google-adsense-account": SITE_CONFIG.adsenseClientId } }
+    : {}),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

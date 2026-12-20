@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
 
   // ── MONETIZATION: Paste your Google AdSense Publisher ID (ca-pub-...) ──────
   // Also update public/ads.txt with your publisher ID when approved.
-  adsenseClientId: "", // e.g. "ca-pub-1234567890123456"
+  adsenseClientId: "ca-pub-3067908821868791",
   // Optional manual ad slot IDs (leave blank to use AdSense Auto Ads only)
   adSlots: {
     homeBottom: "",
