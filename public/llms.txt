@@ -1,9 +1,11 @@
 # QuickSevaTool
 
-> Free, fast online helpers for everyday Indian paperwork, tax, exam photos, and social media sizing.
+> Practical Indian paperwork, tax calculators, PDF helpers, and exam photo tools.
 
-## Helpers
+## Pages
 - [Rent Receipt & HRA Calculator](https://quicksevatool.com/rent-receipt-generator/): Generate HRA tax-compliant rent receipt PDFs and calculate HRA exemption.
-- [Combine, Split & Compress PDFs](https://quicksevatool.com/pdf-tools/): Merge multiple PDFs, extract selected pages, or compress PDF size cleanly.
+- [Old vs New Tax Regime Calculator](https://quicksevatool.com/tax-regime-calculator/): Compare Indian income tax under the New Regime and Old Regime.
+- [Merge, Split & Compress PDFs](https://quicksevatool.com/pdf-tools/): Combine multiple PDFs, extract selected pages, or compress PDF size.
+- [Photos & ID Cards to A4 PDF](https://quicksevatool.com/image-to-pdf/): Convert JPG/PNG photos or Front & Back ID cards into a print-ready A4 PDF.
 - [Exam & Passport Photo Prep](https://quicksevatool.com/exam-photo-resizer/): Resize and compress images to exact KB limits for UPSC, SSC, Passport, and PAN.
 - [Reels, LinkedIn & YouTube Sizing](https://quicksevatool.com/social-resizer/): Crop and compress images for Instagram Reels (9:16), LinkedIn (4:5), and YouTube (16:9).

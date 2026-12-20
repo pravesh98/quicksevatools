@@ -1,9 +1,8 @@
 export const SITE_CONFIG = {
   name: "QuickSevaTool",
-  tagline: "Everyday Indian Paperwork, Tax & Photo Helpers — Free & Private",
+  tagline: "Practical Paperwork, Tax & Photo Helpers for India",
   domain: "https://quicksevatool.com",
   contactEmail: "support@quicksevatool.com",
-  // Optional: Paste a Formspree or Web3Forms endpoint to receive Contact Form submissions directly
   contactFormEndpoint: "",
 
   // ── MONETIZATION: Paste your Google AdSense Publisher ID (ca-pub-...) ──────
@@ -13,49 +12,86 @@ export const SITE_CONFIG = {
   // ── TRAFFIC ANALYTICS: Paste your Google Analytics 4 Measurement ID ────────
   gaMeasurementId: "", // e.g. "G-XXXXXXXXXX"
 
-  // Optional zero-cookie analytics (GoatCounter) - e.g. "quicksevatools"
+  // Optional zero-cookie analytics (GoatCounter) - e.g. "quicksevatool"
   goatCounterCode: "",
 };
 
-export const TOOLS = [
+export interface ToolItem {
+  slug: string;
+  navLabel: string;
+  category: string;
+  title: string;
+  shortDesc: string;
+  specs: string;
+  ctaLabel: string;
+  accent: "teal" | "emerald" | "amber" | "indigo" | "rose" | "sky";
+}
+
+export const TOOLS: ToolItem[] = [
   {
     slug: "/rent-receipt-generator/",
     navLabel: "Rent Receipt & HRA",
-    title: "Rent Receipt & HRA Tax Exemption",
+    category: "Tax & HR",
+    title: "Rent Receipt & HRA Exemption",
     shortDesc:
-      "Create monthly or quarterly rent receipts for HR submission and check your exact HRA tax saving under Indian Income Tax rules.",
-    ctaLabel: "Create Rent Receipts & Check HRA",
-    badge: "Salaried • India",
-    color: "sky",
+      "Generate monthly or quarterly rent receipts for HR proof and check your exact Section 10(13A) HRA tax exemption.",
+    specs: "A4 PDF • Amount in Words • PAN & Stamp Rules",
+    ctaLabel: "Create Rent Receipts",
+    accent: "teal",
+  },
+  {
+    slug: "/tax-regime-calculator/",
+    navLabel: "Old vs New Tax",
+    category: "Income Tax",
+    title: "Old vs New Tax Regime Calculator",
+    shortDesc:
+      "Compare your exact income tax under the New Regime and Old Regime with Standard Deduction, HRA, 80C, and 80D.",
+    specs: "FY 2025-26 / 2026-27 • 4% Cess • Slab Breakdown",
+    ctaLabel: "Compare Tax Regimes",
+    accent: "rose",
   },
   {
     slug: "/pdf-tools/",
-    navLabel: "Merge & Split PDF",
-    title: "Combine or Split Personal PDFs",
+    navLabel: "PDF Merge & Split",
+    category: "Documents",
+    title: "Merge, Split & Compress PDFs",
     shortDesc:
-      "Merge bank statements, rent agreements, or ID proofs—or extract selected pages—in just a few taps.",
-    ctaLabel: "Combine or Split PDFs",
-    badge: "PDF Helper",
-    color: "emerald",
+      "Combine bank statements or salary slips, extract specific pages, or trim bloated PDFs before uploading to portals.",
+    specs: "Up to 25 MB/file • Reorder Pages • Lossless",
+    ctaLabel: "Edit PDF Files",
+    accent: "emerald",
+  },
+  {
+    slug: "/image-to-pdf/",
+    navLabel: "Image & ID to PDF",
+    category: "KYC & Print",
+    title: "Photos & ID Cards to A4 PDF",
+    shortDesc:
+      "Turn JPG/PNG photos into a clean PDF, or place Front & Back of an ID card onto a single A4 sheet.",
+    specs: "1-per-Page or 2-Up ID Layout • Crisp A4",
+    ctaLabel: "Convert Images to PDF",
+    accent: "sky",
   },
   {
     slug: "/exam-photo-resizer/",
-    navLabel: "Exam & Passport Photo",
+    navLabel: "Exam Photo KB",
+    category: "Govt Forms",
     title: "UPSC, SSC & Passport Photo Prep",
     shortDesc:
-      "Resize your photo or signature to official dimensions and exact KB limits for Indian government exams, Passport, and PAN forms.",
-    ctaLabel: "Prepare Exam or Passport Photo",
-    badge: "Exact KB",
-    color: "amber",
+      "Resize your photo or signature to official pixel dimensions and exact KB limits for Indian government applications.",
+    specs: "UPSC 550px • SSC <50KB • Signature <20KB",
+    ctaLabel: "Resize Exam Photo",
+    accent: "amber",
   },
   {
     slug: "/social-resizer/",
-    navLabel: "Reels & LinkedIn Crop",
+    navLabel: "Reels & LinkedIn",
+    category: "Creators",
     title: "Reels, LinkedIn & YouTube Sizing",
     shortDesc:
-      "Frame photos cleanly for 9:16 Instagram Reels, 4:5 LinkedIn posts, 1:1 carousels, or 16:9 YouTube thumbnails in seconds.",
-    ctaLabel: "Format Social Images",
-    badge: "Creators",
-    color: "indigo",
+      "Crop and export crisp images for 9:16 Instagram Reels, 4:5 LinkedIn posts, 1:1 carousels, or 16:9 YouTube thumbnails.",
+    specs: "1080×1920 • 1080×1350 • 1280×720",
+    ctaLabel: "Format Social Image",
+    accent: "indigo",
   },
 ];
