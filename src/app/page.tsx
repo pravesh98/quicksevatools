@@ -61,15 +61,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
       />
 
-      {/* Editorial Hero */}
-      <section className="max-w-2xl space-y-2.5">
-        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
-          Free Tax, PDF &amp; Photo Tools
-        </h1>
-        <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-          Rent receipts, HRA, EMI, SIP, PDF tools, and exam photo resizing in one place.
-        </p>
-      </section>
+      <h1 className="sr-only">QuickSevaTool — Free Tax, PDF &amp; Photo Tools</h1>
 
       {/* Searchable & Categorized Directory */}
       <ToolDirectory />
