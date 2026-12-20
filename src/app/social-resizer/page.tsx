@@ -62,9 +62,9 @@ export default function SocialResizerPage() {
         </p>
       </header>
 
-      <AdSlot slotId="7777777777" format="horizontal" />
-
       <SocialResizerTool />
+
+      <AdSlot slotId={SITE_CONFIG.adSlots.socialResizerBottom} format="horizontal" />
 
       <article className="m-card p-6 sm:p-8 space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
         <h2 className="text-xl font-bold text-slate-900">

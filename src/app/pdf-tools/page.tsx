@@ -63,9 +63,9 @@ export default function PdfToolsPage() {
         </p>
       </header>
 
-      <AdSlot slotId="5555555555" format="horizontal" />
-
       <PdfToolsClient />
+
+      <AdSlot slotId={SITE_CONFIG.adSlots.pdfToolsBottom} format="horizontal" />
 
       <article className="m-card p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
         <h2 className="text-xl font-bold text-slate-900">

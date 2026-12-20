@@ -88,9 +88,9 @@ export default function RentReceiptPage() {
         </p>
       </header>
 
-      <AdSlot slotId="3333333333" format="horizontal" />
-
       <RentReceiptTool />
+
+      <AdSlot slotId={SITE_CONFIG.adSlots.rentReceiptBottom} format="horizontal" />
 
       {/* Human-Readable Editorial Guide for SEO */}
       <article className="m-card p-6 sm:p-8 space-y-6 text-sm sm:text-base text-slate-700 leading-relaxed">
@@ -154,8 +154,6 @@ export default function RentReceiptPage() {
           </div>
         </div>
       </article>
-
-      <AdSlot slotId="4444444444" format="horizontal" />
     </div>
   );
 }

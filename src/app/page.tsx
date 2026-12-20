@@ -38,8 +38,6 @@ export default function HomePage() {
         </p>
       </section>
 
-      <AdSlot slotId="1111111111" format="horizontal" />
-
       {/* Searchable & Categorized Directory */}
       <ToolDirectory />
 
@@ -162,7 +160,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <AdSlot slotId="2222222222" format="horizontal" />
+      <AdSlot slotId={SITE_CONFIG.adSlots.homeBottom} format="horizontal" />
     </div>
   );
 }

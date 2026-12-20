@@ -60,9 +60,9 @@ export default function TaxRegimePage() {
         </p>
       </header>
 
-      <AdSlot slotId="8888888888" format="horizontal" />
-
       <TaxRegimeTool />
+
+      <AdSlot slotId={SITE_CONFIG.adSlots.taxRegimeBottom} format="horizontal" />
 
       <article className="m-card p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
         <h2 className="text-xl font-bold text-slate-900">

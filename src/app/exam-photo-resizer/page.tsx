@@ -63,9 +63,9 @@ export default function ExamPhotoPage() {
         </p>
       </header>
 
-      <AdSlot slotId="6666666666" format="horizontal" />
-
       <ExamPhotoTool />
+
+      <AdSlot slotId={SITE_CONFIG.adSlots.examPhotoBottom} format="horizontal" />
 
       <article className="m-card p-6 sm:p-8 space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
         <h2 className="text-xl font-bold text-slate-900">

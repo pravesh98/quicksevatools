@@ -60,9 +60,9 @@ export default function ImageToPdfPage() {
         </p>
       </header>
 
-      <AdSlot slotId="9999999999" format="horizontal" />
-
       <ImageToPdfTool />
+
+      <AdSlot slotId={SITE_CONFIG.adSlots.imageToPdfBottom} format="horizontal" />
     </div>
   );
 }
