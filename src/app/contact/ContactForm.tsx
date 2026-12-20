@@ -26,15 +26,26 @@ export function ContactForm() {
 
     setSending(true);
     try {
-      const endpoint = SITE_CONFIG.contactFormEndpoint.trim();
-      if (endpoint) {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ name, email, topic, message }),
-        });
-        if (!res.ok) throw new Error("Could not send message. Please try again.");
-      }
+      const endpoint =
+        SITE_CONFIG.contactFormEndpoint.trim() ||
+        "https://formsubmit.co/ajax/annuradha3651@gmail.com";
+
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          _replyto: email.trim(),
+          topic,
+          message: message.trim(),
+          _cc: "shukla.pravesh7@gmail.com",
+          _subject: `QuickSevaTool Contact: ${topic}`,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      if (!res.ok) throw new Error("Could not send message. Please try again.");
       setSubmitted(true);
       setName("");
       setEmail("");
