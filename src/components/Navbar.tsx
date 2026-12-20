@@ -130,6 +130,8 @@ export function Footer() {
         <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-slate-500">
           {[
             { href: "/hra-calculator/", label: "HRA Calculator" },
+            { href: "/emi-calculator/", label: "Loan EMI Calculator" },
+            { href: "/sip-calculator/", label: "SIP Calculator" },
             { href: "/merge-pdf/", label: "Merge PDF" },
             { href: "/split-pdf/", label: "Split PDF" },
             { href: "/compress-pdf/", label: "Compress PDF" },

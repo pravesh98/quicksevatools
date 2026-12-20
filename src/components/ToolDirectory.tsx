@@ -3,7 +3,7 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { ArrowRight, Search, X } from "lucide-react";
-import { TOOLS, TOOL_GROUPS, type ToolGroup, type ToolItem } from "@/lib/siteConfig";
+import { TOOLS, DIRECT_TOOLS, TOOL_GROUPS, type ToolGroup, type ToolItem } from "@/lib/siteConfig";
 
 const ACCENT_STYLES: Record<ToolItem["accent"], { border: string; tag: string; link: string }> = {
   teal: {
@@ -97,11 +97,20 @@ export function ToolDirectory() {
   const suggestions = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    return TOOLS.filter(
-      (t) =>
-        t.title.toLowerCase().includes(q) ||
-        t.keywords.some((k) => k.includes(q))
-    ).slice(0, 4);
+    const all = [
+      ...DIRECT_TOOLS,
+      ...TOOLS.map((t) => ({ slug: t.slug, title: t.title, specs: t.specs, keywords: t.keywords })),
+    ];
+    const seen = new Set<string>();
+    return all
+      .filter((t) => {
+        if (seen.has(t.slug)) return false;
+        const match =
+          t.title.toLowerCase().includes(q) || t.keywords.some((k) => k.includes(q));
+        if (match) seen.add(t.slug);
+        return match;
+      })
+      .slice(0, 5);
   }, [query]);
 
   const showGrouped = activeGroup === "All" && !query.trim();

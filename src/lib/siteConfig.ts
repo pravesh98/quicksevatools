@@ -13,6 +13,8 @@ export const SITE_CONFIG = {
     homeBottom: "",
     rentReceiptBottom: "",
     taxRegimeBottom: "",
+    emiBottom: "",
+    sipBottom: "",
     pdfToolsBottom: "",
     imageToPdfBottom: "",
     examPhotoBottom: "",
@@ -74,6 +76,32 @@ export const TOOLS: ToolItem[] = [
     keywords: ["tax", "income tax", "old regime", "new regime", "80c", "80d", "nps", "salary", "in hand"],
   },
   {
+    slug: "/emi-calculator/",
+    navLabel: "Loan EMI",
+    group: "Tax & Money",
+    category: "Loans",
+    title: "Home, Car & Personal Loan EMI",
+    shortDesc:
+      "Check your monthly loan EMI, total interest payable, and principal vs interest ratio in seconds.",
+    specs: "Home • Car • Personal Loan • Reducing Balance",
+    ctaLabel: "Calculate Loan EMI",
+    accent: "teal",
+    keywords: ["emi", "home loan", "car loan", "personal loan", "interest", "bank", "tenure"],
+  },
+  {
+    slug: "/sip-calculator/",
+    navLabel: "SIP & Lumpsum",
+    group: "Tax & Money",
+    category: "Investments",
+    title: "SIP & Lumpsum Return Calculator",
+    shortDesc:
+      "Estimate mutual fund wealth gained over 5, 10, or 20 years for monthly SIP or one-time lumpsum investments.",
+    specs: "Monthly SIP • Lumpsum • Compounding",
+    ctaLabel: "Calculate SIP Returns",
+    accent: "emerald",
+    keywords: ["sip", "mutual fund", "lumpsum", "elss", "compounding", "investment", "wealth", "return"],
+  },
+  {
     slug: "/pdf-tools/",
     navLabel: "PDF Merge & Split",
     group: "PDF & Documents",
@@ -124,5 +152,74 @@ export const TOOLS: ToolItem[] = [
     ctaLabel: "Format Social Image",
     accent: "indigo",
     keywords: ["instagram", "reels", "linkedin", "youtube", "thumbnail", "crop", "aspect ratio", "4:5", "9:16"],
+  },
+];
+
+export const DIRECT_TOOLS: { slug: string; title: string; specs: string; keywords: string[] }[] = [
+  {
+    slug: "/hra-calculator/",
+    title: "HRA Exemption Calculator (Rule 2A)",
+    specs: "Metro 50% vs Non-Metro 40% • Old Tax Regime",
+    keywords: ["hra", "metro", "exemption", "rule 2a", "basic salary"],
+  },
+  {
+    slug: "/merge-pdf/",
+    title: "Merge PDF Files Online",
+    specs: "Combine & Reorder PDFs • Lossless",
+    keywords: ["merge", "combine", "join pdf"],
+  },
+  {
+    slug: "/split-pdf/",
+    title: "Split PDF & Extract Pages",
+    specs: "Extract Custom Page Ranges (1-3, 5)",
+    keywords: ["split", "extract", "cut pdf"],
+  },
+  {
+    slug: "/compress-pdf/",
+    title: "Compress PDF File Size",
+    specs: "Strip Metadata & Shrink PDF Bloat",
+    keywords: ["compress", "reduce size", "shrink pdf"],
+  },
+  {
+    slug: "/id-card-pdf/",
+    title: "Aadhaar & PAN Front-Back on 1 A4 PDF",
+    specs: "2-Up ID Card Layout • Print Ready",
+    keywords: ["aadhaar", "pan", "voter id", "id card", "front back", "kyc"],
+  },
+  {
+    slug: "/upsc-photo-resizer/",
+    title: "UPSC Photo Resizer (550×550 px)",
+    specs: "20 KB to 300 KB JPG • Square",
+    keywords: ["upsc", "civil services", "550"],
+  },
+  {
+    slug: "/ssc-photo-resizer/",
+    title: "SSC Photo & Signature Resizer",
+    specs: "Photo <50 KB • Signature <20 KB",
+    keywords: ["ssc", "cgl", "chsl", "signature", "50kb", "20kb"],
+  },
+  {
+    slug: "/passport-photo-resizer/",
+    title: "Indian Passport Photo Resizer (35×45 mm)",
+    specs: "413×531 px • White Background",
+    keywords: ["passport", "visa", "35x45"],
+  },
+  {
+    slug: "/reels-image-resizer/",
+    title: "Instagram Reels & Story Resizer (9:16)",
+    specs: "1080×1920 px Vertical",
+    keywords: ["reels", "story", "instagram", "9:16"],
+  },
+  {
+    slug: "/linkedin-image-resizer/",
+    title: "LinkedIn Portrait Post Resizer (4:5)",
+    specs: "1080×1350 px Mobile Feed",
+    keywords: ["linkedin", "4:5", "portrait"],
+  },
+  {
+    slug: "/youtube-thumbnail-resizer/",
+    title: "YouTube Thumbnail Resizer (16:9)",
+    specs: "1280×720 px Widescreen",
+    keywords: ["youtube", "thumbnail", "16:9"],
   },
 ];
