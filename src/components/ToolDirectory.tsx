@@ -38,6 +38,14 @@ const ACCENT_STYLES: Record<ToolItem["accent"], { border: string; tag: string; l
   },
 };
 
+const QUICK_SUGGESTIONS = [
+  { label: "HRA Receipt", q: "hra" },
+  { label: "Old vs New Tax", q: "tax" },
+  { label: "Aadhaar A4 PDF", q: "aadhaar" },
+  { label: "SSC 50KB Photo", q: "ssc" },
+  { label: "Compress PDF", q: "compress" },
+];
+
 function ToolCard({ tool }: { tool: ToolItem }) {
   const style = ACCENT_STYLES[tool.accent];
   return (
@@ -69,6 +77,7 @@ function ToolCard({ tool }: { tool: ToolItem }) {
 export function ToolDirectory() {
   const [query, setQuery] = useState("");
   const [activeGroup, setActiveGroup] = useState<"All" | ToolGroup>("All");
+  const [focused, setFocused] = useState(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -85,39 +94,89 @@ export function ToolDirectory() {
     });
   }, [query, activeGroup]);
 
+  const suggestions = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return [];
+    return TOOLS.filter(
+      (t) =>
+        t.title.toLowerCase().includes(q) ||
+        t.keywords.some((k) => k.includes(q))
+    ).slice(0, 4);
+  }, [query]);
+
   const showGrouped = activeGroup === "All" && !query.trim();
 
   return (
     <section className="space-y-6">
-      {/* Search + Category Filter Bar */}
-      <div className="m-card p-4 sm:p-5 space-y-4">
-        <div className="m-input-field !mt-1">
-          <Search className="h-4 w-4 text-slate-400 absolute left-1 bottom-3.5 pointer-events-none" />
-          <input
-            id="toolSearch"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="e.g. HRA, Aadhaar, SSC 50KB, tax, PDF..."
-            aria-label="Search tools"
-            className="!pl-7 !pr-10"
-          />
-          <label htmlFor="toolSearch" className="!left-7">
-            Search Helpers &amp; Calculators
-          </label>
-          {query && (
-            <button
-              type="button"
-              aria-label="Clear search"
-              onClick={() => setQuery("")}
-              className="absolute right-0 bottom-1.5 inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700"
-            >
-              <X className="h-4 w-4" />
-            </button>
+      {/* Clean Search + Smart Suggestions + Category Filter */}
+      <div className="m-card p-4 sm:p-6 space-y-4">
+        <div className="relative">
+          <div className="m-input-field !mt-0 !mb-0">
+            <Search className="h-4 w-4 text-slate-400 absolute left-1 bottom-3.5 pointer-events-none" />
+            <input
+              id="toolSearch"
+              type="text"
+              value={query}
+              onFocus={() => setFocused(true)}
+              onBlur={() => setTimeout(() => setFocused(false), 150)}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Type a task like HRA, Aadhaar, SSC 50KB, tax, PDF..."
+              aria-label="Search helpers"
+              className="!pl-7 !pr-10"
+            />
+            <label htmlFor="toolSearch" className="!left-7">
+              Find What You Need
+            </label>
+            {query && (
+              <button
+                type="button"
+                aria-label="Clear search"
+                onClick={() => setQuery("")}
+                className="absolute right-0 bottom-1.5 inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+
+          {/* Smart Live Suggestions Dropdown */}
+          {focused && suggestions.length > 0 && (
+            <div className="absolute left-0 right-0 top-full z-20 mt-1 rounded-xl border border-slate-200 bg-white shadow-lg divide-y divide-slate-100 overflow-hidden">
+              {suggestions.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={item.slug}
+                  className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-purple-50/70 transition-colors"
+                >
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold text-slate-900 truncate">{item.title}</div>
+                    <div className="text-xs text-slate-500 truncate">{item.specs}</div>
+                  </div>
+                  <ArrowRight className="h-4 w-4 text-purple-600 shrink-0" />
+                </Link>
+              ))}
+            </div>
           )}
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        {/* Popular Quick Suggestions (1-Tap on Mobile) */}
+        {!query && (
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="text-slate-400 font-medium mr-1">Popular:</span>
+            {QUICK_SUGGESTIONS.map((s) => (
+              <button
+                key={s.q}
+                type="button"
+                onClick={() => setQuery(s.q)}
+                className="rounded-md bg-slate-100 hover:bg-purple-50 hover:text-purple-700 px-2.5 py-1 font-medium text-slate-600 transition-colors cursor-pointer"
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div className="flex flex-wrap gap-2 pt-1">
           <button
             type="button"
             onClick={() => setActiveGroup("All")}
