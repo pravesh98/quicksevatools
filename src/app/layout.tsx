@@ -60,16 +60,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <html lang="en">
-      <body className={`${inter.className} min-h-screen flex flex-col`}>
-        {/* Google AdSense Auto-Script (activates when adsenseClientId is set in siteConfig.ts) */}
+      <head>
+        {/* Google AdSense Auto-Script directly in <head> for instant AdSense crawler verification */}
         {pubId && (
-          <Script
+          <script
             async
-            strategy="afterInteractive"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${pubId}`}
             crossOrigin="anonymous"
           />
         )}
+      </head>
+      <body className={`${inter.className} min-h-screen flex flex-col`}>
 
         {/* Google Analytics 4 (activates when gaMeasurementId is set in siteConfig.ts) */}
         {gaId && (
