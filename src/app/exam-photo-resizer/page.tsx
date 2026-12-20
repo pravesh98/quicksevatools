@@ -49,20 +49,6 @@ export default function ExamPhotoPage() {
         path="/exam-photo-resizer/"
       />
 
-      <header className="space-y-2.5 max-w-3xl">
-        <span className="inline-block rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-semibold text-amber-800">
-          UPSC • SSC • Passport • PAN
-        </span>
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-          Exam &amp; Passport Photo Prep (Exact KB &amp; Dimensions)
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Filling out a UPSC, SSC, Passport Seva, or NSDL PAN form and getting &ldquo;file size
-          too large&rdquo; errors? Pick your portal below, upload from your phone gallery, and get
-          an exact-KB JPG in one tap.
-        </p>
-      </header>
-
       <ExamPhotoTool />
 
       <AdSlot slotId={SITE_CONFIG.adSlots.examPhotoBottom} format="horizontal" />

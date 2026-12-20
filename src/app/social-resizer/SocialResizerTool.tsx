@@ -10,8 +10,37 @@ const SOCIAL_PRESETS = [
   { id: "youtube", label: "YouTube Thumbnail (16:9)", w: 1280, h: 720 },
 ];
 
-export function SocialResizerTool() {
-  const [presetId, setPresetId] = useState("reels");
+const SOCIAL_COPY: Record<string, { badge: string; title: string; desc: string }> = {
+  reels: {
+    badge: "Instagram Reels & Stories",
+    title: "Instagram Reels & Story Image Resizer (9:16)",
+    desc: "Frame vertical covers and Story graphics cleanly to 1080×1920 px without awkward cropping on mobile.",
+  },
+  linkedin: {
+    badge: "LinkedIn Mobile Feed",
+    title: "LinkedIn Portrait Post Resizer (4:5)",
+    desc: "Export crisp 1080×1350 px vertical images that take up maximum screen space on the mobile LinkedIn feed.",
+  },
+  square: {
+    badge: "Instagram & Carousels",
+    title: "Square Social Post Resizer (1:1)",
+    desc: "Crop photos neatly into 1080×1080 px square format for Instagram posts, WhatsApp status, and carousels.",
+  },
+  youtube: {
+    badge: "YouTube Creators",
+    title: "YouTube Thumbnail Resizer (16:9)",
+    desc: "Export sharp 1280×720 px widescreen thumbnails ready for YouTube Studio uploads.",
+  },
+};
+
+export function SocialResizerTool({
+  initialPreset = "reels",
+  showDynamicHeader = true,
+}: {
+  initialPreset?: "reels" | "linkedin" | "square" | "youtube";
+  showDynamicHeader?: boolean;
+}) {
+  const [presetId, setPresetId] = useState<string>(initialPreset);
   const [quality, setQuality] = useState(90);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [sizeKb, setSizeKb] = useState<number | null>(null);
@@ -63,8 +92,23 @@ export function SocialResizerTool() {
     reader.readAsDataURL(file);
   };
 
+  const activeCopy = SOCIAL_COPY[presetId] || SOCIAL_COPY.reels;
+
   return (
-    <div className="m-card p-5 sm:p-7 space-y-6">
+    <div className="space-y-8">
+      {showDynamicHeader && (
+        <header className="space-y-2.5 max-w-3xl">
+          <span className="inline-block rounded-full bg-indigo-50 border border-indigo-200 px-3 py-1 text-xs font-semibold text-indigo-700">
+            {activeCopy.badge}
+          </span>
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+            {activeCopy.title}
+          </h1>
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{activeCopy.desc}</p>
+        </header>
+      )}
+
+      <div className="m-card p-5 sm:p-7 space-y-6">
       <div className="space-y-2">
         <div className="text-xs font-semibold text-slate-600">Select Platform Format</div>
         <div className="flex flex-wrap gap-2">
@@ -135,6 +179,7 @@ export function SocialResizerTool() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

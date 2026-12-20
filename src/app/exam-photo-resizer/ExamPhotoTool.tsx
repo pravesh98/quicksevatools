@@ -11,11 +11,46 @@ const PRESETS = [
   { id: "pan", label: "PAN Card (NSDL / UTI)", width: 213, height: 213, targetKb: 45 },
 ];
 
-export function ExamPhotoTool() {
-  const [presetId, setPresetId] = useState("ssc");
-  const [width, setWidth] = useState(413);
-  const [height, setHeight] = useState(531);
-  const [targetKb, setTargetKb] = useState(45);
+const PRESET_COPY: Record<string, { badge: string; title: string; desc: string }> = {
+  upsc: {
+    badge: "UPSC Civil Services",
+    title: "UPSC Photo Resizer (550×550 px, 20–300 KB)",
+    desc: "Resize and compress your passport photograph to official UPSC square dimensions (550×550 px) under 150 KB in one tap.",
+  },
+  ssc: {
+    badge: "SSC CGL / CHSL / MTS",
+    title: "SSC Photo Resizer (3.5×4.5 cm, Under 50 KB)",
+    desc: "Resize your photo to 3.5×4.5 cm (413×531 px) and compress cleanly below 50 KB for SSC online application forms.",
+  },
+  ssc_sig: {
+    badge: "SSC Signature",
+    title: "SSC Signature Resizer (Under 20 KB)",
+    desc: "Fit your scanned signature cleanly onto a white background under 20 KB without stretching or blurring.",
+  },
+  passport: {
+    badge: "Passport Seva India",
+    title: "Indian Passport Photo Prep (35×45 mm)",
+    desc: "Crop and format your photo to official 35×45 mm (413×531 px) Indian Passport proportions with a clean white background.",
+  },
+  pan: {
+    badge: "NSDL / UTIITSL PAN",
+    title: "PAN Card Photo Resizer (213×213 px, Under 50 KB)",
+    desc: "Resize your photo to 213×213 px square dimensions under 50 KB for NSDL and UTIITSL PAN card applications.",
+  },
+};
+
+export function ExamPhotoTool({
+  initialPreset = "ssc",
+  showDynamicHeader = true,
+}: {
+  initialPreset?: "upsc" | "ssc" | "ssc_sig" | "passport" | "pan";
+  showDynamicHeader?: boolean;
+}) {
+  const init = PRESETS.find((x) => x.id === initialPreset) || PRESETS[1];
+  const [presetId, setPresetId] = useState(init.id);
+  const [width, setWidth] = useState(init.width);
+  const [height, setHeight] = useState(init.height);
+  const [targetKb, setTargetKb] = useState(init.targetKb);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [resultSizeKb, setResultSizeKb] = useState<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -98,8 +133,23 @@ export function ExamPhotoTool() {
     reader.readAsDataURL(file);
   };
 
+  const activeCopy = PRESET_COPY[presetId] || PRESET_COPY.ssc;
+
   return (
-    <div className="m-card p-5 sm:p-7 space-y-6">
+    <div className="space-y-8">
+      {showDynamicHeader && (
+        <header className="space-y-2.5 max-w-3xl">
+          <span className="inline-block rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-xs font-semibold text-amber-800">
+            {activeCopy.badge}
+          </span>
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+            {activeCopy.title}
+          </h1>
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{activeCopy.desc}</p>
+        </header>
+      )}
+
+      <div className="m-card p-5 sm:p-7 space-y-6">
       <div className="space-y-2">
         <div className="text-xs font-semibold text-slate-600">
           Choose Exam or Document Preset
@@ -194,6 +244,7 @@ export function ExamPhotoTool() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

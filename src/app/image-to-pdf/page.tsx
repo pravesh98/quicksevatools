@@ -49,17 +49,6 @@ export default function ImageToPdfPage() {
         path="/image-to-pdf/"
       />
 
-      <header className="space-y-2.5 max-w-3xl">
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-          Convert Photos &amp; ID Cards to A4 PDF
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Need to send scanned marksheets, electricity bills, or both sides of an ID card as a
-          single clean PDF? Pick your layout, add your photos, and download an A4 PDF ready for
-          email or printing.
-        </p>
-      </header>
-
       <ImageToPdfTool />
 
       <AdSlot slotId={SITE_CONFIG.adSlots.imageToPdfBottom} format="horizontal" />

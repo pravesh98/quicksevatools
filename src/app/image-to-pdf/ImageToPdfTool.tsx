@@ -45,8 +45,27 @@ async function fileToJpegBytes(file: File): Promise<{ bytes: Uint8Array; width: 
   });
 }
 
-export function ImageToPdfTool() {
-  const [layout, setLayout] = useState<"single" | "id_card">("single");
+const LAYOUT_COPY = {
+  single: {
+    badge: "Documents • Marksheets • Bills",
+    title: "Convert JPG & PNG Photos to A4 PDF",
+    desc: "Place each photo or scanned document onto its own crisp A4 page, reorder them easily, and download one clean PDF.",
+  },
+  id_card: {
+    badge: "Aadhaar • PAN • Voter ID • DL",
+    title: "Combine Front & Back ID Card on 1 A4 PDF",
+    desc: "Upload the front photo first and back photo second to place both sides neatly onto a single A4 sheet for printing or KYC uploads.",
+  },
+} as const;
+
+export function ImageToPdfTool({
+  initialLayout = "single",
+  showDynamicHeader = true,
+}: {
+  initialLayout?: "single" | "id_card";
+  showDynamicHeader?: boolean;
+}) {
+  const [layout, setLayout] = useState<"single" | "id_card">(initialLayout);
   const [files, setFiles] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -154,8 +173,23 @@ export function ImageToPdfTool() {
     }
   };
 
+  const activeCopy = LAYOUT_COPY[layout];
+
   return (
-    <div className="m-card p-5 sm:p-7 space-y-6">
+    <div className="space-y-8">
+      {showDynamicHeader && (
+        <header className="space-y-2.5 max-w-3xl">
+          <span className="inline-block rounded-full bg-purple-50 border border-purple-200 px-3 py-1 text-xs font-semibold text-purple-700">
+            {activeCopy.badge}
+          </span>
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+            {activeCopy.title}
+          </h1>
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{activeCopy.desc}</p>
+        </header>
+      )}
+
+      <div className="m-card p-5 sm:p-7 space-y-6">
       <div className="space-y-2">
         <div className="text-xs font-semibold text-slate-600">Choose A4 Page Layout</div>
         <div className="flex flex-wrap gap-2">
@@ -266,6 +300,7 @@ export function ImageToPdfTool() {
           {status}
         </div>
       )}
+      </div>
     </div>
   );
 }

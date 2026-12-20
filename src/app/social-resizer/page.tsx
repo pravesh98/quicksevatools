@@ -49,19 +49,6 @@ export default function SocialResizerPage() {
         path="/social-resizer/"
       />
 
-      <header className="space-y-2.5 max-w-3xl">
-        <span className="inline-block rounded-full bg-indigo-50 border border-indigo-200 px-3 py-1 text-xs font-semibold text-indigo-700">
-          Creators • Mobile Feed Ready
-        </span>
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
-          Reels, LinkedIn &amp; YouTube Image Sizing
-        </h1>
-        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Publishing a LinkedIn carousel, Reels cover, or YouTube thumbnail and tired of awkward
-          cropping? Frame your image to exact platform dimensions right on your phone.
-        </p>
-      </header>
-
       <SocialResizerTool />
 
       <AdSlot slotId={SITE_CONFIG.adSlots.socialResizerBottom} format="horizontal" />
