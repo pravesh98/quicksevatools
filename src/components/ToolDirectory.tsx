@@ -91,22 +91,26 @@ export function ToolDirectory() {
     <section className="space-y-6">
       {/* Search + Category Filter Bar */}
       <div className="m-card p-4 sm:p-5 space-y-4">
-        <div className="relative">
-          <Search className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <div className="m-input-field !mt-1">
+          <Search className="h-4 w-4 text-slate-400 absolute left-1 bottom-3.5 pointer-events-none" />
           <input
+            id="toolSearch"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by task (e.g. HRA, Aadhaar, SSC 50KB, tax, PDF)..."
+            placeholder="e.g. HRA, Aadhaar, SSC 50KB, tax, PDF..."
             aria-label="Search tools"
-            className="w-full min-h-[46px] rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-10 text-base text-slate-900 placeholder:text-slate-400 focus:border-purple-600 focus:bg-white focus:outline-none transition-colors"
+            className="!pl-7 !pr-10"
           />
+          <label htmlFor="toolSearch" className="!left-7">
+            Search Helpers &amp; Calculators
+          </label>
           {query && (
             <button
               type="button"
               aria-label="Clear search"
               onClick={() => setQuery("")}
-              className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700"
+              className="absolute right-0 bottom-1.5 inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700"
             >
               <X className="h-4 w-4" />
             </button>
