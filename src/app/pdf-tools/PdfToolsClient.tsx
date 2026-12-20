@@ -245,31 +245,31 @@ export function PdfToolsClient({
       )}
 
       <div className="m-card p-5 sm:p-7 space-y-6">
-      {/* Mode Switcher */}
-      <div className="flex flex-wrap gap-2">
+      {/* Mode Switcher (Clean Single Row on Mobile) */}
+      <div className="grid grid-cols-3 gap-2">
         <button
           type="button"
           onClick={() => switchMode("merge")}
-          className={`m-chip gap-2 ${mode === "merge" ? "active" : ""}`}
+          className={`m-chip !px-2 gap-1.5 ${mode === "merge" ? "active" : ""}`}
         >
-          <FilePlus2 className="h-4 w-4" />
-          <span>Combine PDFs</span>
+          <FilePlus2 className="h-4 w-4 shrink-0" />
+          <span>Merge</span>
         </button>
         <button
           type="button"
           onClick={() => switchMode("split")}
-          className={`m-chip gap-2 ${mode === "split" ? "active" : ""}`}
+          className={`m-chip !px-2 gap-1.5 ${mode === "split" ? "active" : ""}`}
         >
-          <Scissors className="h-4 w-4" />
-          <span>Split / Extract</span>
+          <Scissors className="h-4 w-4 shrink-0" />
+          <span>Split</span>
         </button>
         <button
           type="button"
           onClick={() => switchMode("compress")}
-          className={`m-chip gap-2 ${mode === "compress" ? "active" : ""}`}
+          className={`m-chip !px-2 gap-1.5 ${mode === "compress" ? "active" : ""}`}
         >
-          <Minimize2 className="h-4 w-4" />
-          <span>Compress PDF</span>
+          <Minimize2 className="h-4 w-4 shrink-0" />
+          <span>Compress</span>
         </button>
       </div>
 

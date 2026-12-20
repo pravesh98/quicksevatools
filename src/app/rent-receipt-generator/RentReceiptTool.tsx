@@ -52,6 +52,62 @@ function numberToIndianWords(num: number): string {
 }
 
 const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const PAN_REGEX = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
+const YEAR_OPTIONS = [2023, 2024, 2025, 2026, 2027, 2028];
+
+function MonthYearSelect({
+  id,
+  label,
+  value,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (ym: string) => void;
+}) {
+  const [yrStr, moStr] = value.split("-");
+  const curYear = Number(yrStr) || 2026;
+  const curMonth = Number(moStr) || 4;
+
+  return (
+    <div className="space-y-1 pt-2">
+      <div className="text-xs font-semibold text-slate-600">{label}</div>
+      <div className="grid grid-cols-2 gap-2">
+        <select
+          id={`${id}-month`}
+          aria-label={`${label} Month`}
+          value={curMonth}
+          onChange={(e) =>
+            onChange(`${curYear}-${String(Number(e.target.value)).padStart(2, "0")}`)
+          }
+          className="h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900 focus:border-purple-600 focus:outline-none"
+        >
+          {MONTH_NAMES.map((m, idx) => (
+            <option key={m} value={idx + 1}>
+              {m}
+            </option>
+          ))}
+        </select>
+        <select
+          id={`${id}-year`}
+          aria-label={`${label} Year`}
+          value={curYear}
+          onChange={(e) =>
+            onChange(`${e.target.value}-${String(curMonth).padStart(2, "0")}`)
+          }
+          className="h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm font-medium text-slate-900 focus:border-purple-600 focus:outline-none"
+        >
+          {YEAR_OPTIONS.map((y) => (
+            <option key={y} value={y}>
+              {y}
+            </option>
+          ))}
+        </select>
+      </div>
+    </div>
+  );
+}
 
 function getMonthPeriodList(fromYm: string, toYm: string) {
   const [fy, fm] = fromYm.split("-").map(Number);
@@ -123,10 +179,10 @@ export function RentReceiptTool({
   const [landlordName, setLandlordName] = useState("Suresh Verma");
   const [landlordPan, setLandlordPan] = useState("");
   const [monthlyRent, setMonthlyRent] = useState(22000);
-  const [address, setAddress] = useState("Flat 402, Sector 52, Noida, Uttar Pradesh 201301");
+  const [address, setAddress] = useState("Flat 402, Sector 52, Noida 201301");
   const [fromMonth, setFromMonth] = useState("2026-04");
   const [toMonth, setToMonth] = useState("2026-06");
-  const [paymentMode, setPaymentMode] = useState<"UPI / Bank Transfer" | "Cheque" | "Cash">("UPI / Bank Transfer");
+  const [paymentMode, setPaymentMode] = useState<"UPI / Bank" | "Cheque" | "Cash">("UPI / Bank");
   const [txRef, setTxRef] = useState("");
   const [receiptMode, setReceiptMode] = useState<"monthly" | "single">("monthly");
   const [generating, setGenerating] = useState(false);
@@ -142,6 +198,8 @@ export function RentReceiptTool({
   const periods = useMemo(() => getMonthPeriodList(fromMonth, toMonth), [fromMonth, toMonth]);
   const annualRentEstimate = monthlyRent * 12;
   const needsPan = annualRentEstimate > 100000;
+  const panTrimmed = landlordPan.trim().toUpperCase();
+  const panInvalid = panTrimmed.length > 0 && !PAN_REGEX.test(panTrimmed);
   const needsRevenueStamp = paymentMode === "Cash" && monthlyRent > 5000;
   const amountWords = useMemo(() => numberToIndianWords(monthlyRent), [monthlyRent]);
 
@@ -172,6 +230,7 @@ export function RentReceiptTool({
   }, [hraPeriod, basicSalary, daAmount, hraReceived, hraRentPaid, isMetro]);
 
   const handleDownloadPdf = async () => {
+    if (panInvalid) return;
     setGenerating(true);
     try {
       const pdfDoc = await PDFDocument.create();
@@ -472,34 +531,35 @@ export function RentReceiptTool({
                   type="text"
                   maxLength={10}
                   value={landlordPan}
-                  onChange={(e) => setLandlordPan(e.target.value.toUpperCase())}
+                  onChange={(e) =>
+                    setLandlordPan(e.target.value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase())
+                  }
                   placeholder="ABCDE1234F"
-                  className="uppercase"
+                  className={`uppercase ${panInvalid ? "!border-rose-500" : ""}`}
                 />
-                <label htmlFor="landlordPan">
-                  Landlord PAN {needsPan ? "(Mandatory > ₹1L/yr)" : "(Optional)"}
+                <label htmlFor="landlordPan" className={panInvalid ? "!text-rose-600" : ""}>
+                  Landlord PAN {needsPan ? "(Required > ₹1L/yr)" : "(Optional)"}
                 </label>
+                {panInvalid && (
+                  <span className="m-helper-text !text-rose-600">
+                    Enter valid 10-char PAN (e.g. ABCDE1234F)
+                  </span>
+                )}
               </div>
 
-              <div className="m-input-field">
-                <input
-                  id="fromMonth"
-                  type="month"
-                  value={fromMonth}
-                  onChange={(e) => setFromMonth(e.target.value)}
-                />
-                <label htmlFor="fromMonth">From Month</label>
-              </div>
+              <MonthYearSelect
+                id="fromMonth"
+                label="From Month"
+                value={fromMonth}
+                onChange={setFromMonth}
+              />
 
-              <div className="m-input-field">
-                <input
-                  id="toMonth"
-                  type="month"
-                  value={toMonth}
-                  onChange={(e) => setToMonth(e.target.value)}
-                />
-                <label htmlFor="toMonth">To Month</label>
-              </div>
+              <MonthYearSelect
+                id="toMonth"
+                label="To Month"
+                value={toMonth}
+                onChange={setToMonth}
+              />
             </div>
 
             <div className="m-input-field">
@@ -514,14 +574,14 @@ export function RentReceiptTool({
             </div>
 
             <div className="space-y-2 pt-1">
-              <div className="text-xs font-semibold text-slate-600">How did you pay rent?</div>
-              <div className="flex flex-wrap gap-2">
-                {(["UPI / Bank Transfer", "Cheque", "Cash"] as const).map((mode) => (
+              <div className="text-xs font-semibold text-slate-600">Payment Mode</div>
+              <div className="grid grid-cols-3 gap-2">
+                {(["UPI / Bank", "Cheque", "Cash"] as const).map((mode) => (
                   <button
                     key={mode}
                     type="button"
                     onClick={() => setPaymentMode(mode)}
-                    className={`m-chip ${paymentMode === mode ? "active" : ""}`}
+                    className={`m-chip !px-2 ${paymentMode === mode ? "active" : ""}`}
                   >
                     {mode}
                   </button>
@@ -568,14 +628,16 @@ export function RentReceiptTool({
               <button
                 type="button"
                 onClick={handleDownloadPdf}
-                disabled={generating}
-                className="m-btn w-full sm:w-auto"
+                disabled={generating || panInvalid}
+                className="m-btn w-full sm:w-auto whitespace-nowrap"
               >
-                <Download className="h-4 w-4" />
+                <Download className="h-4 w-4 shrink-0" />
                 <span>
                   {generating
                     ? "Preparing PDF..."
-                    : `Download ${receiptMode === "monthly" ? `${periods.length || 1} Monthly` : "Consolidated"} Receipt PDF`}
+                    : receiptMode === "monthly"
+                      ? `Download PDF (${periods.length || 1} Receipt${(periods.length || 1) > 1 ? "s" : ""})`
+                      : "Download Receipt PDF"}
                 </span>
               </button>
             </div>

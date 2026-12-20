@@ -30,8 +30,8 @@ export default function EmiCalculatorPage() {
           Loan EMI Calculator (India)
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Check your exact monthly EMI and how much total interest you pay over the loan tenure
-          before signing with a bank or NBFC.
+          Calculate monthly EMI, total interest payable, and principal breakdown for Home, Car,
+          and Personal loans.
         </p>
       </header>
 

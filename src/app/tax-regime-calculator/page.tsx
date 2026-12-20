@@ -55,8 +55,8 @@ export default function TaxRegimePage() {
           Old vs New Tax Regime Calculator (India)
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Unsure whether to pick the New Tax Regime or claim HRA, 80C, and 80D under the Old
-          Regime? Enter your salary and deductions below for an instant side-by-side comparison.
+          Compare your annual income tax under the New Tax Regime and Old Tax Regime with HRA, 80C,
+          80D, and NPS deductions.
         </p>
       </header>
 

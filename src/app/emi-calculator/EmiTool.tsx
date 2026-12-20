@@ -3,9 +3,9 @@
 import { useState, useMemo } from "react";
 
 const LOAN_PRESETS = [
-  { id: "home", label: "Home Loan (8.5%)", amount: 3500000, rate: 8.5, years: 20 },
-  { id: "car", label: "Car Loan (9.2%)", amount: 800000, rate: 9.2, years: 5 },
-  { id: "personal", label: "Personal Loan (11.5%)", amount: 300000, rate: 11.5, years: 3 },
+  { id: "home", label: "Home 8.5%", amount: 3500000, rate: 8.5, years: 20 },
+  { id: "car", label: "Car 9.2%", amount: 800000, rate: 9.2, years: 5 },
+  { id: "personal", label: "Personal 11.5%", amount: 300000, rate: 11.5, years: 3 },
 ];
 
 export function EmiTool() {
@@ -54,14 +54,14 @@ export function EmiTool() {
     <div className="grid gap-8 lg:grid-cols-12 items-start">
       <div className="lg:col-span-6 m-card p-5 sm:p-7 space-y-5">
         <div className="space-y-2">
-          <div className="text-xs font-semibold text-slate-600">Loan Type Preset</div>
-          <div className="flex flex-wrap gap-2">
+          <div className="text-xs font-semibold text-slate-600">Loan Type</div>
+          <div className="grid grid-cols-3 gap-2">
             {LOAN_PRESETS.map((p) => (
               <button
                 key={p.id}
                 type="button"
                 onClick={() => selectPreset(p.id)}
-                className={`m-chip ${presetId === p.id ? "active" : ""}`}
+                className={`m-chip !px-2 text-xs ${presetId === p.id ? "active" : ""}`}
               >
                 {p.label}
               </button>

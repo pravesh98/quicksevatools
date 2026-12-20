@@ -101,9 +101,9 @@ export function TaxRegimeTool() {
       {/* Inputs */}
       <div className="lg:col-span-6 m-card p-5 sm:p-7 space-y-5">
         <div className="space-y-1">
-          <h2 className="text-xl font-bold text-slate-900">Your Salary &amp; Deductions</h2>
+          <h2 className="text-xl font-bold text-slate-900">Salary &amp; Deductions</h2>
           <p className="text-xs sm:text-sm text-slate-500">
-            Enter annual figures in ₹ to see which tax regime leaves more money in your pocket.
+            Enter annual figures in ₹ to compare tax liability under both regimes.
           </p>
         </div>
 

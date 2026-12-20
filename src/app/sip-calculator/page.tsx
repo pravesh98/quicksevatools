@@ -30,8 +30,7 @@ export default function SipCalculatorPage() {
           SIP &amp; Lumpsum Return Calculator
         </h1>
         <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-          Estimate how much wealth your monthly SIP or one-time mutual fund investment can build
-          over 5, 10, or 20 years.
+          Calculate estimated mutual fund returns for monthly SIP and one-time lumpsum investments.
         </p>
       </header>
 
