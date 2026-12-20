@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown } from "lucide-react";
+import { VisitorCounter } from "@/components/VisitorCounter";
 import { SITE_CONFIG, TOOLS, TOOL_GROUPS, type ToolGroup } from "@/lib/siteConfig";
 
 const EXTRA_LINKS_BY_GROUP: Record<ToolGroup, { href: string; label: string }[]> = {
@@ -250,8 +251,11 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-slate-100 py-4 text-center text-xs text-slate-400 px-4">
-        © {new Date().getFullYear()} {SITE_CONFIG.name}. Made with ❤️ in India.
+      <div className="border-t border-slate-100 py-4 px-4">
+        <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+          <span>© {new Date().getFullYear()} {SITE_CONFIG.name}. Made with ❤️ in India.</span>
+          <VisitorCounter />
+        </div>
       </div>
     </footer>
   );
