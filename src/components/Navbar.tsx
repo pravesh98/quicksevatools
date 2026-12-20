@@ -1,21 +1,71 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import { SITE_CONFIG, TOOLS } from "@/lib/siteConfig";
+import { Menu, X, ChevronDown } from "lucide-react";
+import { SITE_CONFIG, TOOLS, TOOL_GROUPS, type ToolGroup } from "@/lib/siteConfig";
+
+const EXTRA_LINKS_BY_GROUP: Record<ToolGroup, { href: string; label: string }[]> = {
+  "Tax & Money": [
+    { href: "/rent-receipt-generator/", label: "Rent Receipt Generator" },
+    { href: "/hra-calculator/", label: "HRA Exemption Calculator" },
+    { href: "/tax-regime-calculator/", label: "Old vs New Tax Regime" },
+    { href: "/emi-calculator/", label: "Loan EMI Calculator" },
+    { href: "/sip-calculator/", label: "SIP & Lumpsum Calculator" },
+  ],
+  "PDF & Documents": [
+    { href: "/merge-pdf/", label: "Merge PDFs" },
+    { href: "/split-pdf/", label: "Split / Extract PDF" },
+    { href: "/compress-pdf/", label: "Compress PDF" },
+    { href: "/image-to-pdf/", label: "Photos to A4 PDF" },
+    { href: "/id-card-pdf/", label: "Aadhaar / ID Front-Back PDF" },
+  ],
+  "Photos & Social": [
+    { href: "/upsc-photo-resizer/", label: "UPSC Photo (550×550)" },
+    { href: "/ssc-photo-resizer/", label: "SSC Photo & Signature" },
+    { href: "/passport-photo-resizer/", label: "Passport Photo (35×45 mm)" },
+    { href: "/reels-image-resizer/", label: "Instagram Reels (9:16)" },
+    { href: "/linkedin-image-resizer/", label: "LinkedIn Portrait (4:5)" },
+    { href: "/youtube-thumbnail-resizer/", label: "YouTube Thumbnail (16:9)" },
+  ],
+};
 
 export function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<ToolGroup | null>(null);
+  const navRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenGroup(null);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenGroup(null);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onDocClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDocClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5">
+    <header ref={navRef} className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link
           href="/"
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            setMobileOpen(false);
+            setOpenGroup(null);
+          }}
           className="flex items-center gap-2.5 font-extrabold text-slate-900 text-lg tracking-tight shrink-0"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-700 text-white text-xs font-black tracking-tighter">
@@ -26,61 +76,110 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-5 text-[13px] font-semibold text-slate-600">
-          {TOOLS.map((t) => {
-            const active = pathname?.startsWith(t.slug.replace(/\/$/, ""));
+        {/* Clean 3-Category Desktop Dropdowns */}
+        <nav className="hidden lg:flex items-center gap-2 text-sm font-semibold text-slate-700">
+          {TOOL_GROUPS.map((group) => {
+            const isOpen = openGroup === group;
+            const items = EXTRA_LINKS_BY_GROUP[group];
+            const hasActive = items.some((i) => pathname?.startsWith(i.href.replace(/\/$/, "")));
             return (
-              <Link
-                key={t.slug}
-                href={t.slug}
-                className={`transition-colors whitespace-nowrap ${
-                  active ? "text-purple-700" : "hover:text-slate-900"
-                }`}
-              >
-                {t.navLabel}
-              </Link>
+              <div key={group} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setOpenGroup(isOpen ? null : group)}
+                  className={`inline-flex items-center gap-1 rounded-lg px-3.5 py-2 transition-colors cursor-pointer ${
+                    isOpen || hasActive
+                      ? "bg-purple-50 text-purple-700"
+                      : "hover:bg-slate-100 hover:text-slate-900"
+                  }`}
+                >
+                  <span>{group}</span>
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`}
+                  />
+                </button>
+
+                {isOpen && (
+                  <div className="absolute right-0 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg z-50">
+                    {items.map((item) => {
+                      const active = pathname === item.href;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setOpenGroup(null)}
+                          className={`block rounded-lg px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
+                            active
+                              ? "bg-purple-50 text-purple-700 font-semibold"
+                              : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             );
           })}
+
+          <Link
+            href="/contact/"
+            className={`rounded-lg px-3.5 py-2 transition-colors ${
+              pathname === "/contact/"
+                ? "bg-purple-50 text-purple-700"
+                : "hover:bg-slate-100 hover:text-slate-900"
+            }`}
+          >
+            Contact
+          </Link>
         </nav>
 
         <button
           type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((v) => !v)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          onClick={() => setMobileOpen((v) => !v)}
           className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50"
         >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {/* Mobile / Tablet Navigation Drawer */}
-      {open && (
-        <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-1.5 shadow-lg">
-          {TOOLS.map((t) => {
-            const active = pathname?.startsWith(t.slug.replace(/\/$/, ""));
-            return (
-              <Link
-                key={t.slug}
-                href={t.slug}
-                onClick={() => setOpen(false)}
-                className={`block rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
-                  active
-                    ? "bg-purple-50 text-purple-800 border border-purple-200"
-                    : "text-slate-700 hover:bg-slate-50"
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span>{t.title}</span>
-                  <span className="text-[11px] font-medium text-slate-400">{t.category}</span>
-                </div>
-              </Link>
-            );
-          })}
-          <div className="pt-2.5 mt-2 border-t border-slate-100 flex flex-wrap gap-5 px-2 text-xs font-medium text-slate-500">
-            <Link href="/about/" onClick={() => setOpen(false)} className="py-1">About</Link>
-            <Link href="/privacy-policy/" onClick={() => setOpen(false)} className="py-1">Privacy</Link>
-            <Link href="/terms/" onClick={() => setOpen(false)} className="py-1">Terms</Link>
-            <Link href="/contact/" onClick={() => setOpen(false)} className="py-1">Contact</Link>
+      {/* Grouped Mobile Drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-4 shadow-lg max-h-[80vh] overflow-y-auto">
+          {TOOL_GROUPS.map((group) => (
+            <div key={group} className="space-y-1.5">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2">
+                {group}
+              </div>
+              <div className="grid gap-1">
+                {EXTRA_LINKS_BY_GROUP[group].map((item) => {
+                  const active = pathname === item.href;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`block rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
+                        active
+                          ? "bg-purple-50 text-purple-800 border border-purple-200"
+                          : "text-slate-700 hover:bg-slate-50"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+          <div className="pt-2.5 border-t border-slate-100 flex flex-wrap gap-5 px-2 text-xs font-medium text-slate-500">
+            <Link href="/about/" onClick={() => setMobileOpen(false)} className="py-1">About</Link>
+            <Link href="/privacy-policy/" onClick={() => setMobileOpen(false)} className="py-1">Privacy</Link>
+            <Link href="/terms/" onClick={() => setMobileOpen(false)} className="py-1">Terms</Link>
+            <Link href="/contact/" onClick={() => setMobileOpen(false)} className="py-1">Contact</Link>
           </div>
         </div>
       )}
@@ -123,6 +222,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
+
       <div className="mx-auto max-w-6xl px-4 pb-6 pt-2 border-t border-slate-100">
         <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-2">
           Quick Links
