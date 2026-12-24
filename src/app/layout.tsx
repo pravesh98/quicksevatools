@@ -58,6 +58,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const pubId = SITE_CONFIG.adsenseClientId.trim();
+  const gtmId = SITE_CONFIG.gtmId.trim();
   const gaId = SITE_CONFIG.gaMeasurementId.trim();
   const adsId = SITE_CONFIG.googleAdsId.trim();
   const primaryGtagId = gaId || adsId;
@@ -113,6 +114,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         )}
       </head>
       <body className={`${inter.className} min-h-screen flex flex-col`}>
+
+        {/* Google Tag Manager / Google Tag (from GA4/Ads setup) */}
+        {gtmId && (
+          <>
+            <Script
+              strategy="afterInteractive"
+              src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
+            />
+            <Script id="gtm-gtag-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                window.gtag = gtag;
+                gtag('js', new Date());`}
+            </Script>
+          </>
+        )}
 
         {/* Google Analytics 4 & Google Ads (activates when gaMeasurementId or googleAdsId is set in siteConfig.ts) */}
         {primaryGtagId && (

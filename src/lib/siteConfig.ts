@@ -22,6 +22,7 @@ export const SITE_CONFIG = {
   },
 
   // ── TRAFFIC ANALYTICS & GOOGLE ADS ───────────────────────────────────────
+  gtmId: "GTM-5BR78FMQ", // Google Tag Manager / Google Tag Container ID
   gaMeasurementId: "", // e.g. "G-XXXXXXXXXX"
   googleAdsId: "", // e.g. "AW-XXXXXXXXXX"
 
