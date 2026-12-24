@@ -21,8 +21,9 @@ export const SITE_CONFIG = {
     socialResizerBottom: "",
   },
 
-  // ── TRAFFIC ANALYTICS: Paste your Google Analytics 4 Measurement ID ────────
+  // ── TRAFFIC ANALYTICS & GOOGLE ADS ───────────────────────────────────────
   gaMeasurementId: "", // e.g. "G-XXXXXXXXXX"
+  googleAdsId: "", // e.g. "AW-XXXXXXXXXX"
 
   // Optional zero-cookie analytics (GoatCounter) - e.g. "quicksevatool"
   goatCounterCode: "",

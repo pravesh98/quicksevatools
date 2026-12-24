@@ -9,6 +9,9 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: `${SITE_CONFIG.name} — Free Rent Receipt, PDF, Exam Photo & Social Resizer Tools`,
     template: `%s | ${SITE_CONFIG.name}`,
@@ -56,11 +59,50 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const pubId = SITE_CONFIG.adsenseClientId.trim();
   const gaId = SITE_CONFIG.gaMeasurementId.trim();
+  const adsId = SITE_CONFIG.googleAdsId.trim();
+  const primaryGtagId = gaId || adsId;
   const gcCode = SITE_CONFIG.goatCounterCode.trim();
 
   return (
     <html lang="en">
       <head>
+        {/* Structured Data for Google Rich Results */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "name": SITE_CONFIG.name,
+                  "url": SITE_CONFIG.domain,
+                  "description": SITE_CONFIG.tagline,
+                  "contactPoint": {
+                    "@type": "ContactPoint",
+                    "email": SITE_CONFIG.contactEmail,
+                    "contactType": "customer support",
+                    "areaServed": "IN",
+                  },
+                },
+                {
+                  "@type": "WebApplication",
+                  "name": SITE_CONFIG.name,
+                  "url": SITE_CONFIG.domain,
+                  "description":
+                    "Free online Indian paperwork, tax, PDF, and exam photo utilities.",
+                  "applicationCategory": "UtilitiesApplication",
+                  "operatingSystem": "All",
+                  "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "INR",
+                  },
+                },
+              ],
+            }),
+          }}
+        />
         {/* Google AdSense Auto-Script directly in <head> for instant AdSense crawler verification */}
         {pubId && (
           <script
@@ -72,18 +114,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className={`${inter.className} min-h-screen flex flex-col`}>
 
-        {/* Google Analytics 4 (activates when gaMeasurementId is set in siteConfig.ts) */}
-        {gaId && (
+        {/* Google Analytics 4 & Google Ads (activates when gaMeasurementId or googleAdsId is set in siteConfig.ts) */}
+        {primaryGtagId && (
           <>
             <Script
               strategy="afterInteractive"
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              src={`https://www.googletagmanager.com/gtag/js?id=${primaryGtagId}`}
             />
             <Script id="ga4-init" strategy="afterInteractive">
               {`window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
+                window.gtag = gtag;
                 gtag('js', new Date());
-                gtag('config', '${gaId}');`}
+                ${gaId ? `gtag('config', '${gaId}');` : ""}
+                ${adsId ? `gtag('config', '${adsId}');` : ""}`}
             </Script>
           </>
         )}
