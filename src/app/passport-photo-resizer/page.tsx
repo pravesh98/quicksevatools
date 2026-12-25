@@ -6,37 +6,40 @@ import { ExamPhotoTool } from "@/app/exam-photo-resizer/ExamPhotoTool";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "How to Make Passport Size Photo Free Online (35×45 mm India & Visa)",
+  title: "Passport Photo Cropper & Resizer Free Online (35×45 mm & 51×51 mm)",
   description:
-    "Convert any photo to passport size online free in seconds. Resize to 35×45 mm (413×531 px) with crisp white background for Indian Passport, Visa, Saudi Passport & PAN.",
+    "Convert or change any picture to passport size online free. Crop and resize passport photos to 35×45 mm (India/Visa) or 51×51 mm (2×2 inch US Visa) in seconds.",
   keywords: [
+    "passport photo cropper",
+    "passport cropping tool",
+    "resize passport photo",
+    "convert photo to passport size",
+    "change picture to passport size",
     "how to make passport size photo",
-    "passport size photo free online",
-    "how to convert photo to passport size",
-    "passport size photograph",
+    "how to edit passport size photo",
+    "51mm 51mm passport photo",
     "35x45 mm passport photo maker",
-    "indian passport photo resizer",
-    "saudi passport photo size",
+    "passport size photo free online",
   ],
   alternates: { canonical: `${SITE_CONFIG.domain}/passport-photo-resizer/` },
 };
 
 const PASSPORT_FAQS = [
   {
-    q: "How to make a passport size photo online from a phone photo?",
-    a: "Upload any clear front-facing photo from your phone, keep the 35×45 mm Passport preset selected, adjust crop/KB size if needed, and download instantly — 100% free in your browser.",
+    q: "How to crop and resize a picture to passport size online?",
+    a: "Upload any clear front-facing photo, pick 35×45 mm (India/Visa) or 51×51 mm (US 2×2 inch), adjust your crop and KB size, and download your passport photo free in seconds.",
   },
   {
-    q: "How to convert a normal photo to passport size (35×45 mm)?",
-    a: "Choose the Passport preset to automatically crop and resize your portrait to 35 × 45 mm (413 × 531 pixels at 300 DPI) with exact KB control.",
+    q: "How to convert a normal photo to 51×51 mm or 35×45 mm passport size?",
+    a: "Use the preset selector to switch instantly between 35×45 mm (413×531 px at 300 DPI) for Indian Passport/Visa and 51×51 mm (2×2 inch / 600×600 px) for US Visa/OCI.",
   },
   {
-    q: "Does this work for Indian Passport, Visa, and Saudi Passport sizes?",
-    a: "Yes. 35×45 mm is the standard size for Indian Passport Seva, Schengen/UK visas, and GCC/Saudi passport applications, and you can also switch to 2×2 inch (51×51 mm) for US visas.",
+    q: "Can I edit and compress my passport photo to exact KB?",
+    a: "Yes. You can crop, set a clean white background, and compress your passport photograph to the exact KB limit required by online portals.",
   },
   {
     q: "What dimensions are 35×45 mm at 300 DPI?",
-    a: "35 × 45 mm equals 413 × 531 pixels at 300 DPI.",
+    a: "35 × 45 mm equals 413 × 531 pixels at 300 DPI (and 51 × 51 mm equals 600 × 600 pixels at 300 DPI).",
   },
 ];
 
