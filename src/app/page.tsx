@@ -5,6 +5,18 @@ import { ToolDirectory } from "@/components/ToolDirectory";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
+  title: "QuickSevaTool — Free Passport Photo Maker, Rent Receipt, PDF & Exam Photo Tools",
+  description:
+    "Free, browser-private Indian utilities: Passport Size Photo Cropper & Resizer (35×45 mm & 51×51 mm), HRA Rent Receipt PDF, Merge/Compress PDF, Image to PDF, and UPSC/SSC Photo Resizer.",
+  keywords: [
+    "passport size photo free online",
+    "passport photo cropper",
+    "rent receipt generator india",
+    "convert photo to pdf free",
+    "merge compress pdf online free",
+    "upsc ssc photo resizer kb",
+    "aadhaar pan front back pdf",
+  ],
   alternates: {
     canonical: `${SITE_CONFIG.domain}/`,
   },
@@ -45,6 +57,14 @@ export default function HomePage() {
         acceptedAnswer: {
           "@type": "Answer",
           text: "SSC requires a 3.5x4.5 cm JPG under 50 KB (signature under 20 KB). UPSC accepts 550x550 px JPGs between 20 KB and 300 KB.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How do I convert a normal photo to passport size online free?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Open QuickSevaTool's Passport Photo Cropper, upload your portrait, pick 35x45 mm (India/Visa) or 51x51 mm (US 2x2 inch), and download in exact KB free in your browser.",
         },
       },
     ],

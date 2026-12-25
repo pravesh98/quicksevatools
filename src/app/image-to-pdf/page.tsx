@@ -5,9 +5,15 @@ import { ImageToPdfTool } from "./ImageToPdfTool";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Convert JPG/PNG & ID Card Front-Back to A4 PDF",
+  title: "Convert Photo to PDF Free Online — JPG, PNG & ID Card to A4 PDF",
   description:
-    "Combine phone photos, bills, or Aadhaar/PAN Front & Back images onto a clean, print-ready A4 PDF in seconds.",
+    "Convert phone photos, JPG/PNG images, bills, or Aadhaar/PAN Front & Back onto a clean, print-ready A4 PDF free in seconds — zero server upload.",
+  keywords: [
+    "convert photo to pdf",
+    "image to pdf free online",
+    "jpg to pdf converter",
+    "aadhaar front back pdf",
+  ],
   alternates: {
     canonical: `${SITE_CONFIG.domain}/image-to-pdf/`,
   },
