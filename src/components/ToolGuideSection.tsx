@@ -75,32 +75,39 @@ export function ToolGuideSection({
         </div>
       )}
 
-      {/* Internal Cross-Linking for SEO & User Discovery */}
+      {/* Internal Cross-Linking for SEO & User Discovery (6 balanced cards: 3x2 on tablet, 2x3 on desktop) */}
       <div className="space-y-3 pt-4 border-t border-slate-100">
-        <h3 className="text-sm font-bold text-slate-900">More Free QuickSevaTool Helpers</h3>
+        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+          More Free Helpers
+        </h3>
         <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {[
             ...DIRECT_TOOLS.filter((t) =>
               [
                 "/passport-photo-resizer/",
                 "/id-card-pdf/",
-                "/upsc-photo-resizer/",
-                "/ssc-photo-resizer/",
                 "/merge-pdf/",
                 "/compress-pdf/",
               ].includes(t.slug)
             ).map((t) => ({ slug: t.slug, title: t.title, specs: t.specs })),
             ...TOOLS.filter((t) =>
-              ["/rent-receipt-generator/", "/image-to-pdf/", "/tax-regime-calculator/"].includes(t.slug)
+              ["/rent-receipt-generator/", "/image-to-pdf/"].includes(t.slug)
             ).map((t) => ({ slug: t.slug, title: t.title, specs: t.specs })),
           ].map((tool) => (
             <Link
               key={tool.slug}
               href={tool.slug}
-              className="rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-white hover:border-teal-300 px-3.5 py-2.5 transition-all block"
+              className="group rounded-xl border border-slate-200/80 bg-slate-50/60 hover:bg-white hover:border-teal-300 hover:shadow-xs px-3.5 py-2.5 transition-all flex items-center justify-between gap-2"
             >
-              <div className="text-xs font-bold text-slate-900 line-clamp-1">{tool.title}</div>
-              <div className="text-[11px] text-slate-500 mt-0.5 line-clamp-1">{tool.specs}</div>
+              <div className="min-w-0">
+                <div className="text-xs font-semibold text-slate-900 group-hover:text-teal-700 truncate transition-colors">
+                  {tool.title}
+                </div>
+                <div className="text-[11px] text-slate-500 mt-0.5 truncate">{tool.specs}</div>
+              </div>
+              <span className="text-slate-300 group-hover:text-teal-600 group-hover:translate-x-0.5 transition-all text-xs shrink-0">
+                →
+              </span>
             </Link>
           ))}
         </div>
