@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { TOOLS, DIRECT_TOOLS } from "@/lib/siteConfig";
+
 export interface GuidePoint {
   heading: string;
   text: string;
@@ -71,6 +74,37 @@ export function ToolGuideSection({
           </div>
         </div>
       )}
+
+      {/* Internal Cross-Linking for SEO & User Discovery */}
+      <div className="space-y-3 pt-4 border-t border-slate-100">
+        <h3 className="text-sm font-bold text-slate-900">More Free QuickSevaTool Helpers</h3>
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ...DIRECT_TOOLS.filter((t) =>
+              [
+                "/passport-photo-resizer/",
+                "/id-card-pdf/",
+                "/upsc-photo-resizer/",
+                "/ssc-photo-resizer/",
+                "/merge-pdf/",
+                "/compress-pdf/",
+              ].includes(t.slug)
+            ).map((t) => ({ slug: t.slug, title: t.title, specs: t.specs })),
+            ...TOOLS.filter((t) =>
+              ["/rent-receipt-generator/", "/image-to-pdf/", "/tax-regime-calculator/"].includes(t.slug)
+            ).map((t) => ({ slug: t.slug, title: t.title, specs: t.specs })),
+          ].map((tool) => (
+            <Link
+              key={tool.slug}
+              href={tool.slug}
+              className="rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-white hover:border-teal-300 px-3.5 py-2.5 transition-all block"
+            >
+              <div className="text-xs font-bold text-slate-900 line-clamp-1">{tool.title}</div>
+              <div className="text-[11px] text-slate-500 mt-0.5 line-clamp-1">{tool.specs}</div>
+            </Link>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

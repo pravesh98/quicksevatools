@@ -35,22 +35,8 @@ const ID_CARD_FAQS = [
 ];
 
 export default function IdCardPdfPage() {
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: ID_CARD_FAQS.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:py-10 space-y-8">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
       <SeoJsonLd
         name="Aadhaar & PAN Front-Back to A4 PDF"
         description="Combine Front and Back of an ID card onto a single A4 PDF page."

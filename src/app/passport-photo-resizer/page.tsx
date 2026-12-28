@@ -44,22 +44,8 @@ const PASSPORT_FAQS = [
 ];
 
 export default function PassportPhotoPage() {
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: PASSPORT_FAQS.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:py-10 space-y-8">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
       <SeoJsonLd
         name="Passport Size Photo Maker Free Online"
         description="Convert any photo to official 35x45 mm passport size online free."
