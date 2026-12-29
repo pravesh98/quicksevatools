@@ -102,7 +102,7 @@ export const EXAMS: ExamMeta[] = [
   },
   {
     id: "hpas",
-    shortName: "HPAS (HP PCS)",
+    shortName: "HPAS",
     fullName: "HPPSC Himachal Pradesh Administrative Service Prelims",
     commission: "Himachal Pradesh Public Service Commission",
     officialPortal: "https://hppsc.hp.gov.in",

@@ -154,7 +154,7 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
                 ? `Complete ${activeExamMeta.shortName} ${initialYear} Prelims paper with official answers, explanations, and full multi-page A4 PDF print.`
                 : activeExamMeta
                 ? activeExamMeta.description
-                : "Practice topic-wise Previous Year Questions for UPSC CSE, UPPCS, BPSC, Haryana PCS (HCS), WBCS, and HPAS (HP PCS) — or save any filtered set as a clean A4 PDF."}
+                : "Practice topic-wise Previous Year Questions for UPSC CSE, UPPCS, BPSC, Haryana PCS (HCS), WBCS, and HPAS — or save any filtered set as a clean A4 PDF."}
             </p>
             {isSinglePaperView && activeExamMeta && (
               <div className="pt-1 flex flex-wrap items-center gap-3 text-xs">
