@@ -30,6 +30,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `${meta.commission.toLowerCase()} pyq`,
     ],
     alternates: { canonical: `${SITE_CONFIG.domain}/pyq/${meta.id}/` },
+    openGraph: {
+      title: `${meta.shortName} Topic-Wise PYQs — Prelims Questions & Printable A4 PDF`,
+      description: meta.description,
+      url: `${SITE_CONFIG.domain}/pyq/${meta.id}/`,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${meta.shortName} Topic-Wise PYQs & Printable A4 PDF`,
+      description: meta.description,
+    },
   };
 }
 
@@ -44,6 +55,12 @@ export default async function ExamPyqPage({ params }: Props) {
         name={`${meta.shortName} Topic-Wise PYQ Bank`}
         description={meta.description}
         path={`/pyq/${meta.id}/`}
+        category="EducationalApplication"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "PYQ Papers", path: "/pyq/" },
+          { name: meta.shortName, path: `/pyq/${meta.id}/` },
+        ]}
       />
       <ExamYearsFolderView examId={meta.id} />
       <div className="no-print">

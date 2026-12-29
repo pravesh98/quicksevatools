@@ -38,6 +38,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `${meta.commission.toLowerCase()} ${yearNum} paper`,
     ],
     alternates: { canonical: `${SITE_CONFIG.domain}/pyq/${meta.id}/${yearNum}/` },
+    openGraph: {
+      title: `${meta.shortName} ${yearNum} Prelims Question Paper & Topic-Wise PYQs (A4 PDF)`,
+      description: `Practice ${meta.shortName} ${yearNum} Prelims Previous Year Questions topic-wise with official answer keys and free A4 Print / Save as PDF.`,
+      url: `${SITE_CONFIG.domain}/pyq/${meta.id}/${yearNum}/`,
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${meta.shortName} ${yearNum} Prelims Question Paper & PYQs (A4 PDF)`,
+      description: `Practice ${meta.shortName} ${yearNum} Prelims PYQs topic-wise with official answer keys and printable A4 PDF.`,
+    },
   };
 }
 
@@ -53,6 +64,13 @@ export default async function ExamYearPyqPage({ params }: Props) {
         name={`${meta.shortName} ${yearNum} Prelims PYQ Bank`}
         description={`${meta.shortName} ${yearNum} Prelims Previous Year Questions with official answer key and printable A4 PDF.`}
         path={`/pyq/${meta.id}/${yearNum}/`}
+        category="EducationalApplication"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "PYQ Papers", path: "/pyq/" },
+          { name: meta.shortName, path: `/pyq/${meta.id}/` },
+          { name: `${meta.shortName} ${yearNum}`, path: `/pyq/${meta.id}/${yearNum}/` },
+        ]}
       />
       <PyqBankClient initialExam={meta.id} initialYear={yearNum} />
       <div className="no-print">

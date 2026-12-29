@@ -19,6 +19,19 @@ export const metadata: Metadata = {
     "printable upsc pyq pdf",
   ],
   alternates: { canonical: `${SITE_CONFIG.domain}/pyq/` },
+  openGraph: {
+    title: "UPSC, UPPCS, BPSC, Haryana, WBCS & HPAS Topic-Wise PYQs (Free Printable PDF)",
+    description:
+      "Practice topic-wise Previous Year Questions (PYQs) for UPSC CSE, UPPCS, BPSC, Haryana PCS (HCS), WBCS, and HPAS Prelims with official answer keys and A4 Print / Save as PDF.",
+    url: `${SITE_CONFIG.domain}/pyq/`,
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "UPSC & State PCS Topic-Wise PYQs (Free Printable PDF)",
+    description:
+      "Practice UPSC CSE, UPPCS, BPSC, HCS, WBCS & HPAS Prelims PYQs topic-wise or save clean A4 PDFs.",
+  },
 };
 
 export default function PyqHubPage() {
@@ -28,6 +41,11 @@ export default function PyqHubPage() {
         name="UPSC & State PCS Topic-Wise PYQ Bank"
         description="Topic-wise Previous Year Questions for UPSC CSE, UPPCS, BPSC, Haryana PCS, WBCS, and HPAS with printable A4 PDF mode."
         path="/pyq/"
+        category="EducationalApplication"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "PYQ Papers", path: "/pyq/" },
+        ]}
       />
       <PyqExamFoldersGrid />
       <div className="no-print">

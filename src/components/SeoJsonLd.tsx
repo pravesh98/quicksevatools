@@ -5,11 +5,13 @@ export function SeoJsonLd({
   description,
   path,
   category = "UtilitiesApplication",
+  breadcrumbs,
 }: {
   name: string;
   description: string;
   path: string;
   category?: string;
+  breadcrumbs?: Array<{ name: string; path: string }>;
 }) {
   const url = `${SITE_CONFIG.domain}${path}`;
   const webAppLd = {
@@ -27,23 +29,32 @@ export function SeoJsonLd({
     },
   };
 
+  const breadcrumbItems = breadcrumbs?.length
+    ? breadcrumbs.map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: `${SITE_CONFIG.domain}${crumb.path}`,
+      }))
+    : [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${SITE_CONFIG.domain}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name,
+          item: url,
+        },
+      ];
+
   const breadcrumbLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: `${SITE_CONFIG.domain}/`,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name,
-        item: url,
-      },
-    ],
+    itemListElement: breadcrumbItems,
   };
 
   return (

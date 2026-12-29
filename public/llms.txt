@@ -9,3 +9,10 @@
 - [Photos & ID Cards to A4 PDF](https://quicksevatool.com/image-to-pdf/): Convert JPG/PNG photos or Front & Back ID cards into a print-ready A4 PDF.
 - [Exam & Passport Photo Prep](https://quicksevatool.com/exam-photo-resizer/): Resize and compress images to exact KB limits for UPSC, SSC, Passport, and PAN.
 - [Reels, LinkedIn & YouTube Sizing](https://quicksevatool.com/social-resizer/): Crop and compress images for Instagram Reels (9:16), LinkedIn (4:5), and YouTube (16:9).
+- [UPSC & State PCS PYQ Papers](https://quicksevatool.com/pyq/): Topic-wise and year-wise Previous Year Questions for UPSC CSE, UPPCS, BPSC, Haryana PCS (HCS), WBCS, and HPAS with printable A4 PDFs.
+- [UPSC CSE PYQs](https://quicksevatool.com/pyq/upsc/): Year-wise UPSC Civil Services Prelims papers and practice mode.
+- [UPPCS PYQs](https://quicksevatool.com/pyq/uppcs/): Year-wise Uttar Pradesh PCS Prelims papers and practice mode.
+- [BPSC PYQs](https://quicksevatool.com/pyq/bpsc/): Year-wise Bihar PCS Prelims papers and practice mode.
+- [Haryana PCS (HCS) PYQs](https://quicksevatool.com/pyq/hcs/): Year-wise Haryana Civil Services Prelims papers and practice mode.
+- [WBCS PYQs](https://quicksevatool.com/pyq/wbcs/): Year-wise West Bengal Civil Services Prelims papers and practice mode.
+- [HPAS PYQs](https://quicksevatool.com/pyq/hpas/): Year-wise Himachal Pradesh Administrative Services Prelims papers and practice mode.
