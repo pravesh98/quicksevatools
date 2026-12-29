@@ -1,0 +1,85 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { AdSlot } from "@/components/AdSlot";
+import { SeoJsonLd } from "@/components/SeoJsonLd";
+import { ToolGuideSection } from "@/components/ToolGuideSection";
+import { PyqBankClient } from "@/components/PyqBankClient";
+import { EXAMS, PYQ_QUESTIONS, type ExamId } from "@/data/pyqData";
+import { SITE_CONFIG } from "@/lib/siteConfig";
+
+interface Props {
+  params: Promise<{ exam: string; year: string }>;
+}
+
+export async function generateStaticParams() {
+  const pairs = new Map<string, { exam: string; year: string }>();
+  for (const q of PYQ_QUESTIONS) {
+    const key = `${q.examId}-${q.year}`;
+    if (!pairs.has(key)) {
+      pairs.set(key, { exam: q.examId, year: String(q.year) });
+    }
+  }
+  return Array.from(pairs.values());
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { exam, year } = await params;
+  const meta = EXAMS.find((e) => e.id === exam);
+  const yearNum = Number(year);
+  if (!meta || !Number.isFinite(yearNum)) return {};
+
+  return {
+    title: `${meta.shortName} ${yearNum} Prelims Question Paper & Topic-Wise PYQs (A4 PDF)`,
+    description: `Practice ${meta.shortName} ${yearNum} Prelims Previous Year Questions topic-wise with official answer keys and free A4 Print / Save as PDF.`,
+    keywords: [
+      `${meta.shortName.toLowerCase()} ${yearNum} question paper`,
+      `${meta.shortName.toLowerCase()} ${yearNum} prelims pyq`,
+      `${meta.shortName.toLowerCase()} ${yearNum} answer key pdf`,
+      `${meta.commission.toLowerCase()} ${yearNum} paper`,
+    ],
+    alternates: { canonical: `${SITE_CONFIG.domain}/pyq/${meta.id}/${yearNum}/` },
+  };
+}
+
+export default async function ExamYearPyqPage({ params }: Props) {
+  const { exam, year } = await params;
+  const meta = EXAMS.find((e) => e.id === (exam as ExamId));
+  const yearNum = Number(year);
+  if (!meta || !Number.isFinite(yearNum)) notFound();
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:py-10 space-y-8">
+      <SeoJsonLd
+        name={`${meta.shortName} ${yearNum} Prelims PYQ Bank`}
+        description={`${meta.shortName} ${yearNum} Prelims Previous Year Questions with official answer key and printable A4 PDF.`}
+        path={`/pyq/${meta.id}/${yearNum}/`}
+      />
+      <PyqBankClient initialExam={meta.id} initialYear={yearNum} />
+      <div className="no-print">
+        <AdSlot slotId={SITE_CONFIG.adSlots.examPhotoBottom} format="horizontal" />
+      </div>
+      <div className="no-print">
+        <ToolGuideSection
+          title={`${meta.shortName} ${yearNum} Prelims Paper & Official Archive`}
+          intro={`Official question papers and answer keys are published by ${meta.commission} (${meta.officialPapersUrl}).`}
+          points={[
+            {
+              heading: "Topic-Wise Filtering",
+              text: "Filter this year's paper by History, Polity, Geography, Economy, Environment, Science & Tech, or State Special.",
+            },
+            {
+              heading: "Practice & Revision A4 PDF",
+              text: "Print without answers for timed practice or with full explanations for quick revision.",
+            },
+          ]}
+          faqs={[
+            {
+              q: `Where can I download the official ${meta.shortName} ${yearNum} PDF?`,
+              a: `You can visit ${meta.commission}'s official archive at ${meta.officialPapersUrl} or use the Print / Save A4 PDF button above.`,
+            },
+          ]}
+        />
+      </div>
+    </div>
+  );
+}

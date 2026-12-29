@@ -23,12 +23,13 @@ import { trackEvent } from "@/lib/analytics";
 
 interface PyqBankClientProps {
   initialExam?: ExamId | "all";
+  initialYear?: number | "all";
 }
 
-export function PyqBankClient({ initialExam = "all" }: PyqBankClientProps) {
+export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqBankClientProps) {
   const [selectedExam, setSelectedExam] = useState<ExamId | "all">(initialExam);
   const [selectedTopic, setSelectedTopic] = useState<PyqTopic | "all">("all");
-  const [selectedYear, setSelectedYear] = useState<number | "all">("all");
+  const [selectedYear, setSelectedYear] = useState<number | "all">(initialYear);
   const [searchText, setSearchText] = useState("");
   const [printWithAnswers, setPrintWithAnswers] = useState(true);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
@@ -155,12 +156,12 @@ export function PyqBankClient({ initialExam = "all" }: PyqBankClientProps) {
             </span>
             {activeExamMeta && (
               <a
-                href={activeExamMeta.officialPortal}
+                href={activeExamMeta.officialPapersUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 hover:underline"
               >
-                <span>{activeExamMeta.commission}</span>
+                <span>Official {activeExamMeta.shortName} Papers Archive</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
             )}
@@ -389,25 +390,53 @@ export function PyqBankClient({ initialExam = "all" }: PyqBankClientProps) {
         </div>
       )}
 
-      {/* Dedicated Exam Links for SEO & Quick Navigation */}
-      <div className="m-card p-5 space-y-3 no-print">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-          Browse by Dedicated Exam Page
-        </h3>
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {EXAMS.map((exam) => (
-            <Link
-              key={exam.id}
-              href={`/pyq/${exam.id}/`}
-              className="rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-white hover:border-teal-300 px-3.5 py-2.5 transition-all flex items-center justify-between gap-2"
-            >
-              <div className="min-w-0">
-                <div className="text-xs font-bold text-slate-900 truncate">{exam.shortName} PYQs</div>
-                <div className="text-[11px] text-slate-500 truncate">{exam.latestCycle}</div>
-              </div>
-              <span className="text-xs text-teal-700 font-bold shrink-0">→</span>
-            </Link>
-          ))}
+      {/* Dedicated Exam & Year-Wise Links for SEO & Quick Navigation */}
+      <div className="m-card p-5 space-y-4 no-print">
+        <div className="space-y-2.5">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Browse by Exam
+          </h3>
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {EXAMS.map((exam) => (
+              <Link
+                key={exam.id}
+                href={`/pyq/${exam.id}/`}
+                className="rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-white hover:border-teal-300 px-3.5 py-2.5 transition-all flex items-center justify-between gap-2"
+              >
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-slate-900 truncate">{exam.shortName} PYQs</div>
+                  <div className="text-[11px] text-slate-500 truncate">{exam.latestCycle}</div>
+                </div>
+                <span className="text-xs text-teal-700 font-bold shrink-0">→</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2.5 pt-3 border-t border-slate-100">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Year-Wise Prelims Papers
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {Array.from(
+              new Map(
+                PYQ_QUESTIONS.map((q) => [`${q.examId}-${q.year}`, { examId: q.examId, year: q.year }])
+              ).values()
+            )
+              .sort((a, b) => b.year - a.year || a.examId.localeCompare(b.examId))
+              .map(({ examId, year }) => {
+                const label = EXAMS.find((e) => e.id === examId)?.shortName || examId.toUpperCase();
+                return (
+                  <Link
+                    key={`${examId}-${year}`}
+                    href={`/pyq/${examId}/${year}/`}
+                    className="px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:border-teal-300 hover:bg-teal-50/50 text-xs font-semibold text-slate-700 hover:text-teal-800 transition-colors"
+                  >
+                    {label} {year}
+                  </Link>
+                );
+              })}
+          </div>
         </div>
       </div>
     </div>

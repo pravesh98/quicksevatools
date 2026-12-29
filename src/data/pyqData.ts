@@ -16,6 +16,7 @@ export interface ExamMeta {
   fullName: string;
   commission: string;
   officialPortal: string;
+  officialPapersUrl: string;
   latestCycle: string;
   description: string;
 }
@@ -49,10 +50,11 @@ export const EXAMS: ExamMeta[] = [
     shortName: "UPSC CSE",
     fullName: "UPSC Civil Services Prelims (GS)",
     commission: "Union Public Service Commission",
-    officialPortal: "https://upsc.gov.in",
+    officialPortal: "https://www.upsc.gov.in",
+    officialPapersUrl: "https://www.upsc.gov.in/examinations/previous-question-papers",
     latestCycle: "Updated for 2024–25 Cycle",
     description:
-      "Topic-wise UPSC Civil Services Prelims Previous Year Questions (Polity, History, Economy, Environment, Geography & Science) with official answer keys and printable A4 PDF view.",
+      "Topic-wise & year-wise UPSC Civil Services Prelims Previous Year Questions (Polity, History, Economy, Environment, Geography & Science) with official answer keys and printable A4 PDF view.",
   },
   {
     id: "uppcs",
@@ -60,19 +62,21 @@ export const EXAMS: ExamMeta[] = [
     fullName: "UPPSC Combined State / Upper Subordinate Prelims",
     commission: "Uttar Pradesh Public Service Commission",
     officialPortal: "https://uppsc.up.nic.in",
+    officialPapersUrl: "https://uppsc.up.nic.in",
     latestCycle: "Updated for 2024–25 Cycle",
     description:
-      "Topic-wise UPPCS Prelims Previous Year Questions covering GS subjects and Uttar Pradesh State Special, formatted for instant online practice and A4 PDF printing.",
+      "Topic-wise & year-wise UPPCS Prelims Previous Year Questions covering GS subjects and Uttar Pradesh State Special, formatted for instant online practice and A4 PDF printing.",
   },
   {
     id: "bpsc",
     shortName: "BPSC",
     fullName: "BPSC Combined Competitive Exam (CCE) Prelims",
     commission: "Bihar Public Service Commission",
-    officialPortal: "https://www.bpsc.bih.nic.in",
+    officialPortal: "https://bpsc.bihar.gov.in",
+    officialPapersUrl: "https://bpsc.bihar.gov.in",
     latestCycle: "Updated for 69th–70th CCE",
     description:
-      "Topic-wise BPSC Prelims Previous Year Questions covering Modern History, Polity, Bihar Special, Geography, and General Science with printable A4 mode.",
+      "Topic-wise & year-wise BPSC Prelims Previous Year Questions covering Modern History, Polity, Bihar Special, Geography, and General Science with printable A4 mode.",
   },
   {
     id: "hcs",
@@ -80,9 +84,10 @@ export const EXAMS: ExamMeta[] = [
     fullName: "HPSC Haryana Civil Services (HCS) Prelims",
     commission: "Haryana Public Service Commission",
     officialPortal: "https://hpsc.gov.in",
+    officialPapersUrl: "https://hpsc.gov.in",
     latestCycle: "Updated for Latest HCS Cycle",
     description:
-      "Topic-wise Haryana PCS (HCS) Prelims Previous Year Questions covering GS and Haryana Special with practice & revision print modes.",
+      "Topic-wise & year-wise Haryana PCS (HCS) Prelims Previous Year Questions covering GS and Haryana Special with practice & revision print modes.",
   },
   {
     id: "wbcs",
@@ -90,9 +95,10 @@ export const EXAMS: ExamMeta[] = [
     fullName: "WBPSC West Bengal Civil Service (Exe.) Prelims",
     commission: "West Bengal Public Service Commission",
     officialPortal: "https://psc.wb.gov.in",
+    officialPapersUrl: "https://psc.wb.gov.in/",
     latestCycle: "Updated for Latest WBCS Cycle",
     description:
-      "Topic-wise West Bengal PCS (WBCS) Prelims Previous Year Questions covering Indian National Movement, Polity, Geography, Economy, and West Bengal Special.",
+      "Topic-wise & year-wise West Bengal PCS (WBCS) Prelims Previous Year Questions covering Indian National Movement, Polity, Geography, Economy, and West Bengal Special.",
   },
   {
     id: "hpas",
@@ -100,9 +106,10 @@ export const EXAMS: ExamMeta[] = [
     fullName: "HPPSC Himachal Pradesh Administrative Service Prelims",
     commission: "Himachal Pradesh Public Service Commission",
     officialPortal: "https://hppsc.hp.gov.in",
+    officialPapersUrl: "https://hppsc.hp.gov.in/",
     latestCycle: "Updated for Latest HPAS Cycle",
     description:
-      "Topic-wise Himachal Pradesh PCS (HPAS) Prelims Previous Year Questions covering GS and Himachal Pradesh History, Geography & Economy.",
+      "Topic-wise & year-wise Himachal Pradesh PCS (HPAS) Prelims Previous Year Questions covering GS and Himachal Pradesh History, Geography & Economy.",
   },
 ];
 

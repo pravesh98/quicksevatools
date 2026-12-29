@@ -27,6 +27,20 @@
   <url><loc>https://quicksevatool.com/pyq/hcs/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/wbcs/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/hpas/</loc><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/2024/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/2023/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/2022/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/2021/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/uppcs/2023/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/uppcs/2022/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/bpsc/2023/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/bpsc/2022/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/hcs/2023/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/hcs/2021/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/wbcs/2023/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/wbcs/2022/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/hpas/2023/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/hpas/2022/</loc><priority>0.8</priority></url>
   <url><loc>https://quicksevatool.com/about/</loc><priority>0.5</priority></url>
   <url><loc>https://quicksevatool.com/privacy-policy/</loc><priority>0.4</priority></url>
   <url><loc>https://quicksevatool.com/terms/</loc><priority>0.4</priority></url>
