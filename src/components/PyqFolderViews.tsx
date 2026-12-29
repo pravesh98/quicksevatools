@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { FolderOpen, ArrowRight, ExternalLink, Printer, PlayCircle } from "lucide-react";
-import { EXAMS, PYQ_QUESTIONS, type ExamId } from "@/data/pyqData";
+import { FolderOpen, ArrowRight, ExternalLink, Printer, PlayCircle, FileText } from "lucide-react";
+import { EXAMS, PYQ_QUESTIONS, MAINS_QUESTIONS, type ExamId } from "@/data/pyqData";
 
 export function PyqExamFoldersGrid() {
   return (
@@ -15,34 +15,43 @@ export function PyqExamFoldersGrid() {
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-2">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-teal-800">
-          UPSC &amp; State PCS Prelims
+          UPSC &amp; State PCS Prelims + Mains
         </span>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
           Previous Year Question Papers (PYQs)
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
-          Select an exam folder below to browse year-wise papers, practice topic-wise questions online, or download/print a clean A4 PDF.
+          Select an exam folder below to browse year-wise Prelims &amp; Mains papers, practice online, or download/print a clean A4 PDF.
         </p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {EXAMS.map((exam) => {
           const examQuestions = PYQ_QUESTIONS.filter((q) => q.examId === exam.id);
+          const examMains = MAINS_QUESTIONS.filter((q) => q.examId === exam.id);
           const years = Array.from(new Set(examQuestions.map((q) => q.year))).sort((a, b) => b - a);
+          const mainsYears = Array.from(new Set(examMains.map((q) => q.year))).sort((a, b) => b - a);
           return (
             <Link
               key={exam.id}
               href={`/pyq/${exam.id}/`}
-              className="group rounded-2xl border border-slate-200 bg-white hover:border-teal-400 hover:shadow-md p-5 transition-all flex flex-col justify-between gap-4"
+              className="group rounded-2xl border border-slate-200 bg-white hover:border-teal-400 hover:shadow-md p-4 sm:p-5 transition-all flex flex-col justify-between gap-4"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <div className="h-10 w-10 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center text-teal-700 group-hover:bg-teal-600 group-hover:text-white transition-colors">
                     <FolderOpen className="w-5 h-5" />
                   </div>
-                  <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-full">
-                    {years.length} {years.length === 1 ? "Year" : "Years"}
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">
+                      {years.length} Prelims
+                    </span>
+                    {mainsYears.length > 0 && (
+                      <span className="text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">
+                        {mainsYears.length} Mains
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <div>
                   <h2 className="text-lg font-extrabold text-slate-900 group-hover:text-teal-700 transition-colors">
@@ -80,6 +89,8 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
 
   const examQuestions = PYQ_QUESTIONS.filter((q) => q.examId === exam.id);
   const years = Array.from(new Set(examQuestions.map((q) => q.year))).sort((a, b) => b - a);
+  const examMains = MAINS_QUESTIONS.filter((q) => q.examId === exam.id);
+  const mainsYears = Array.from(new Set(examMains.map((q) => q.year))).sort((a, b) => b - a);
 
   return (
     <div className="space-y-6">
@@ -101,7 +112,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
             {exam.latestCycle}
           </span>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            {exam.shortName} Prelims Papers
+            {exam.shortName} Question Papers (Prelims &amp; Mains)
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">{exam.description}</p>
         </div>
@@ -116,55 +127,115 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
         </a>
       </div>
 
-      {/* Year-Wise Single Exam Cards with 2 Clear Buttons: Practice Exam & Download PDF */}
-      <div className="grid gap-4 sm:grid-cols-2">
-        {years.map((yr) => {
-          const yearQs = examQuestions.filter((q) => q.year === yr);
-          const topics = Array.from(new Set(yearQs.map((q) => q.topic)));
-          const paperName = yearQs[0]?.paper || "Prelims GS Paper";
+      {/* Prelims Question Papers */}
+      <div className="space-y-3">
+        <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-700">
+          Prelims Question Papers
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {years.map((yr) => {
+            const yearQs = examQuestions.filter((q) => q.year === yr);
+            const topics = Array.from(new Set(yearQs.map((q) => q.topic)));
+            const paperName = yearQs[0]?.paper || "Prelims GS Paper";
 
-          return (
-            <div
-              key={yr}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs flex flex-col justify-between gap-4"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-xs font-bold">
-                    {exam.shortName} {yr}
-                  </span>
-                  <span className="text-xs font-semibold text-slate-500">{paperName}</span>
+            return (
+              <div
+                key={yr}
+                className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-xs font-bold">
+                      {exam.shortName} {yr}
+                    </span>
+                    <span className="text-xs font-semibold text-slate-500">{paperName}</span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
+                    {exam.shortName} {yr} Prelims Question Paper
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    Topics: {topics.join(" • ")} ({yearQs.length} {yearQs.length === 1 ? "Question" : "Questions"})
+                  </p>
                 </div>
-                <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
-                  {exam.shortName} {yr} Prelims Question Paper
-                </h2>
-                <p className="text-xs text-slate-500">
-                  Topics: {topics.join(" • ")} ({yearQs.length} {yearQs.length === 1 ? "Question" : "Questions"})
-                </p>
-              </div>
 
-              {/* 2 Action Buttons: Download PDF & Practice Exam */}
-              <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
-                <Link
-                  href={`/pyq/${exam.id}/${yr}/?print=1`}
-                  rel="nofollow"
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold transition-colors"
-                >
-                  <Printer className="w-3.5 h-3.5 text-teal-700 shrink-0" />
-                  <span>Download PDF</span>
-                </Link>
-                <Link
-                  href={`/pyq/${exam.id}/${yr}/`}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors"
-                >
-                  <PlayCircle className="w-3.5 h-3.5 text-teal-400 shrink-0" />
-                  <span>Practice Exam</span>
-                </Link>
+                {/* 2 Action Buttons: Download PDF & Practice Exam */}
+                <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+                  <Link
+                    href={`/pyq/${exam.id}/${yr}/?print=1`}
+                    rel="nofollow"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold transition-colors"
+                  >
+                    <Printer className="w-4 h-4 text-teal-700 shrink-0" />
+                    <span>Download PDF</span>
+                  </Link>
+                  <Link
+                    href={`/pyq/${exam.id}/${yr}/`}
+                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-colors"
+                  >
+                    <PlayCircle className="w-4 h-4 text-teal-400 shrink-0" />
+                    <span>Practice Exam</span>
+                  </Link>
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
+
+      {/* Mains Question Papers */}
+      {mainsYears.length > 0 && (
+        <div className="space-y-3 pt-2">
+          <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-700">
+            Mains Question Papers (GS &amp; Essay)
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {mainsYears.map((yr) => {
+              const yearMains = examMains.filter((q) => q.year === yr);
+              const papers = Array.from(new Set(yearMains.map((q) => q.paper)));
+
+              return (
+                <div
+                  key={`mains-${yr}`}
+                  className="rounded-2xl border border-indigo-200/80 bg-white p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-4"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="px-2.5 py-0.5 rounded-full bg-indigo-700 text-white text-xs font-bold">
+                        {exam.shortName} {yr} Mains
+                      </span>
+                      <span className="text-xs font-semibold text-indigo-700">Descriptive</span>
+                    </div>
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
+                      {exam.shortName} {yr} Mains Question Paper
+                    </h3>
+                    <p className="text-xs text-slate-500">
+                      Papers: {papers.join(" • ")} ({yearMains.length} {yearMains.length === 1 ? "Question" : "Questions"})
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+                    <Link
+                      href={`/pyq/${exam.id}/mains/${yr}/?print=1`}
+                      rel="nofollow"
+                      className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold transition-colors"
+                    >
+                      <Printer className="w-4 h-4 text-teal-700 shrink-0" />
+                      <span>Download PDF</span>
+                    </Link>
+                    <Link
+                      href={`/pyq/${exam.id}/mains/${yr}/`}
+                      className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold transition-colors"
+                    >
+                      <FileText className="w-4 h-4 text-indigo-200 shrink-0" />
+                      <span>Open Paper</span>
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

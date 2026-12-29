@@ -470,3 +470,213 @@ export const PYQ_QUESTIONS: PyqQuestion[] = [
       "Pong Dam Lake (Maharana Pratap Sagar) in Kangra district is a man-made reservoir on the Beas River and a designated Ramsar site.",
   },
 ];
+
+export type MainsPaperType = "GS-I" | "GS-II" | "GS-III" | "GS-IV" | "Essay";
+
+export interface MainsQuestion {
+  id: string;
+  examId: ExamId;
+  year: number;
+  paper: MainsPaperType;
+  marks: number;
+  wordLimit: number;
+  topic: string;
+  question: string;
+  approachHint: string;
+}
+
+export const MAINS_QUESTIONS: MainsQuestion[] = [
+  // ── UPSC CSE Mains ──────────────────────────────────────────────────────────
+  {
+    id: "upsc-mains-2024-gs1-1",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "History & Culture",
+    question:
+      "Underline the changes in the field of society and economy from the Rig Vedic to the later Vedic period.",
+    approachHint:
+      "Compare pastoral semi-nomadic Rig Vedic society with agrarian Later Vedic society: rise of rigid varna hierarchy, decline in women's status, iron (Shyama Ayas) use, emergence of territorial kingdoms (Janapadas), and regular taxation (Bali/Bhaga).",
+  },
+  {
+    id: "upsc-mains-2024-gs2-1",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity",
+    question:
+      "Examine the role of the Finance Commission in maintaining fiscal federalism in India. How have recent Terms of Reference impacted Centre–State financial relations?",
+    approachHint:
+      "Cite Article 280, vertical and horizontal devolution criteria (income distance, population, forest/ecology, tax effort), GST compensation transitions, and debates around 15th/16th Finance Commission mandates.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-1",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Economy & Agriculture",
+    question:
+      "What are the major challenges facing agricultural marketing in India? Discuss how e-NAM and Farmer Producer Organizations (FPOs) can improve price discovery.",
+    approachHint:
+      "Cover APMC fragmentation, middlemen layers, lack of cold-chain/grading, interstate movement barriers, and how e-NAM assaying + FPO collectivization raise bargaining power.",
+  },
+  {
+    id: "upsc-mains-2024-gs4-1",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Ethics & Integrity",
+    question:
+      "\"Integrity without knowledge is weak and useless, but knowledge without integrity is dangerous and dreadful.\" Explain what this statement means in the context of public administration.",
+    approachHint:
+      "Define integrity and administrative competence; illustrate with real-world governance examples where technical skill without ethical grounding leads to corruption or apathy, and vice versa.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-1",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography & Society",
+    question:
+      "Why is the South-West Monsoon called 'Purvaiya' (easterly) in the Bhojpur region? How has this directional seasonal wind system influenced the cultural ethos of the region?",
+    approachHint:
+      "Explain Bay of Bengal branch deflection by the Himalayas into easterly winds across the Gangetic plains, and connect to agricultural rhythms, folk songs (Kajri, Biraha), and festivals.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-1",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity",
+    question:
+      "Discuss the role of Presiding Officers of State Legislatures in maintaining order and impartiality in conducting legislative business.",
+    approachHint:
+      "Cite Articles 178–181, Tenth Schedule (anti-defection) adjudication, Kihoto Hollohan judgment, casting vote, and reforms recommended by law commissions for neutral Speakership.",
+  },
+  {
+    id: "upsc-mains-2023-essay-1",
+    examId: "upsc",
+    year: 2023,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Essay",
+    question:
+      "Thinking is like a game; it does not begin unless there is an opposite team.",
+    approachHint:
+      "Explore dialectics (thesis–antithesis–synthesis), scientific inquiry, democratic dissent, constitutional debates, and personal growth through constructive disagreement.",
+  },
+
+  // ── UPPCS Mains ─────────────────────────────────────────────────────────────
+  {
+    id: "uppcs-mains-2023-gs1-1",
+    examId: "uppcs",
+    year: 2023,
+    paper: "GS-I",
+    marks: 12,
+    wordLimit: 200,
+    topic: "History & Culture",
+    question:
+      "Evaluate the contribution of Uttar Pradesh in the Revolt of 1857 with special reference to Meerut, Kanpur, Lucknow, and Jhansi.",
+    approachHint:
+      "Detail the trigger at Meerut (May 10, 1857), Nana Sahib & Tatya Tope in Kanpur, Begum Hazrat Mahal in Awadh/Lucknow, and Rani Lakshmibai in Jhansi, plus aftermath on British administration.",
+  },
+  {
+    id: "uppcs-mains-2023-gs2-1",
+    examId: "uppcs",
+    year: 2023,
+    paper: "GS-II",
+    marks: 12,
+    wordLimit: 200,
+    topic: "Governance & Polity",
+    question:
+      "Critically examine the functioning of Citizen Charters in India. Suggest measures to make public service delivery more accountable at the district level.",
+    approachHint:
+      "Highlight Sevottam model, lack of statutory backing, outdated charters, awareness gaps, and remedies like social audits, e-governance dashboards, and time-bound grievance redressal.",
+  },
+
+  // ── BPSC Mains ──────────────────────────────────────────────────────────────
+  {
+    id: "bpsc-mains-2023-gs1-1",
+    examId: "bpsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 38,
+    wordLimit: 400,
+    topic: "History & Culture",
+    question:
+      "Discuss the causes and significance of the Santhal Uprising (1855–56) and Birsa Munda Movement in the tribal history of Bihar.",
+    approachHint:
+      "Cover Damin-i-Koh, exploitation by dikus/zamindars, Sidhu-Kanhu leadership, Ulgulan under Birsa Munda, and resulting Chotanagpur Tenancy Act 1908.",
+  },
+  {
+    id: "bpsc-mains-2023-gs2-1",
+    examId: "bpsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 38,
+    wordLimit: 400,
+    topic: "Economy & Bihar Special",
+    question:
+      "Analyse the key challenges of flood management in North Bihar and suggest sustainable measures combining structural and non-structural approaches.",
+    approachHint:
+      "Discuss Koshi/Gandak river dynamics, Nepal catchment siltation, embankment breaches, early warning systems, wetland restoration, and flood-resilient cropping.",
+  },
+
+  // ── Haryana PCS (HCS) Mains ─────────────────────────────────────────────────
+  {
+    id: "hcs-mains-2023-gs1-1",
+    examId: "hcs",
+    year: 2023,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Economy & Haryana Special",
+    question:
+      "Discuss the problem of depleting groundwater tables in Haryana and evaluate crop diversification initiatives such as Mera Pani Meri Virasat.",
+    approachHint:
+      "Explain paddy-wheat cycle stress on dark zones, MSP incentives, Direct Seeded Rice (DSR), micro-irrigation subsidies, and shifting toward pulses/maize/horticulture.",
+  },
+
+  // ── WBCS Mains ──────────────────────────────────────────────────────────────
+  {
+    id: "wbcs-mains-2023-gs1-1",
+    examId: "wbcs",
+    year: 2023,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "History & Culture",
+    question:
+      "Assess the role of the Bengal Renaissance in shaping modern social reform and nationalist consciousness in 19th-century India.",
+    approachHint:
+      "Cover Raja Rammohan Roy, Ishwar Chandra Vidyasagar, Young Bengal, Brahmo Samaj, vernacular press, women's education, and limits of urban bhadralok reach.",
+  },
+
+  // ── HPAS Mains ──────────────────────────────────────────────────────────────
+  {
+    id: "hpas-mains-2023-gs1-1",
+    examId: "hpas",
+    year: 2023,
+    paper: "GS-I",
+    marks: 12,
+    wordLimit: 200,
+    topic: "Environment & HP Special",
+    question:
+      "Examine the vulnerability of Himachal Pradesh to cloudbursts, landslides, and flash floods. Suggest sustainable Himalayan infrastructure planning measures.",
+    approachHint:
+      "Discuss fragile Himalayan geology, unregulated road widening/hydropower, slope stability audits, carrying-capacity studies, and community-based early warning systems.",
+  },
+];

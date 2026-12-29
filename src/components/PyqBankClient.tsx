@@ -102,7 +102,7 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6 pb-20 sm:pb-0">
       {/* Folder Breadcrumb Navigation */}
       <nav aria-label="PYQ Folder Path" className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 no-print">
         <Link href="/" className="hover:text-teal-700 font-medium">
@@ -178,32 +178,32 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
           </div>
 
           {/* Print Controls */}
-          <div className="flex flex-col sm:items-end gap-2 shrink-0">
+          <div className="flex flex-col sm:items-end gap-2 shrink-0 w-full sm:w-auto">
             <button
               type="button"
               onClick={handlePrint}
               disabled={filteredQuestions.length === 0}
-              className="m-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 disabled:opacity-50"
+              className="m-btn w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 disabled:opacity-50"
             >
               <Printer className="w-4 h-4" />
               <span>Print / Save A4 PDF ({filteredQuestions.length})</span>
             </button>
-            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-semibold">
+            <div className="grid grid-cols-2 sm:inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-semibold w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => setPrintWithAnswers(false)}
-                className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
+                className={`min-h-[36px] px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
                   !printWithAnswers
                     ? "bg-slate-900 text-white shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                Practice (Questions Only)
+                Practice (Questions)
               </button>
               <button
                 type="button"
                 onClick={() => setPrintWithAnswers(true)}
-                className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
+                className={`min-h-[36px] px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
                   printWithAnswers
                     ? "bg-teal-700 text-white shadow-2xs"
                     : "text-slate-600 hover:text-slate-900"
@@ -421,7 +421,7 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
                         onClick={() =>
                           setSelectedAnswers((prev) => ({ ...prev, [q.id]: optIdx }))
                         }
-                        className={`text-left px-3 py-2 rounded-xl border text-xs sm:text-sm transition-colors cursor-pointer flex items-start gap-2 print:border-slate-200 print:bg-white print:text-slate-900 ${optionStyle}`}
+                        className={`text-left min-h-[44px] px-3.5 py-3 rounded-xl border text-[13px] sm:text-sm leading-snug transition-colors cursor-pointer flex items-start gap-2 print:min-h-0 print:py-1.5 print:border-slate-200 print:bg-white print:text-slate-900 ${optionStyle}`}
                       >
                         <span className="font-bold shrink-0">({letter})</span>
                         <span>{opt}</span>
@@ -542,6 +542,26 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
             </div>
           </>
         )}
+      </div>
+
+      {/* Mobile Sticky Action Bar */}
+      <div className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2.5 flex items-center gap-2 no-print">
+        <button
+          type="button"
+          onClick={() => setPrintWithAnswers((v) => !v)}
+          className="flex-1 min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800"
+        >
+          {printWithAnswers ? "Mode: With Answers" : "Mode: Questions Only"}
+        </button>
+        <button
+          type="button"
+          onClick={handlePrint}
+          disabled={filteredQuestions.length === 0}
+          className="flex-1 min-h-[44px] px-3 rounded-xl bg-teal-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
+        >
+          <Printer className="w-4 h-4" />
+          <span>Save A4 PDF</span>
+        </button>
       </div>
     </div>
   );
