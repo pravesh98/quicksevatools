@@ -224,4 +224,10 @@ export const DIRECT_TOOLS: { slug: string; title: string; specs: string; keyword
     specs: "1280×720 px Widescreen",
     keywords: ["youtube", "thumbnail", "16:9"],
   },
+  {
+    slug: "/pyq/",
+    title: "UPSC & State PCS Topic-Wise PYQs",
+    specs: "UPSC • UPPCS • BPSC • HCS • WBCS • HPAS",
+    keywords: ["pyq", "upsc", "uppcs", "bpsc", "haryana pcs", "wbcs", "hpas", "previous year"],
+  },
 ];
