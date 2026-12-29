@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { ToolGuideSection } from "@/components/ToolGuideSection";
-import { PyqBankClient } from "@/components/PyqBankClient";
+import { ExamYearsFolderView } from "@/components/PyqFolderViews";
 import { EXAMS, type ExamId } from "@/data/pyqData";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
@@ -45,7 +45,7 @@ export default async function ExamPyqPage({ params }: Props) {
         description={meta.description}
         path={`/pyq/${meta.id}/`}
       />
-      <PyqBankClient initialExam={meta.id} />
+      <ExamYearsFolderView examId={meta.id} />
       <div className="no-print">
         <AdSlot slotId={SITE_CONFIG.adSlots.examPhotoBottom} format="horizontal" />
       </div>

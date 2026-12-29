@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import {
   Printer,
@@ -30,6 +30,17 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
   const [selectedExam, setSelectedExam] = useState<ExamId | "all">(initialExam);
   const [selectedTopic, setSelectedTopic] = useState<PyqTopic | "all">("all");
   const [selectedYear, setSelectedYear] = useState<number | "all">(initialYear);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("print") === "1") {
+      const timer = setTimeout(() => {
+        window.print();
+      }, 350);
+      return () => clearTimeout(timer);
+    }
+  }, []);
   const [searchText, setSearchText] = useState("");
   const [printWithAnswers, setPrintWithAnswers] = useState(true);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AdSlot } from "@/components/AdSlot";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { ToolGuideSection } from "@/components/ToolGuideSection";
-import { PyqBankClient } from "@/components/PyqBankClient";
+import { PyqExamFoldersGrid } from "@/components/PyqFolderViews";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
@@ -29,7 +29,7 @@ export default function PyqHubPage() {
         description="Topic-wise Previous Year Questions for UPSC CSE, UPPCS, BPSC, Haryana PCS, WBCS, and HPAS with printable A4 PDF mode."
         path="/pyq/"
       />
-      <PyqBankClient initialExam="all" />
+      <PyqExamFoldersGrid />
       <div className="no-print">
         <AdSlot slotId={SITE_CONFIG.adSlots.examPhotoBottom} format="horizontal" />
       </div>
