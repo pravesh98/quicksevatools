@@ -46,6 +46,8 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
 
+  const isSinglePaperView = initialExam !== "all" && initialYear !== "all";
+
   const activeExamMeta =
     selectedExam === "all" ? null : EXAMS.find((e) => e.id === selectedExam) || null;
 
@@ -141,15 +143,38 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
               <span>Official Prelims PYQ Bank • Printable A4</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              {activeExamMeta
+              {isSinglePaperView && activeExamMeta
+                ? `${activeExamMeta.shortName} ${initialYear} Prelims Question Paper`
+                : activeExamMeta
                 ? `${activeExamMeta.shortName} Topic-Wise PYQs`
                 : "UPSC & State PCS Topic-Wise PYQs"}
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
-              {activeExamMeta
+              {isSinglePaperView && activeExamMeta
+                ? `Complete ${activeExamMeta.shortName} ${initialYear} Prelims paper with official answers, explanations, and full multi-page A4 PDF print.`
+                : activeExamMeta
                 ? activeExamMeta.description
                 : "Practice topic-wise Previous Year Questions for UPSC CSE, UPPCS, BPSC, Haryana PCS (HCS), WBCS, and HPAS (HP PCS) — or save any filtered set as a clean A4 PDF."}
             </p>
+            {isSinglePaperView && activeExamMeta && (
+              <div className="pt-1 flex flex-wrap items-center gap-3 text-xs">
+                <Link
+                  href={`/pyq/${activeExamMeta.id}/`}
+                  className="font-semibold text-slate-600 hover:text-slate-900"
+                >
+                  ← All {activeExamMeta.shortName} Papers
+                </Link>
+                <a
+                  href={activeExamMeta.officialPapersUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-teal-700 hover:underline"
+                >
+                  <span>Official {activeExamMeta.shortName} Papers Archive</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            )}
           </div>
 
           {/* Print Controls */}
@@ -190,125 +215,129 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
           </div>
         </div>
 
-        {/* Exam Selector Tabs */}
-        <div className="space-y-2 pt-2 border-t border-slate-100">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              Select Exam
-            </span>
-            {activeExamMeta && (
-              <a
-                href={activeExamMeta.officialPapersUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 hover:underline"
-              >
-                <span>Official {activeExamMeta.shortName} Papers Archive</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            )}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedExam("all");
-                setSelectedYear("all");
-              }}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                selectedExam === "all"
-                  ? "bg-slate-900 text-white border-slate-900"
-                  : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-              }`}
-            >
-              All 6 Exams
-            </button>
-            {EXAMS.map((exam) => (
+        {/* Exam Selector Tabs (hidden on single paper view) */}
+        {!isSinglePaperView && (
+          <div className="space-y-2 pt-2 border-t border-slate-100">
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                Select Exam
+              </span>
+              {activeExamMeta && (
+                <a
+                  href={activeExamMeta.officialPapersUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 hover:underline"
+                >
+                  <span>Official {activeExamMeta.shortName} Papers Archive</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              )}
+            </div>
+            <div className="flex flex-wrap gap-2">
               <button
-                key={exam.id}
                 type="button"
                 onClick={() => {
-                  setSelectedExam(exam.id);
+                  setSelectedExam("all");
                   setSelectedYear("all");
                 }}
                 className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                  selectedExam === exam.id
+                  selectedExam === "all"
                     ? "bg-slate-900 text-white border-slate-900"
                     : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                 }`}
               >
-                {exam.shortName}
+                All 6 Exams
               </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Topic-Wise Filter Pills + Year + Search */}
-        <div className="space-y-3 pt-2 border-t border-slate-100">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-            <Filter className="w-3.5 h-3.5 text-teal-600" />
-            <span>Filter by Topic</span>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              type="button"
-              onClick={() => setSelectedTopic("all")}
-              className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                selectedTopic === "all"
-                  ? "bg-teal-700 text-white border-teal-700"
-                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-              }`}
-            >
-              All Topics
-            </button>
-            {PYQ_TOPICS.map((topic) => {
-              const count = topicCounts[topic] || 0;
-              if (count === 0) return null;
-              return (
+              {EXAMS.map((exam) => (
                 <button
-                  key={topic}
+                  key={exam.id}
                   type="button"
-                  onClick={() => setSelectedTopic(topic)}
-                  className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                    selectedTopic === topic
-                      ? "bg-teal-700 text-white border-teal-700"
-                      : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                  onClick={() => {
+                    setSelectedExam(exam.id);
+                    setSelectedYear("all");
+                  }}
+                  className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                    selectedExam === exam.id
+                      ? "bg-slate-900 text-white border-slate-900"
+                      : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                   }`}
                 >
-                  {topic} ({count})
+                  {exam.shortName}
                 </button>
-              );
-            })}
-          </div>
-
-          <div className="grid gap-2.5 sm:grid-cols-[1fr_180px]">
-            <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={searchText}
-                onChange={(e) => setSearchText(e.target.value)}
-                placeholder="Search keyword (e.g. Delimitation, Article 3, Kunwar Singh, Ramsar)..."
-                className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600"
-              />
-            </div>
-            <select
-              value={selectedYear === "all" ? "all" : String(selectedYear)}
-              onChange={(e) =>
-                setSelectedYear(e.target.value === "all" ? "all" : Number(e.target.value))
-              }
-              aria-label="Filter by Year"
-              className="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-semibold focus:bg-white focus:outline-none focus:border-teal-600"
-            >
-              <option value="all">All Years</option>
-              {availableYears.map((yr) => (
-                <option key={yr} value={String(yr)}>
-                  {yr} Prelims
-                </option>
               ))}
-            </select>
+            </div>
           </div>
-        </div>
+        )}
+
+        {/* Topic-Wise Filter Pills + Year + Search (hidden on single paper view) */}
+        {!isSinglePaperView && (
+          <div className="space-y-3 pt-2 border-t border-slate-100">
+            <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <Filter className="w-3.5 h-3.5 text-teal-600" />
+              <span>Filter by Topic</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setSelectedTopic("all")}
+                className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  selectedTopic === "all"
+                    ? "bg-teal-700 text-white border-teal-700"
+                    : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                }`}
+              >
+                All Topics
+              </button>
+              {PYQ_TOPICS.map((topic) => {
+                const count = topicCounts[topic] || 0;
+                if (count === 0) return null;
+                return (
+                  <button
+                    key={topic}
+                    type="button"
+                    onClick={() => setSelectedTopic(topic)}
+                    className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                      selectedTopic === topic
+                        ? "bg-teal-700 text-white border-teal-700"
+                        : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                    }`}
+                  >
+                    {topic} ({count})
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="grid gap-2.5 sm:grid-cols-[1fr_180px]">
+              <div className="relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchText}
+                  onChange={(e) => setSearchText(e.target.value)}
+                  placeholder="Search keyword (e.g. Delimitation, Article 3, Kunwar Singh, Ramsar)..."
+                  className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600"
+                />
+              </div>
+              <select
+                value={selectedYear === "all" ? "all" : String(selectedYear)}
+                onChange={(e) =>
+                  setSelectedYear(e.target.value === "all" ? "all" : Number(e.target.value))
+                }
+                aria-label="Filter by Year"
+                className="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-semibold focus:bg-white focus:outline-none focus:border-teal-600"
+              >
+                <option value="all">All Years</option>
+                {availableYears.map((yr) => (
+                  <option key={yr} value={String(yr)}>
+                    {yr} Prelims
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Print-Only Sheet Header */}
@@ -348,7 +377,7 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
             return (
               <article
                 key={q.id}
-                className="m-card p-4 sm:p-6 space-y-3 break-inside-avoid print:shadow-none print:border print:border-slate-300"
+                className="m-card p-4 sm:p-6 space-y-3 break-inside-avoid print:overflow-visible print:shadow-none print:border print:border-slate-300"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -434,52 +463,85 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
 
       {/* Dedicated Exam & Year-Wise Links for SEO & Quick Navigation */}
       <div className="m-card p-5 space-y-4 no-print">
-        <div className="space-y-2.5">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            Browse by Exam
-          </h3>
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {EXAMS.map((exam) => (
+        {isSinglePaperView && activeExamMeta ? (
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                More {activeExamMeta.shortName} Papers
+              </h3>
               <Link
-                key={exam.id}
-                href={`/pyq/${exam.id}/`}
-                className="rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-white hover:border-teal-300 px-3.5 py-2.5 transition-all flex items-center justify-between gap-2"
+                href={`/pyq/${activeExamMeta.id}/`}
+                className="text-xs font-semibold text-teal-700 hover:underline"
               >
-                <div className="min-w-0">
-                  <div className="text-xs font-bold text-slate-900 truncate">{exam.shortName} PYQs</div>
-                  <div className="text-[11px] text-slate-500 truncate">{exam.latestCycle}</div>
-                </div>
-                <span className="text-xs text-teal-700 font-bold shrink-0">→</span>
+                View {activeExamMeta.shortName} Folder →
               </Link>
-            ))}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {availableYears.map((yr) => (
+                <Link
+                  key={yr}
+                  href={`/pyq/${activeExamMeta.id}/${yr}/`}
+                  className={`px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors ${
+                    yr === initialYear
+                      ? "bg-slate-900 text-white border-slate-900"
+                      : "border-slate-200 bg-white hover:border-teal-300 hover:bg-teal-50/50 text-slate-700 hover:text-teal-800"
+                  }`}
+                >
+                  {activeExamMeta.shortName} {yr}
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-
-        <div className="space-y-2.5 pt-3 border-t border-slate-100">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            Year-Wise Prelims Papers
-          </h3>
-          <div className="flex flex-wrap gap-2">
-            {Array.from(
-              new Map(
-                PYQ_QUESTIONS.map((q) => [`${q.examId}-${q.year}`, { examId: q.examId, year: q.year }])
-              ).values()
-            )
-              .sort((a, b) => b.year - a.year || a.examId.localeCompare(b.examId))
-              .map(({ examId, year }) => {
-                const label = EXAMS.find((e) => e.id === examId)?.shortName || examId.toUpperCase();
-                return (
+        ) : (
+          <>
+            <div className="space-y-2.5">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Browse by Exam
+              </h3>
+              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                {EXAMS.map((exam) => (
                   <Link
-                    key={`${examId}-${year}`}
-                    href={`/pyq/${examId}/${year}/`}
-                    className="px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:border-teal-300 hover:bg-teal-50/50 text-xs font-semibold text-slate-700 hover:text-teal-800 transition-colors"
+                    key={exam.id}
+                    href={`/pyq/${exam.id}/`}
+                    className="rounded-xl border border-slate-200/80 bg-slate-50/70 hover:bg-white hover:border-teal-300 px-3.5 py-2.5 transition-all flex items-center justify-between gap-2"
                   >
-                    {label} {year}
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-slate-900 truncate">{exam.shortName} PYQs</div>
+                      <div className="text-[11px] text-slate-500 truncate">{exam.latestCycle}</div>
+                    </div>
+                    <span className="text-xs text-teal-700 font-bold shrink-0">→</span>
                   </Link>
-                );
-              })}
-          </div>
-        </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2.5 pt-3 border-t border-slate-100">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Year-Wise Prelims Papers
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {Array.from(
+                  new Map(
+                    PYQ_QUESTIONS.map((q) => [`${q.examId}-${q.year}`, { examId: q.examId, year: q.year }])
+                  ).values()
+                )
+                  .sort((a, b) => b.year - a.year || a.examId.localeCompare(b.examId))
+                  .map(({ examId, year }) => {
+                    const label = EXAMS.find((e) => e.id === examId)?.shortName || examId.toUpperCase();
+                    return (
+                      <Link
+                        key={`${examId}-${year}`}
+                        href={`/pyq/${examId}/${year}/`}
+                        className="px-3 py-1.5 rounded-full border border-slate-200 bg-white hover:border-teal-300 hover:bg-teal-50/50 text-xs font-semibold text-slate-700 hover:text-teal-800 transition-colors"
+                      >
+                        {label} {year}
+                      </Link>
+                    );
+                  })}
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
