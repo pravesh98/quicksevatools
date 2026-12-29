@@ -90,6 +90,37 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
 
   return (
     <div className="space-y-6">
+      {/* Folder Breadcrumb Navigation */}
+      <nav aria-label="PYQ Folder Path" className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 no-print">
+        <Link href="/" className="hover:text-teal-700 font-medium">
+          Home
+        </Link>
+        <span>/</span>
+        <Link
+          href="/pyq/"
+          className={initialExam === "all" && initialYear === "all" ? "font-bold text-slate-900" : "hover:text-teal-700 font-medium"}
+        >
+          PYQ Folders
+        </Link>
+        {activeExamMeta && (
+          <>
+            <span>/</span>
+            <Link
+              href={`/pyq/${activeExamMeta.id}/`}
+              className={initialYear === "all" ? "font-bold text-slate-900" : "hover:text-teal-700 font-medium"}
+            >
+              {activeExamMeta.shortName}
+            </Link>
+          </>
+        )}
+        {initialYear !== "all" && (
+          <>
+            <span>/</span>
+            <span className="font-bold text-slate-900">{initialYear} Paper</span>
+          </>
+        )}
+      </nav>
+
       {/* Header Banner */}
       <div className="m-card p-5 sm:p-7 space-y-4 no-print">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

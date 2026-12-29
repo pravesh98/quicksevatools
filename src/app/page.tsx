@@ -86,6 +86,46 @@ export default function HomePage() {
       {/* Searchable & Categorized Directory */}
       <ToolDirectory />
 
+      {/* Civil Services & State PCS PYQ Showcase Banner */}
+      <section className="m-card p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-br from-slate-900 via-slate-900 to-teal-950 text-white border-slate-800">
+        <div className="space-y-2 max-w-2xl">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 border border-teal-400/30 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-teal-300">
+            <span>📚 Exam PYQ Folders • Topic &amp; Year Wise</span>
+          </div>
+          <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-white">
+            UPSC &amp; State PCS Previous Year Papers (Printable A4)
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Browse topic-wise &amp; year-wise Prelims PYQs for UPSC CSE, UPPCS, BPSC, Haryana PCS, WBCS, and HPAS — with official commission links and one-click A4 Print / Save as PDF.
+          </p>
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {[
+              { href: "/pyq/upsc/", label: "UPSC CSE" },
+              { href: "/pyq/uppcs/", label: "UPPCS" },
+              { href: "/pyq/bpsc/", label: "BPSC" },
+              { href: "/pyq/hcs/", label: "Haryana PCS" },
+              { href: "/pyq/wbcs/", label: "WBCS" },
+              { href: "/pyq/hpas/", label: "HPAS" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-semibold text-white transition-colors"
+              >
+                {item.label} →
+              </Link>
+            ))}
+          </div>
+        </div>
+        <Link
+          href="/pyq/"
+          className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs sm:text-sm transition-colors shadow-sm"
+        >
+          <span>Open PYQ Bank</span>
+          <span>→</span>
+        </Link>
+      </section>
+
       {/* Useful At-a-Glance Reference Table (High SEO & Human Value) */}
       <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-8 space-y-5">
         <div className="space-y-1">
