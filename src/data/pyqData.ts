@@ -1399,6 +1399,255 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     approachHint:
       "Explore servant leadership, democratic listening, Gandhi's grassroots empathy, and feedback-driven governance vs authoritarianism.",
   },
+  // ── UPSC CSE Mains 2026: GS-IV Ethics (All 19 Parts: Section A + Case Studies)
+  {
+    id: "upsc-mains-2026-gs4-1a",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Ethics & AI Integrity",
+    question:
+      "Owing to paucity of time, a university professor generates a Ph.D. evaluation report using Artificial Intelligence and submits it with some modifications. Discuss this from the perspective of accountability and integrity.",
+    approachHint:
+      "Examine academic honesty, fiduciary duty to doctoral candidates, epistemic responsibility, disclosure norms, and erosion of scholarly trust.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-1b",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Ethics in Administration",
+    question:
+      "A business house is working on a project that could displace a forest community from their habitat. As the administrative officer of that district, what ethical challenges are you likely to face?",
+    approachHint:
+      "Balance developmental growth vs tribal/FRA rights, Gram Sabha consent, fair R&R, corporate lobbying pressure, and empathy for vulnerable communities.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-2a",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Medical & Administrative Ethics",
+    question:
+      "An endangered tribe has developed a severe skeletal deformity. A university research has identified a mineral supplement as a possible remedy, though clinical trials are yet to be conducted. Should the District Magistrate (DM) use this research on the tribe? Discuss from the perspective of medical and administrative ethics.",
+    approachHint:
+      "Apply non-maleficence ('do no harm'), informed consent, ICMR clinical-trial safeguards, compassionate-use protocols, and avoiding paternalistic experimentation on PVTGs.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-2b",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Human Rights & Security",
+    question:
+      "Discuss how national security can be balanced with concerns of human rights.",
+    approachHint:
+      "Apply proportionality test (Puttaswamy), due process, judicial oversight, non-derogable Article 21 protections, and avoiding collective punishment.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-3a",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Ethics & Thinkers",
+    question:
+      "Dr. B. R. Ambedkar had cautioned that employing civil disobedience within a constitutional democracy equates to endorsing 'anarchy'. How should modern democracies navigate the ethical dilemmas posed by civil disobedience movements that aim to promote social justice against policies that may raise genuine concerns?",
+    approachHint:
+      "Contrast Ambedkar's 'Grammar of Anarchy' (use constitutional remedies first) with peaceful non-violent dissent when institutional channels fail, emphasizing accountability and non-violence.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-3b",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Ethics & Thinkers",
+    question:
+      "In what ways can an Indian Administrative Officer apply Gandhi's notion of 'trusteeship' to ensure fairness in governance?",
+    approachHint:
+      "Treat public office, budgets, and natural resources as held in fiduciary trust for the poorest (Antyodaya), curbing cronyism and conspicuous privilege.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-3c",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Ethics & Thinkers",
+    question:
+      "\"The arms are fair when the intent of bearing them is just.\" — William Shakespeare. What does this quotation convey to you in the present context?",
+    approachHint:
+      "Connect to Just War Theory (jus ad bellum & jus in bello), proportional state force, self-defense vs aggression, and moral intent in law enforcement.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-4a",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Bio-ethics",
+    question:
+      "Examine the ethical tension between paternalism and beneficence in a doctor persuading a patient's family to choose surgery.",
+    approachHint:
+      "Balance medical beneficence with patient autonomy and informed consent, avoiding coercive medical paternalism.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-4b",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Public Administration",
+    question:
+      "Discuss the difference and friction between 'efficiency' and 'effectiveness' in public service governance, and how to balance both to raise productivity.",
+    approachHint:
+      "Distinguish doing things right/low cost (efficiency) from doing the right things/achieving outcomes (effectiveness), e.g. quick file disposal vs genuine citizen welfare.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-5a",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Rules vs Empathy",
+    question:
+      "Examine the ethical dilemma between strict rule enforcement and fulfilling children's fundamental Right to Education in remote, under-resourced schools.",
+    approachHint:
+      "Apply spirit of the law over rigid literalism, equity-based flexibility, and proactive administrative facilitation for remote learners.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-5b",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "International Ethics",
+    question:
+      "Critically examine how ethics are often subjugated to strategic self-interests in international relations.",
+    approachHint:
+      "Contrast realism (national interest, selective sanctions, arms deals) with cosmopolitanism, humanitarian law, and Vasudhaiva Kutumbakam.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-6a",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Rules vs Empathy",
+    question:
+      "A District Magistrate stops a teacher's transfer on his Personal Assistant's request. Analyse the ethical tension between empathy and adherence to rules.",
+    approachHint:
+      "Examine favoritism/arbitrariness risk vs genuine humanitarian hardship; advocate transparent, rule-bound hardship transfer policies rather than ad-hoc discretion.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-6b",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Moral Philosophy",
+    question:
+      "Helping those who suffer is a moral duty, not mere charity. Discuss in the context of individual and state responsibilities.",
+    approachHint:
+      "Contrast discretionary philanthropy with Kantian duty, social-contract justice (Rawls), and constitutional welfare obligations.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-7",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Medical Ethics",
+    question:
+      "Case Study: During a surgery, a surgeon removes a patient's uterus based solely on a relative's consent without the patient's own informed consent. Analyse the ethical, legal, and professional accountability issues involved.",
+    approachHint:
+      "Highlight bodily autonomy (Article 21), informed consent doctrine, breach of medical ethics, and institutional/regulatory safeguards.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-8",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • AI & Algorithmic Bias",
+    question:
+      "Case Study: As Superintendent of Police, your AI-based predictive policing system is accused of algorithmic bias against an immigrant neighbourhood. Examine the ethical issues and outline a fair, accountable course of action.",
+    approachHint:
+      "Audit training data bias, suspend automated targeting, ensure human-in-the-loop oversight, community dialogue, and transparent grievance redressal.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-9",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Anti-Corruption",
+    question:
+      "Case Study: As District Collector, you uncover and dismantle an entrenched bribery network operating around change-of-land-use (CLU) applications. Discuss the ethical dilemmas, systemic reforms, and courage required.",
+    approachHint:
+      "Digitize CLU workflows with time-bound SLAs, protect whistleblowers, initiate vigilance/departmental action, and eliminate discretionary bottlenecks.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-10",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Welfare & Tech Exclusion",
+    question:
+      "Case Study: Biometric authentication failures in the Public Distribution System (PDS) are denying rations to elderly and manual-labour beneficiaries. Balance fiscal probity and leak prevention with empathy and food security.",
+    approachHint:
+      "Provide exception-handling mechanisms (OTP/iris/nominee/offline register), never deny food over tech failure, and conduct social audits.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-11",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Crisis Management",
+    question:
+      "Case Study: As District Magistrate in a border district experiencing violent ethnic conflict, outline your ethical priorities and action plan to restore law, order, and inter-community trust.",
+    approachHint:
+      "Ensure impartial policing, relief camps, peace committees with community elders, rumour control, and protection of vulnerable minorities.",
+  },
+  {
+    id: "upsc-mains-2026-gs4-12",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Strategic & Defence Ethics",
+    question:
+      "Case Study: Evaluate the ethical considerations involved in choosing between two foreign countries for a major arms export deal, balancing economic/strategic gains against human rights and regional stability.",
+    approachHint:
+      "Assess end-use monitoring, international humanitarian law compliance, regional conflict escalation risks, and transparent defence-export policy.",
+  },
+  // ── UPSC CSE Mains 2025: GS-I (All 20 Questions) ────────────────────────────
   {
     id: "upsc-mains-2025-gs1-1",
     examId: "upsc",
@@ -1407,10 +1656,9 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     marks: 10,
     wordLimit: 150,
     topic: "History & Culture",
-    question:
-      "Highlight the main aspects of Akbar's religious syncretism.",
+    question: "Discuss the salient features of the Harappan architecture.",
     approachHint:
-      "Cover Sulh-i-Kul (universal peace), Ibadat Khana debates at Fatehpur Sikri, Mahzar Nama, abolition of Jizya & pilgrimage tax, Din-i-Ilahi, and Rajput matrimonial/administrative alliances.",
+      "Cover grid-iron town planning (Mohenjo-daro, Harappa, Dholavira), citadel vs lower town, baked standardized bricks, Great Bath, covered drainage, and granaries.",
   },
   {
     id: "upsc-mains-2025-gs1-2",
@@ -1420,10 +1668,340 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     marks: 10,
     wordLimit: 150,
     topic: "History & Culture",
-    question:
-      "\"Chandella sculptors filled the art form with resilient vigour and breadth of life.\" Discuss with reference to Khajuraho temples.",
+    question: "Examine the main aspects of Akbar's religious syncretism.",
     approachHint:
-      "Detail Nagara-style Panchayatana layout (Kandariya Mahadeva, Lakshmana), high-relief sandstone sculptures, celestial nayikas/surasundaris, and synthesis of spiritual and secular life.",
+      "Cover Sulh-i-Kul (universal peace), Ibadat Khana debates at Fatehpur Sikri, Mahzar Nama, abolition of Jizya & pilgrimage tax, Din-i-Ilahi, and Rajput alliances.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-3",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "History & Culture",
+    question:
+      "'The sculptors filled the Chandella artform with resilient vigor and breadth of life.' Elucidate.",
+    approachHint:
+      "Detail Khajuraho Nagara-style Panchayatana temples (Kandariya Mahadeva, Lakshmana), high-relief sandstone sculptures, celestial nayikas, and harmony of spiritual and secular life.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-4",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography",
+    question:
+      "How are climate change and the sea level rise affecting the very existence of many island nations? Discuss with examples.",
+    approachHint:
+      "Cite thermal expansion & glacier melt threatening SIDS (Maldives, Tuvalu, Kiribati, Marshall Islands), saltwater intrusion, coastal erosion, and climate-refugee sovereignty issues.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-5",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography",
+    question:
+      "What are non-farm primary activities? How are these activities related to physiographic features in India? Discuss with suitable examples.",
+    approachHint:
+      "Cover forestry, fishing, mining/quarrying, and pastoralism linked to coastal plains, Chota Nagpur plateau, Himalayan pastures, and forest belts.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-6",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography",
+    question:
+      "Explain briefly the ecological and economic benefits of solar energy generation in India with suitable examples.",
+    approachHint:
+      "Cite Bhadla/Pavagada solar parks, PM-KUSUM, PM Surya Ghar, coal-emission cuts, rural jobs, and lower import bills.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-7",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography",
+    question:
+      "What are Tsunamis? How and where are they formed? What are their consequences? Explain with examples.",
+    approachHint:
+      "Explain undersea subduction earthquakes/landslides (Pacific Ring of Fire, 2004 Indian Ocean, 2011 Tohoku), wave shoaling near coasts, flooding, and INCOIS early warning.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-8",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society",
+    question:
+      "How does smart city in India address the issues of urban poverty and distributive justice?",
+    approachHint:
+      "Evaluate Area-Based Development vs slum inclusivity, affordable housing (PMAY-U), public transit, digital service delivery, and gentrification risks.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-9",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society & Governance",
+    question:
+      "The ethos of civil service in India stands for the combination of professionalism with nationalistic consciousness. Elaborate.",
+    approachHint:
+      "Connect Sardar Patel's 'Steel Frame', constitutional patriotism, impartiality, and technical competence in serving diverse citizens.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-10",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society",
+    question:
+      "How does the multiplicity of ethnic and cultural identities shape the concept of Indian nationhood? Discuss.",
+    approachHint:
+      "Explain civic-constitutional nationalism accommodating linguistic, religious, and tribal pluralism ('salad bowl' vs assimilation).",
+  },
+  {
+    id: "upsc-mains-2025-gs1-11",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "History & Culture",
+    question:
+      "Mahatma Jotirao Phule's writings and efforts of social reforms touched issues of almost all subaltern classes. Discuss.",
+    approachHint:
+      "Cite Satyashodhak Samaj (1873), Gulamgiri, Shetkaryacha Asud, girls' & Dalit schools with Savitribai Phule, widow remarriage, and anti-caste egalitarianism.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-12",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "History & Culture",
+    question:
+      "Trace India's consolidation process during the early phase of independence in terms of polity, economy, education, and international relations.",
+    approachHint:
+      "Cover princely-state integration & Constitution, mixed-economy Planning Commission & PSUs, IITs/UGC/CSIR, and Non-Aligned Movement (NAM).",
+  },
+  {
+    id: "upsc-mains-2025-gs1-13",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "History & Culture",
+    question:
+      "The French Revolution has enduring relevance to the contemporary world. Explain.",
+    approachHint:
+      "Trace Liberty, Equality, Fraternity, popular sovereignty, secularism, codification of rights, and echoes in modern constitutionalism (including India's Preamble).",
+  },
+  {
+    id: "upsc-mains-2025-gs1-14",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography",
+    question:
+      "Give a geographical explanation of the distribution of offshore oil reserves of the world. How are they different from the onshore occurrences of oil reserves?",
+    approachHint:
+      "Explain continental-shelf marine sedimentary basins (Persian Gulf, North Sea, Gulf of Mexico, Mumbai High, KG Basin) vs onshore fold/foreland basins and extraction/environmental differences.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-15",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography",
+    question:
+      "How can Artificial Intelligence (AI) and drones be effectively used along with GIS and RS techniques in locational and areal planning?",
+    approachHint:
+      "Cite SVAMITVA drone land mapping, PM Gati Shakti GIS layers, precision agriculture, urban flood modelling, and disaster damage assessment.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-16",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography",
+    question:
+      "Discuss how the changes in shape and sizes of continents and ocean basins of the planet take place due to tectonic movements of the crustal masses.",
+    approachHint:
+      "Explain Plate Tectonics, seafloor spreading (Atlantic widening), subduction (Pacific shrinking), continental rifting (East African Rift), and Himalayan orogeny.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-17",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography",
+    question:
+      "Discuss the distribution and density of population in the Ganga River Basin with special reference to land, soil, and water resources.",
+    approachHint:
+      "Link fertile alluvial plains (Khadar/Bhangar), flat terrain, perennial river/groundwater availability to >500/sq km density and emerging water-stress challenges.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-18",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society",
+    question:
+      "Achieving sustainable growth with emphasis on environmental protection could not meet poor people's needs in a country like India. Comment.",
+    approachHint:
+      "Examine green transition vs livelihood/energy-access trade-offs, forest-dwelling communities, just transition, and pro-poor green jobs.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-19",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society",
+    question:
+      "How do you account for the growing fast food industries given that there are increased health concerns in modern society? Illustrate your answer with the Indian experience.",
+    approachHint:
+      "Analyze dual-income urban time poverty, aggressive marketing, ultra-processed affordability, youth culture, glocalization (McAloo/paneer), alongside rising obesity/NCDs.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-20",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society",
+    question:
+      "Does tribal development in India centre around two axes, those of displacement and of rehabilitation? Give your opinion.",
+    approachHint:
+      "Critique mining/dam displacement & LARR 2013 gaps while highlighting positive pillars: education (EMRS), health (Sickle Cell Mission), FRA 2006, and Van Dhan livelihoods.",
+  },
+  // ── UPSC CSE Mains 2025: Essay (All 8 Topics) ───────────────────────────────
+  {
+    id: "upsc-mains-2025-essay-1",
+    examId: "upsc",
+    year: 2025,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Truth & Society",
+    question: "Truth knows no color.",
+    approachHint:
+      "Examine universality of scientific, moral, and historical truth beyond race, caste, ideology, or partisan propaganda.",
+  },
+  {
+    id: "upsc-mains-2025-essay-2",
+    examId: "upsc",
+    year: 2025,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Strategy & Diplomacy",
+    question: "The supreme art of war is to subdue the enemy without fighting.",
+    approachHint:
+      "Draw on Sun Tzu, Chanakya's Sama-Dana-Bheda-Danda, soft power, deterrence, economic/cyber diplomacy, and non-violent persuasion.",
+  },
+  {
+    id: "upsc-mains-2025-essay-3",
+    examId: "upsc",
+    year: 2025,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Philosophy & Ideas",
+    question: "Thought finds a world and creates one also.",
+    approachHint:
+      "Explore how human inquiry discovers physical laws while imagination/ideology constructs institutions, constitutions, and digital worlds.",
+  },
+  {
+    id: "upsc-mains-2025-essay-4",
+    examId: "upsc",
+    year: 2025,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Resilience",
+    question: "Best lessons are learnt through bitter experiences.",
+    approachHint:
+      "Reflect on individual failures, economic crises (1991 BoP reforms), pandemics, and how adversity fosters wisdom and reform.",
+  },
+  {
+    id: "upsc-mains-2025-essay-5",
+    examId: "upsc",
+    year: 2025,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Patience & Clarity",
+    question: "Muddy water is best cleared by leaving it alone.",
+    approachHint:
+      "Discuss Lao Tzu's stillness, avoiding reactive panic in personal crises, monetary/policy over-intervention, and ecological self-healing.",
+  },
+  {
+    id: "upsc-mains-2025-essay-6",
+    examId: "upsc",
+    year: 2025,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Wisdom & Time",
+    question: "The years teach much which the days never know.",
+    approachHint:
+      "Contrast short-term headlines/metrics with long-term compounding wisdom in institutions, relationships, climate, and nation-building (Emerson).",
+  },
+  {
+    id: "upsc-mains-2025-essay-7",
+    examId: "upsc",
+    year: 2025,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Life Philosophy",
+    question: "It is best to see life as a journey, not as a destination.",
+    approachHint:
+      "Explore process vs outcome, lifelong learning, Nishkama Karma, sustainable development as continuous stewardship rather than a static endpoint.",
+  },
+  {
+    id: "upsc-mains-2025-essay-8",
+    examId: "upsc",
+    year: 2025,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Ethics & Economics",
+    question: "Contentment is natural wealth; luxury is artificial poverty.",
+    approachHint:
+      "Reflect on Socrates/Gandhi ('enough for need, not greed'), consumerism-driven debt/anxiety, ecological limits, and minimalist well-being.",
   },
   // ── UPSC CSE Mains 2024: GS-I (All 20 Questions) ────────────────────────────
   {
