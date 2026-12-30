@@ -98,7 +98,7 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
   if (!examMeta) return null;
 
   return (
-    <div className="space-y-5 sm:space-y-6 pb-20 sm:pb-0">
+    <div className="space-y-3 sm:space-y-5 pb-20 sm:pb-0">
       {/* Breadcrumb */}
       <nav aria-label="PYQ Folder Path" className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 no-print">
         <Link href="/" className="hover:text-teal-700 font-medium">

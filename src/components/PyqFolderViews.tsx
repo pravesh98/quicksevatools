@@ -99,7 +99,7 @@ export function PyqExamFoldersGrid() {
   }, [query]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 sm:space-y-5">
       <nav aria-label="PYQ Folder Path" className="flex items-center gap-1.5 text-xs text-slate-500">
         <Link href="/" className="hover:text-teal-700 font-medium">
           Home
@@ -385,7 +385,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
         });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-3 sm:space-y-5">
       <nav aria-label="PYQ Folder Path" className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
         <Link href="/" className="hover:text-teal-700 font-medium">
           Home

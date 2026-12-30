@@ -66,7 +66,7 @@ export default async function ExamYearPyqPage({ params }: Props) {
   if (!meta || !Number.isFinite(yearNum)) notFound();
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:py-10 space-y-8">
+    <div className="mx-auto max-w-5xl px-3 sm:px-4 py-3 sm:py-6 space-y-4 sm:space-y-6">
       <SeoJsonLd
         name={`${meta.shortName} ${yearNum} Prelims PYQ Bank`}
         description={`${meta.shortName} ${yearNum} Prelims Previous Year Questions with official answer key and printable A4 PDF.`}
