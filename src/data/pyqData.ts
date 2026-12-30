@@ -1382,6 +1382,201 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     approachHint:
       "Cover meta-ethics, normative (virtue, deontology, utilitarianism), and applied/professional ethics in workplace integrity.",
   },
+  {
+    id: "upsc-mains-2024-gs4-3a",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Ethics & Thinkers",
+    question:
+      "\"Learn everything that is good from others, but bring it in, and in your own way absorb it, do not become others.\" — Swami Vivekananda. What does this quotation convey to you in the present context?",
+    approachHint:
+      "Discuss selective learning without losing cultural/moral identity, indigenizing global best practices in governance/tech while preserving constitutional & ethical roots.",
+  },
+  {
+    id: "upsc-mains-2024-gs4-3b",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Ethics & Thinkers",
+    question:
+      "\"Faith is of no avail in the absence of strength. Faith and strength, both are essential to accomplish any great work.\" — Sardar Patel. What does this quotation convey to you in the present context?",
+    approachHint:
+      "Connect moral conviction (faith in constitutional values) with institutional/execution capacity (strength) in public administration and nation-building.",
+  },
+  {
+    id: "upsc-mains-2024-gs4-3c",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Ethics & Thinkers",
+    question:
+      "\"In law, a man is guilty when he violates the rights of others. In ethics, he is guilty if he only thinks of doing so.\" — Immanuel Kant. What does this quotation convey to you in the present context?",
+    approachHint:
+      "Contrast external legal compliance with internal moral intent (Kant's goodwill & categorical imperative), highlighting probity beyond mere loophole-avoidance.",
+  },
+  {
+    id: "upsc-mains-2024-gs4-4a",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Justice & Governance",
+    question:
+      "\"The concept of Just and Unjust is contextual. What was just a year back, may turn out to be unjust in today's context. Changing context should be constantly under scrutiny to prevent miscarriage of justice.\" Examine the above statement with suitable examples.",
+    approachHint:
+      "Discuss evolving social/constitutional morality (e.g., privacy, Section 377/497, environmental justice, outdated colonial laws replaced by BNS/BNSS).",
+  },
+  {
+    id: "upsc-mains-2024-gs4-4b",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Justice & Governance",
+    question:
+      "Mindless addition to form, ignoring substance of the matter, results in rendering injustice. Examine the statement.",
+    approachHint:
+      "Critique bureaucratic red-tapism and rigid proceduralism (e.g., denying welfare over minor Aadhaar/document mismatches) vs substantive justice and empathy.",
+  },
+  {
+    id: "upsc-mains-2024-gs4-5a",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Probity in Governance",
+    question:
+      "The 'Code of Conduct' and 'Code of Ethics' are the sources of guidance in public administration. There is code of conduct already in operation, whereas code of ethics is not yet put in place. Suggest a suitable model for code of ethics to maintain integrity, probity and transparency in governance.",
+    approachHint:
+      "Distinguish rule-based Code of Conduct from value-based Code of Ethics (2nd ARC recommendations, Nolan Principles, conflict-of-interest declarations, whistleblower safeguards).",
+  },
+  {
+    id: "upsc-mains-2024-gs4-5b",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Probity in Governance",
+    question:
+      "The soul of the new law, Bharatiya Nyaya Sanhita (BNS) is Justice, Equality and Impartiality based on Indian culture and ethos. Discuss this in the light of major shift from a doctrine of punishment to justice in the present judicial system.",
+    approachHint:
+      "Highlight shift from colonial retributive IPC to victim-centric Nyaya, community service, speedy digital trials, and gender-neutral/equal-protection provisions.",
+  },
+  {
+    id: "upsc-mains-2024-gs4-6a",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Gender & Public Service",
+    question:
+      "\"In Indian culture and value system, an equal opportunity has been provided irrespective of gender identity. The number of women in public service has been steadily increasing over the years.\" Examine the gender-specific challenges faced by female public servants and suggest suitable measures to increase their efficiency in discharging their duties and maintaining high standards of probity.",
+    approachHint:
+      "Address work-life/caregiving burden, patriarchal attitudes, safety in field postings, mentorship, creche/support facilities, and POSH enforcement.",
+  },
+  {
+    id: "upsc-mains-2024-gs4-6b",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environmental Ethics",
+    question:
+      "What are the main tenets of environmental ethics? How can capacity building of civil servants help in better implementation of developmental projects without harming the environment?",
+    approachHint:
+      "Cover intergenerational equity, ecocentrism vs anthropocentrism, precautionary principle, and civil servant training in EIA/green accounting/sustainable procurement.",
+  },
+  {
+    id: "upsc-mains-2024-gs4-7",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Corporate & Environmental Ethics",
+    question:
+      "Case Study: As CEO and majority shareholder of ABC Incorporated, rapid scaling of energy-intensive AI data centers caused a 48% spike in greenhouse gas emissions, prompting regulatory/activist backlash and threatened boycotts. (a) What are the ethical issues involved? (b) What logical and ethical arguments justify the company's necessity? (c) What measures will you adopt to balance AI innovation with environmental sustainability?",
+    approachHint:
+      "Identify profit vs planetary stewardship, intergenerational equity, greenwashing risk; propose renewable PPAs, liquid cooling, carbon disclosure, and energy-efficient AI models.",
+  },
+  {
+    id: "upsc-mains-2024-gs4-8",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Security & Radicalization",
+    question:
+      "Case Study: As DGP of a state facing high graduate unemployment and online terrorist recruitment of vulnerable youth: (a) Evaluate options to counter online radicalization; (b) Suggest systemic, institutional, and legal measures to prevent penetration; (c) Outline an action plan for human, cyber, and shared intelligence.",
+    approachHint:
+      "Balance security with civil liberties; combine cyber-cell counter-narratives, community/family engagement, skill/employment linkage, and multi-agency intel sharing.",
+  },
+  {
+    id: "upsc-mains-2024-gs4-9",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Crisis Leadership",
+    question:
+      "Case Study: As SP (Special Operations) in an LWE-affected district, after capturing top insurgents, 500 agitated local tribal women surround your team demanding their release while communication lines are down. Analyze your options to resolve the standoff without civilian casualties while upholding the rule of law.",
+    approachHint:
+      "Apply minimum-force doctrine, de-escalation via local dialogue/female officers, protecting detainees and troops, and long-term hearts-and-minds trust building.",
+  },
+  {
+    id: "upsc-mains-2024-gs4-10",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Conflict of Interest",
+    question:
+      "Case Study: As Senior Manager heading medical equipment procurement for a private hospital chain, your struggling brother's reputed firm applies. Management supports discretion without L1 compulsion, but awarding him risks nepotism allegations. (a) What should be your course of action? (b) How do you ethically justify it? (c) How does vested personal interest compromise medical/administrative ethics?",
+    approachHint:
+      "Disclose conflict immediately, recuse from evaluation committee, ensure blind/independent technical-commercial vetting, and uphold fiduciary trust & impartiality.",
+  },
+  {
+    id: "upsc-mains-2024-gs4-11",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Resource & Administrative Dilemma",
+    question:
+      "Case Study: During a severe heatwave and acute drinking-water crisis, as District Collector you enforce strict anti-groundwater exploitation drives penalizing farmers pumping water for irrigation, leading to farmer protests. Balance drinking-water survival rights with agrarian livelihoods.",
+    approachHint:
+      "Prioritize Article 21 drinking water while offering empathetic relief—subsidized drought compensation, micro-irrigation, community water sharing, and transparent dialogue.",
+  },
+  {
+    id: "upsc-mains-2024-gs4-12",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Bio-ethics & Clinical Trials",
+    question:
+      "Case Study: As lead scientist racing to develop a viral treatment under commercial pressure, colleagues propose omitting adverse trial data, bypassing informed consent, and using rival patented compounds. (a) What would you do? (b) Examine options via ethical theories; (c) How do data and drug ethics safeguard humanity?",
+    approachHint:
+      "Reject falsification & consent shortcuts (Kant's deontology, non-maleficence, Declaration of Helsinki); escalate to ethics board/regulators and pursue lawful licensing.",
+  },
   // ── UPSC CSE Mains 2024: Essay (All 8 Topics) ───────────────────────────────
   {
     id: "upsc-mains-2024-essay-1",

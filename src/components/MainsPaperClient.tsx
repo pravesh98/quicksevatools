@@ -166,7 +166,7 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
-                  Practice
+                  Questions Only
                 </button>
                 <button
                   type="button"
@@ -214,7 +214,7 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
           </span>
         </div>
         <p className="text-xs text-slate-600 mt-1">
-          Mode: {printWithHints ? "Revision (With Approach Hints)" : "Practice (Questions Only)"} •{" "}
+          Mode: {printWithHints ? "With Approach Hints" : "Questions Only"} •{" "}
           {questions.length} Questions
         </p>
       </div>
