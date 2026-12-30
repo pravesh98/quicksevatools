@@ -116,7 +116,7 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
   };
 
   return (
-    <div className="space-y-3 sm:space-y-5 pb-20 sm:pb-0">
+    <div className="space-y-3 sm:space-y-5">
       {/* Back Button + Official PDF Links on Right */}
       <div className="flex flex-wrap items-center justify-between gap-2 no-print">
         <Link
@@ -535,27 +535,6 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
           </>
         )}
       </div>
-
-      {/* Mobile Sticky Action Bar (only when questions exist) */}
-      {filteredQuestions.length > 0 && (
-        <div className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2.5 flex items-center gap-2 no-print">
-          <button
-            type="button"
-            onClick={() => setPrintWithAnswers((v) => !v)}
-            className="flex-1 min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800"
-          >
-            {printWithAnswers ? "Mode: With Answers" : "Mode: Questions Only"}
-          </button>
-          <button
-            type="button"
-            onClick={handlePrint}
-            className="flex-1 min-h-[44px] px-3 rounded-xl bg-teal-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"
-          >
-            <Printer className="w-4 h-4" />
-            <span>Save A4 PDF</span>
-          </button>
-        </div>
-      )}
     </div>
   );
 }
