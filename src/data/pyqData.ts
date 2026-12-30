@@ -2003,6 +2003,776 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     approachHint:
       "Reflect on Socrates/Gandhi ('enough for need, not greed'), consumerism-driven debt/anxiety, ecological limits, and minimalist well-being.",
   },
+  // ── UPSC CSE Mains 2025: GS-II (All 20 Questions) ───────────────────────────
+  {
+    id: "upsc-mains-2025-gs2-1",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity",
+    question:
+      "Discuss the 'corrupt practices' for the purpose of the Representation of the People Act, 1951. Analyze whether the increase in the assets of the legislators and/or their associates, disproportionate to their known sources of income, would constitute 'undue influence' and consequently a corrupt practice.",
+    approachHint:
+      "Cite RPA 1951 Sec 123 (bribery, undue influence, booth capturing, hate speech), Lok Prahari & SC asset-disclosure jurisprudence (Art 19(1)(a) voter right to know), and non-disclosure vs disproportionate wealth.",
+  },
+  {
+    id: "upsc-mains-2025-gs2-2",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity",
+    question:
+      "Comment on the need of administrative tribunals as compared to the court system. Assess the impact of the recent tribunal reforms through rationalization of tribunals made in 2021.",
+    approachHint:
+      "Cite Art 323A/323B, L. Chandra Kumar (1997), specialized speedy adjudication vs Tribunal Reforms Act 2021 (abolition of tribunals, tenure/appointment independence concerns in Madras Bar Assn cases).",
+  },
+  {
+    id: "upsc-mains-2025-gs2-3",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity",
+    question:
+      "Compare and contrast the President's power to pardon in India and in the USA, including judicial limits and 'pre-emptive pardons'.",
+    approachHint:
+      "Contrast Art 72 (bound by Council of Ministers' aid & advice, Epuru Sudhakar limited judicial review, post-conviction) with US Art II Sec 2 (plenary, pre-emptive/pre-indictment pardons, no federal-state crossover).",
+  },
+  {
+    id: "upsc-mains-2025-gs2-4",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity",
+    question:
+      "Discuss the nature of Jammu and Kashmir Legislative Assembly after the Jammu and Kashmir Reorganization Act, 2019. Briefly describe the powers and functions of the Assembly of the Union Territory of Jammu and Kashmir.",
+    approachHint:
+      "Explain UT with Legislature (Art 239A model), State List minus Public Order & Police (Entries 1 & 2), LG powers, and Concurrent List overriding rules.",
+  },
+  {
+    id: "upsc-mains-2025-gs2-5",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity",
+    question:
+      "\"The Attorney General of India plays a crucial role in guiding the legal framework of the Union Government and ensuring sound governance through legal counsel.\" Discuss his responsibilities, rights and limitations in this regard.",
+    approachHint:
+      "Cover Article 76 & 88 (right of audience in all courts, Parliament participation without vote), duty to advise Union, and limitations (no private criminal defense/adverse advice against Govt).",
+  },
+  {
+    id: "upsc-mains-2025-gs2-6",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Social Justice",
+    question:
+      "\"Women's social capital complements in advancing empowerment and gender equity.\" Explain.",
+    approachHint:
+      "Cite Kudumbashree/DAY-NRLM SHGs, Lakhpati Didi, collective credit & peer solidarity building agency, political voice in Panchayats, and bargaining power.",
+  },
+  {
+    id: "upsc-mains-2025-gs2-7",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Governance",
+    question:
+      "\"E-governance projects have a built-in bias towards technology and back-end integration than user-centric designs.\" Examine.",
+    approachHint:
+      "Discuss biometric/OTP exclusions, English-heavy portals, fragmented UX vs Bhashini, UMANG, DigiLocker, and human-assisted CSCs.",
+  },
+  {
+    id: "upsc-mains-2025-gs2-8",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Governance",
+    question:
+      "Distinguish between 'anti-State' and 'non-State' actors with reference to Civil Society Organizations. Discuss their impact on governance and policy-making in India.",
+    approachHint:
+      "Differentiate lawful CSOs/NGOs (RTI, environmental/social audits, service delivery) from subversive/extremist actors, and balance FCRA transparency with civic space.",
+  },
+  {
+    id: "upsc-mains-2025-gs2-9",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "International Relations",
+    question:
+      "Examine the India–Africa digital partnership as a model of mutual respect and South–South co-development.",
+    approachHint:
+      "Cite India Stack (UPI, DigiLocker, MOSIP), e-VidyaBharati & e-ArogyaBharati (tele-education/tele-medicine), Pan-African e-Network, and zero debt-trap capacity building.",
+  },
+  {
+    id: "upsc-mains-2025-gs2-10",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "International Relations",
+    question:
+      "\"Elucidate the claim that with waning globalisation, the post-Cold War world is becoming a site of sovereign nationalism.\"",
+    approachHint:
+      "Discuss tariff wars, reshoring/friend-shoring, WTO paralysis, migration barriers, critical-tech export controls, and strategic autonomy.",
+  },
+  {
+    id: "upsc-mains-2025-gs2-11",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity",
+    question:
+      "\"Constitutional morality is the fulcrum which acts as an essential check upon the high functionaries and citizens alike...\" In view of the above observation of the Supreme Court, explain the concept of constitutional morality and its application to ensure balance between judicial independence and judicial accountability in India.",
+    approachHint:
+      "Define Ambedkar's constitutional morality, SC rulings (Navtej Johar, NCT Delhi), NJAC vs Collegium transparency, in-house inquiry, and recusal/asset norms.",
+  },
+  {
+    id: "upsc-mains-2025-gs2-12",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity",
+    question:
+      "\"Indian Constitution has conferred the amending power on the ordinary legislative institutions with a few procedural hurdles.\" In view of this statement, examine the procedural and substantive limitations on the amending power of the Parliament to change the Constitution.",
+    approachHint:
+      "Detail Article 368 (special majority + state ratification for federal provisions), 24th Amendment, and Kesavananda Bharati (1973) / Minerva Mills Basic Structure substantive limits.",
+  },
+  {
+    id: "upsc-mains-2025-gs2-13",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity",
+    question:
+      "Discuss the evolution of collegium system in India. Critically examine the advantages and disadvantages of the system of appointment of the Judges of the Supreme Court of India and that of the USA.",
+    approachHint:
+      "Trace First/Second/Third Judges Cases & NJAC (99th Amendment struck down); contrast India's judicial-led collegium (insulation vs opacity) with US Presidential nomination + Senate confirmation (democratic legitimacy vs politicization).",
+  },
+  {
+    id: "upsc-mains-2025-gs2-14",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity",
+    question:
+      "Examine the evolving pattern of Centre-State financial relations in the context of planned development in India. How far have the recent reforms impacted the fiscal federalism in India?",
+    approachHint:
+      "Trace Planning Commission discretionary grants → NITI Aayog, 14th/15th Finance Commission 41–42% tax devolution, GST Council cooperative federalism, and cess/surcharge debates.",
+  },
+  {
+    id: "upsc-mains-2025-gs2-15",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Governance",
+    question:
+      "What are environmental pressure groups? Discuss their role in raising awareness, influencing policies and advocating for environmental protection in India.",
+    approachHint:
+      "Cite Chipko, Narmada Bachao, Silent Valley, CSE/TERI research, NGT PILs, EIA public hearings, and balancing green advocacy with sustainable infrastructure.",
+  },
+  {
+    id: "upsc-mains-2025-gs2-16",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Social Justice",
+    question:
+      "Inequality in the ownership pattern of resources is one of the major causes of poverty. Discuss in the context of 'paradox of poverty'.",
+    approachHint:
+      "Explain persistent deprivation amid aggregate GDP growth: skewed land/capital/credit ownership, informalization, digital/education divides, and asset-building reforms.",
+  },
+  {
+    id: "upsc-mains-2025-gs2-17",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Governance",
+    question:
+      "\"In contemporary development models, decision-making and problem-solving responsibilities are not located close to the source of information and execution defeating the objectives of development.\" Critically evaluate.",
+    approachHint:
+      "Apply subsidiarity principle, critique top-down one-size-fits-all schemes, and advocate 3Fs devolution (Funds, Functions, Functionaries) to PRIs/ULBs.",
+  },
+  {
+    id: "upsc-mains-2025-gs2-18",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Social Justice",
+    question:
+      "The National Commission for Protection of Child Rights has to address the challenges faced by children in the digital era. Examine the existing policies and suggest measures the Commission can initiate to tackle the issue.",
+    approachHint:
+      "Cover cyberbullying, CSAM, gaming/screen addiction, DPDP Act verifiable parental consent, POCSO/IT Rules, and NCPCR digital literacy & platform audits.",
+  },
+  {
+    id: "upsc-mains-2025-gs2-19",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "International Relations",
+    question:
+      "\"Energy security constitutes the dominant kingpin of India's foreign policy, and is linked with India's overarching influence in Middle Eastern countries.\" How would you integrate energy security with India's foreign policy trajectories in the coming years?",
+    approachHint:
+      "Connect Gulf crude/LNG (UAE, Saudi, Qatar, Iraq) & strategic reserves with diversification (Russia/US), International Solar Alliance, Green Hydrogen corridors, and IMEC.",
+  },
+  {
+    id: "upsc-mains-2025-gs2-20",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "International Relations",
+    question:
+      "\"The reform process in the United Nations remains unresolved, because of the delicate imbalance of East and West and entanglement of the USA vs. Russo-Chinese alliance.\" Examine and critically evaluate the East-West policy confrontations in this regard.",
+    approachHint:
+      "Analyze UNSC P5 veto gridlock, G4/L.69 text-based negotiations, US-Russia-China rivalries on Ukraine/Indo-Pacific, and India's push for multipolar UNSC reform.",
+  },
+  // ── UPSC CSE Mains 2025: GS-III (All 20 Questions) ──────────────────────────
+  {
+    id: "upsc-mains-2025-gs3-1",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Economy",
+    question:
+      "Distinguish between the Human Development Index (HDI) and the Inequality-adjusted Human Development Index (IHDI) with special reference to India. Why is the IHDI considered a better indicator of inclusive growth?",
+    approachHint:
+      "Explain UNDP HDI (health, education, GNI per capita) vs IHDI discounting each dimension for inequality; cite India's ~25–30% IHDI loss showing distributional gaps.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-2",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Economy",
+    question:
+      "What are the challenges before the Indian economy when the world is moving away from free trade and multilateralism to protectionism and bilateralism? How can these challenges be met?",
+    approachHint:
+      "Cover tariff walls, CBAM carbon border taxes, WTO Appellate Body paralysis, export headwinds vs bilateral FTAs (UAE, Australia, EFTA), PLI competitiveness, and domestic market depth.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-3",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Agriculture",
+    question:
+      "Explain the factors influencing the decision of the farmers on the selection of high value crops in India.",
+    approachHint:
+      "Cover MSP certainty bias vs horticulture/spices/floriculture returns, cold-chain/transport access, credit/crop insurance, price volatility, and FPO/contract-farming linkages.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-4",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Agriculture",
+    question:
+      "Discuss the scope and significance of supply chain management of agricultural commodities in India.",
+    approachHint:
+      "Link farm-to-fork cold chains, packhouses, e-NAM/AgriStack, and Mega Food Parks to cutting 15–30% post-harvest losses and boosting farmer share in consumer rupee.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-5",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Science & Tech",
+    question:
+      "Outline India's nuclear fusion energy programme and its key technological contributions to the International Thermonuclear Experimental Reactor (ITER).",
+    approachHint:
+      "Highlight IPR Gandhinagar (ADITYA, SST-1 tokamaks), India's 10% in-kind ITER stake (world's largest cryostat by L&T, cooling/cryogenic lines, RF heating, diagnostic neutral beam).",
+  },
+  {
+    id: "upsc-mains-2025-gs3-6",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Science & Tech",
+    question:
+      "Examine how clean technology and biotechnology can accelerate India's target of energy independence by 2047.",
+    approachHint:
+      "Cover BioE3 policy, 2G ethanol/compressed biogas (SATAT), algal/microbial biofuels, green hydrogen, and grid-scale storage.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-7",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment",
+    question:
+      "What is Carbon Capture, Utilisation and Storage (CCUS)? Discuss its role and challenges in tackling climate change in India.",
+    approachHint:
+      "Explain post-combustion/direct-air capture, EOR/mineralization/green-urea use, hard-to-abate steel/cement sectors vs high capex and geological storage mapping.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-8",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment",
+    question:
+      "Analyse the causes of seawater intrusion into coastal aquifers in India and suggest sustainable remedies.",
+    approachHint:
+      "Link over-pumping in coastal cities/farms (Chennai, Gujarat), sea-level rise, and sand mining to hydraulic gradient reversal; suggest recharge wells, check dams, and regulated extraction.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-9",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security",
+    question:
+      "Examine the changing manifestations of terrorism in India and evaluate the State's counter-measures.",
+    approachHint:
+      "Cover hybrid/lone-wolf attacks, encrypted apps, drones, narco-terror, crypto funding vs UAPA/NIA, NATGRID, MAC, and border fencing.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-10",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security",
+    question:
+      "In the context of the goal to eliminate Left Wing Extremism (LWE) by 2026, examine its impact and the government's multi-pronged measures.",
+    approachHint:
+      "Discuss SAMADHAN doctrine, Bastariya battalions, fortified police stations, PMGSY roads/4G towers, EMRS/FRA rights, and sharp decline in LWE-affected districts.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-11",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Economy",
+    question:
+      "Explain how the Fiscal Health Index (FHI) can be used as a tool for assessing the fiscal performance of states in India. In what way would it encourage the states to adopt prudent and sustainable fiscal policies?",
+    approachHint:
+      "Cover NITI Aayog FHI sub-indices (Quality of Expenditure, Revenue Mobilization, Fiscal Prudence, Debt Index, Debt Sustainability) curbing populist freebies and incentivizing capex.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-12",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Economy",
+    question:
+      "Discuss the rationale of the Production Linked Incentive (PLI) scheme. What are its achievements? In what way can the functioning and outcomes of the scheme be improved?",
+    approachHint:
+      "Analyze 14 sectors, smartphone/electronics export surge, import substitution vs low domestic value-addition/MSME spillover; suggest R&D linkage, customs simplification, and timely payouts.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-13",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Environment & Water",
+    question:
+      "Examine the major factors responsible for groundwater depletion in India and outline concrete steps to mitigate the crisis.",
+    approachHint:
+      "Cite free/subsidized agri power, water-intensive paddy/sugarcane in NW India, urban concretization vs Atal Bhujal Yojana, Jal Shakti Abhiyan, micro-irrigation, and crop diversification.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-14",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Agriculture & Economy",
+    question:
+      "Discuss the scope of food processing in India and suggest measures to generate large-scale employment in this sector.",
+    approachHint:
+      "Highlight <10% processing level, PMKSY/PMFME/PLI-FP, Mega Food Parks, cold chains, FSSAI standards, and rural women/youth skilling.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-15",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Science & Agriculture",
+    question:
+      "How can nanotechnology transform Indian agriculture and contribute to uplifting small and marginal farmers?",
+    approachHint:
+      "Cover IFFCO Nano Urea/Nano DAP reducing subsidy/runoff, nano-pesticides, nano-biosensors for soil health, smart packaging, alongside biosafety/toxicity regulation.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-16",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Science & Tech",
+    question:
+      "India aims to become a semiconductor manufacturing hub. What are the challenges faced by the semiconductor industry in India? Mention the salient features of the India Semiconductor Mission.",
+    approachHint:
+      "Detail $10B+ capex, ultrapure water/uninterrupted power, talent/IP ecosystem, global competition vs ISM 50% fiscal support, Dholera/Sanand/Morigaon fabs & OSATs, and DLI.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-17",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Environment",
+    question:
+      "Mineral resources are fundamental to the country's economy and these are exploited by mining. Why is mining considered an environmental hazard? Explain the remedial measures required to reduce the environmental hazard due to mining.",
+    approachHint:
+      "Cover deforestation, acid mine drainage, dust/silicosis, biodiversity loss vs Star Rating of mines, progressive mine closure, DMF community rehab, and satellite illegal-mining surveillance.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-18",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Environment",
+    question:
+      "Write a review on India's climate commitments under the Paris Agreement (2015) and mention how these have been further strengthened in COP26 (2021). In this direction, how has the first Nationally Determined Contribution intended by India been updated in 2022?",
+    approachHint:
+      "Trace 2015 NDCs → Panchamrit (COP26: 500 GW non-fossil, 2070 Net Zero) → 2022 Updated NDC (45% emission-intensity cut below 2005 levels, 50% cumulative non-fossil power capacity by 2030, LiFE).",
+  },
+  {
+    id: "upsc-mains-2025-gs3-19",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security",
+    question:
+      "What are the major challenges to internal security and peace process in the North-Eastern States? Map the various peace accords and agreements initiated by the government in the past decade.",
+    approachHint:
+      "Discuss ethnic/tribal faultlines, AFSPA/border porosity (Myanmar), Manipur tensions; map Bodo (2020), Bru-Reang (2020), Karbi Anglong (2021), DNLA/ULFA (2023), and NLFT/ATTF (2024) accords.",
+  },
+  {
+    id: "upsc-mains-2025-gs3-20",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security",
+    question:
+      "Why is maritime security vital to protect India's sea trade? Discuss maritime and coastal security challenges and the way forward.",
+    approachHint:
+      "Cite >90% trade by volume via SLOCs, Strait of Hormuz/Red Sea Houthi/piracy threats, 7,516 km coast, Chinese IOR presence vs IFC-IOR, Coastal Surveillance Network, Sagar Kavach, and SAGAR.",
+  },
+  // ── UPSC CSE Mains 2025: GS-IV Ethics (All 19 Parts: Section A + Case Studies)
+  {
+    id: "upsc-mains-2025-gs4-1a",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Digital & Social Media Ethics",
+    question:
+      "In the present digital age, social media has revolutionised our way of communication and interaction. However, it has raised several ethical issues and challenges. Describe the key ethical dilemmas in this regard.",
+    approachHint:
+      "Cover privacy/data harvesting, algorithmic echo chambers, deepfakes/misinformation, cyberbullying, and digital addiction vs free expression.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-1b",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Constitutional Morality",
+    question:
+      "\"Constitutional morality is not a natural sentiment but a product of civil education and adherence to the rule of law.\" Examine the significance of constitutional morality for a public servant, highlighting its role in promoting good governance and ensuring accountability in public administration.",
+    approachHint:
+      "Cite Ambedkar's quote, impartiality over majoritarian/personal bias, protecting minority/dissent rights, and institutional accountability.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-2a",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "International Ethics",
+    question:
+      "Carl von Clausewitz once said, \"War is diplomacy by other means.\" Critically analyse the above statement in the present context of contemporary geo-political conflict.",
+    approachHint:
+      "Critique coercive realism against UN Charter norms, nuclear deterrence, hybrid/cyber warfare, humanitarian law, and India's 'this is not an era of war' diplomacy.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-2b",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environmental & Security Ethics",
+    question:
+      "Keeping national security in mind, examine the ethical dilemmas related to controversies over environmental clearance of development projects in ecologically sensitive border areas in the country.",
+    approachHint:
+      "Balance strategic border roads/hydro infrastructure with Himalayan fragility, disaster risk, indigenous livelihoods, and transparent EIA mitigation.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-3a",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Ethics & Thinkers",
+    question:
+      "\"Those who in trouble untroubled are, Will trouble trouble itself.\" — Thiruvalluvar. What does this quotation convey to you in the present context?",
+    approachHint:
+      "Highlight emotional intelligence, equanimity (Sthitaprajna), crisis resilience, and calm decision-making under administrative pressure.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-3b",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Ethics & Thinkers",
+    question:
+      "\"The greatest discovery of my generation is that a human being can alter his life by altering his attitudes.\" — William James. What does this quotation convey to you in the present context?",
+    approachHint:
+      "Discuss growth mindset, cognitive reframing, overcoming cynicism/victimhood, and proactive public-service attitude.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-3c",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Ethics & Thinkers",
+    question:
+      "\"The strength of a society is not in its laws, but in the morality of its people.\" — Swami Vivekananda. What does this quotation convey to you in the present context?",
+    approachHint:
+      "Explain why laws alone cannot curb corruption, tax evasion, or civic apathy without internalized civic virtue, empathy, and ethical education.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-4a",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Applied Ethics",
+    question:
+      "\"For any kind of social re-engineering by successfully implementing welfare schemes, a civil servant must use reason and critical thinking in an ethical framework.\" Justify this statement with suitable examples.",
+    approachHint:
+      "Combine evidence-based policy targeting (data/social audits) with ethical empathy (no exclusion of deserving poor).",
+  },
+  {
+    id: "upsc-mains-2025-gs4-4b",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Ethics & Thinkers",
+    question:
+      "What are the major teachings of Mahavir? Explain their relevance in the present context.",
+    approachHint:
+      "Cover Ahimsa (non-violence), Satya, Asteya, Aparigraha (non-possession/sustainability), Brahmacharya, and Anekantavada (pluralism/tolerance in polarized times).",
+  },
+  {
+    id: "upsc-mains-2025-gs4-5a",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Civil Service Values",
+    question:
+      "\"One who is devoted to one's duty attains highest perfection in life.\" Analyse this statement with reference to a sense of responsibility and personal fulfilment as a civil servant.",
+    approachHint:
+      "Connect Gita's Nishkama Karma and Swadharma to intrinsic motivation, accountability, and dignity in public service.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-5b",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Governance & Attitude",
+    question:
+      "Examine the shifting role of a civil servant from a traditional regulator to an enabler and facilitator of growth.",
+    approachHint:
+      "Contrast Inspector Raj/red-tape with ease of doing business, Mission Karmayogi, digital single-window facilitation, and trust-based governance.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-6a",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Work Culture & Probity",
+    question:
+      "Suggest concrete measures to build a value-based and compliance-based work culture supported by a Code of Ethics in public organizations.",
+    approachHint:
+      "Combine clear Code of Ethics (Nolan Principles), leadership by example, whistleblower protection, fair appraisals, and transparent SOPs.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-6b",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Probity in Governance",
+    question:
+      "What accountability measures are needed to stop under-utilisation and misuse of allocated public funds?",
+    approachHint:
+      "Cite PFMS real-time tracking, SNA/DBT, outcome budgeting, CAG/social audits, and fixing officer-level responsibility for March-rush or lapsed funds.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-7",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Crisis & Personal Duty",
+    question:
+      "Case Study: Vijay, Deputy Commissioner of a remote hilly district hit by a devastating cloudburst (>200 dead, thousands stranded, roads/telecom snapped), learns his mother has passed away far away. Analyse the ethical dilemmas between filial duty and public crisis leadership, and outline his course of action.",
+    approachHint:
+      "Prioritize immediate life-saving relief & NDRF coordination while delegating structured command before brief personal leave if stabilized, demonstrating Nishkama Karma & emotional intelligence.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-8",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Environment vs Welfare",
+    question:
+      "Case Study: You face pressure to clear an ecologically sensitive forest tract for building houses for homeless families. Examine the ethical issues and suggest a sustainable, humane resolution.",
+    approachHint:
+      "Balance shelter rights (Art 21) with intergenerational ecological stewardship; identify degraded/non-forest revenue land alternatives and compensatory afforestation.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-9",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Conflict of Interest",
+    question:
+      "Case Study: Subhash, an upright PWD Secretary, is pressed by both his own son and the Minister-in-charge to alter the alignment/location of a major road project for vested interests. How should he uphold institutional integrity and objectivity?",
+    approachHint:
+      "Refuse undue influence politely with written technical/cost-benefit justification, maintain complete impartiality, and document decisions transparently.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-10",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Financial Probity",
+    question:
+      "Case Study: A superior directs you to split a ₹35 lakh procurement into smaller bills to bypass higher financial sanction rules, hinting your Annual Confidential Report (ACR) is at stake. Evaluate your options and ethical stance.",
+    approachHint:
+      "Reject split-purchasing (violates GFR/financial propriety), request written orders if insisted, escalate via proper channels/vigilance if needed, and protect integrity over ACR fear.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-11",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Welfare Accountability",
+    question:
+      "Case Study: You are tasked with restoring a mismanaged MGNREGA programme plagued by fictitious muster rolls and ghost payments. Outline your ethical and administrative action plan.",
+    approachHint:
+      "Order independent social audits, freeze ghost job cards, recover embezzled funds, enforce geo-tagged asset verification, and protect genuine workers' timely wages.",
+  },
+  {
+    id: "upsc-mains-2025-gs4-12",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Case Study • Border & Humanitarian Ethics",
+    question:
+      "Case Study: At a North-East border check-post at night, civilian refugees along with armed foreign soldiers seek to cross over amid conflict across the border. Analyse the security, legal, and humanitarian dilemmas and your course of action.",
+    approachHint:
+      "Separate unarmed wounded civilians (humanitarian medical aid/shelter under strict screening) from armed soldiers (disarm, detain/deny entry per sovereignty & MHA/MEA protocols, alert higher command).",
+  },
   // ── UPSC CSE Mains 2024: GS-I (All 20 Questions) ────────────────────────────
   {
     id: "upsc-mains-2024-gs1-1",
