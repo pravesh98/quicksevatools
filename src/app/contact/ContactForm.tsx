@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
@@ -11,6 +11,8 @@ export function ContactForm() {
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState<string>(TOPICS[0]);
   const [message, setMessage] = useState("");
+  const [honey, setHoney] = useState("");
+  const mountedAtRef = useRef<number>(Date.now());
   const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
@@ -21,6 +23,12 @@ export function ContactForm() {
 
     if (!name.trim() || !email.trim() || !message.trim()) {
       setError("Please fill in your name, email, and message.");
+      return;
+    }
+
+    // Silently drop automated bot submissions (filled honeypot or instant submit < 2.5s)
+    if (honey.trim() || Date.now() - mountedAtRef.current < 2500) {
+      setSubmitted(true);
       return;
     }
 
@@ -39,6 +47,7 @@ export function ContactForm() {
           _replyto: email.trim(),
           topic,
           message: message.trim(),
+          _honey: honey,
           _cc: "shukla.pravesh7@gmail.com",
           _subject: `QuickSevaTool Contact: ${topic}`,
           _template: "table",
@@ -79,6 +88,17 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="m-card p-5 sm:p-7 space-y-5">
+      {/* Honeypot field to trap automated spam bots */}
+      <input
+        type="text"
+        name="_honey"
+        value={honey}
+        onChange={(e) => setHoney(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="sr-only"
+      />
       <div className="space-y-2">
         <div className="text-xs font-semibold text-slate-600">What is this regarding?</div>
         <div className="flex flex-wrap gap-2">
