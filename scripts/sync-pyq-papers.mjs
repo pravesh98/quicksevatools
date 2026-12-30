@@ -9,7 +9,10 @@ import fs from "node:fs";
 import path from "node:path";
 
 const OUT_PATH = path.resolve(process.cwd(), "src/data/officialPapers.json");
-const UPSC_URL = "https://www.upsc.gov.in/examinations/previous-question-papers";
+const UPSC_URLS = [
+  "https://www.upsc.gov.in/examinations/previous-question-papers",
+  "https://www.upsc.gov.in/archived-exam-documents/question-papers/",
+];
 
 const STATE_PORTALS = [
   { examId: "uppcs", url: "https://uppsc.up.nic.in" },
@@ -30,57 +33,63 @@ function mapMainsPaper(title) {
 }
 
 async function fetchUpscOfficialPdfs() {
-  const res = await fetch(UPSC_URL, {
-    headers: {
-      "User-Agent": "Mozilla/5.0",
-      Accept: "text/html,application/xhtml+xml",
-    },
-  });
-  if (!res.ok) {
-    throw new Error(`UPSC fetch failed: ${res.status}`);
-  }
-  const html = await res.text();
-  const unescaped = html.replace(/\\"/g, '"');
+  const byUrl = new Map();
 
-  const results = [];
-  const examRegex =
-    /"examName":"([^"]*Civil Services[^"]*)","year":"(\d{4})","documents":\[(.*?)\]/g;
-  let match;
-  while ((match = examRegex.exec(unescaped)) !== null) {
-    const examName = match[1];
-    const year = Number(match[2]);
-    const docsChunk = match[3];
-    const isPrelims = examName.toLowerCase().includes("preliminary");
-    const isMains = examName.toLowerCase().includes("main");
-    if (!isPrelims && !isMains) continue;
+  for (const targetUrl of UPSC_URLS) {
+    const res = await fetch(targetUrl, {
+      headers: {
+        "User-Agent": "Mozilla/5.0",
+        Accept: "text/html,application/xhtml+xml",
+      },
+    });
+    if (!res.ok) {
+      console.warn(`UPSC fetch warning for ${targetUrl}: ${res.status}`);
+      continue;
+    }
+    const html = await res.text();
+    const unescaped = html.replace(/\\"/g, '"');
 
-    const docRegex = /"title":"([^"]+)".*?"url":"([^"]+\.pdf)"/g;
-    let docMatch;
-    while ((docMatch = docRegex.exec(docsChunk)) !== null) {
-      const title = docMatch[1].trim();
-      const url = docMatch[2].trim();
-      const lower = title.toLowerCase();
-      if (
-        !lower.includes("general studies") &&
-        !lower.includes("essay") &&
-        !lower.includes("csat")
-      ) {
-        continue;
+    const examRegex =
+      /"examName":"([^"]*Civil Services[^"]*)","year":"(\d{4})","documents":\[(.*?)\]/g;
+    let match;
+    while ((match = examRegex.exec(unescaped)) !== null) {
+      const examName = match[1];
+      const year = Number(match[2]);
+      const docsChunk = match[3];
+      const isPrelims = examName.toLowerCase().includes("preliminary");
+      const isMains = examName.toLowerCase().includes("main");
+      if (!isPrelims && !isMains) continue;
+
+      const docRegex = /"title":"([^"]+)".*?"url":"([^"]+\.pdf)"/g;
+      let docMatch;
+      while ((docMatch = docRegex.exec(docsChunk)) !== null) {
+        const title = docMatch[1].trim();
+        const url = docMatch[2].trim();
+        const lower = title.toLowerCase();
+        if (
+          !lower.includes("general studies") &&
+          !lower.includes("essay") &&
+          !lower.includes("csat")
+        ) {
+          continue;
+        }
+        const paper = isMains ? mapMainsPaper(title) : undefined;
+        if (!byUrl.has(url)) {
+          byUrl.set(url, {
+            examId: "upsc",
+            stage: isPrelims ? "prelims" : "mains",
+            year,
+            ...(paper ? { paper } : {}),
+            label: isPrelims
+              ? `UPSC Prelims ${year} ${title} (Official PDF)`
+              : `${title} (Official PDF)`,
+            url,
+          });
+        }
       }
-      const paper = isMains ? mapMainsPaper(title) : undefined;
-      results.push({
-        examId: "upsc",
-        stage: isPrelims ? "prelims" : "mains",
-        year,
-        ...(paper ? { paper } : {}),
-        label: isPrelims
-          ? `UPSC Prelims ${year} ${title} (Official PDF)`
-          : `${title} (Official PDF)`,
-        url,
-      });
     }
   }
-  return results;
+  return Array.from(byUrl.values()).sort((a, b) => b.year - a.year);
 }
 
 async function checkStatePortals() {
