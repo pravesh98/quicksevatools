@@ -28,7 +28,6 @@ interface MainsPaperClientProps {
 }
 
 export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps) {
-  const [printWithHints, setPrintWithHints] = useState(true);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
@@ -84,7 +83,7 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
     trackEvent("pyq_mains_print", {
       exam: examId,
       year,
-      with_hints: printWithHints,
+      with_hints: false,
       count: questions.length,
     });
     if (typeof window !== "undefined") {
@@ -99,9 +98,9 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
   if (!examMeta) return null;
 
   return (
-    <div className="space-y-3 sm:space-y-5 pb-20 sm:pb-0">
-      {/* Back Button */}
-      <div className="no-print">
+    <div className="space-y-3 sm:space-y-5">
+      {/* Back Button + Official PDF Link on Right */}
+      <div className="flex flex-wrap items-center justify-between gap-2 no-print">
         <Link
           href={`/pyq/${examMeta.id}/`}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
@@ -109,10 +108,27 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to {examMeta.shortName}</span>
         </Link>
+        {officialPdfs.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2">
+            {officialPdfs.map((pdf) => (
+              <a
+                key={pdf.url}
+                href={pdf.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-[11px] font-bold text-indigo-900 transition-colors"
+              >
+                <FileText className="w-3 h-3 text-indigo-700 shrink-0" />
+                <span>{pdf.label}</span>
+                <ExternalLink className="w-3 h-3 opacity-70 shrink-0" />
+              </a>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Header Banner */}
-      <div className="m-card p-3.5 sm:p-5 space-y-3 no-print">
+      <div className="m-card p-3.5 sm:p-5 no-print">
         <div className="flex items-center justify-between gap-2">
           <h1 className="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight truncate">
             {examMeta.shortName} {year} Mains {paper || ""}
@@ -129,51 +145,6 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
             </button>
           )}
         </div>
-
-        {questions.length > 0 && (
-          <div className="grid grid-cols-2 sm:inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-semibold w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={() => setPrintWithHints(false)}
-              className={`min-h-[34px] px-3 py-1 rounded-lg transition-colors cursor-pointer ${
-                !printWithHints
-                  ? "bg-slate-900 text-white shadow-2xs"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Questions Only
-            </button>
-            <button
-              type="button"
-              onClick={() => setPrintWithHints(true)}
-              className={`min-h-[34px] px-3 py-1 rounded-lg transition-colors cursor-pointer ${
-                printWithHints
-                  ? "bg-teal-700 text-white shadow-2xs"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              With Hints
-            </button>
-          </div>
-        )}
-
-        {officialPdfs.length > 0 && (
-          <div className="pt-2.5 border-t border-slate-100 flex flex-wrap gap-2">
-            {officialPdfs.map((pdf) => (
-              <a
-                key={pdf.url}
-                href={pdf.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-[40px] flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-[11px] sm:text-sm font-bold text-indigo-900 transition-colors"
-              >
-                <FileText className="w-3.5 h-3.5 text-indigo-700 shrink-0" />
-                <span className="truncate">{pdf.label}</span>
-                <ExternalLink className="w-3 h-3 opacity-70 shrink-0" />
-              </a>
-            ))}
-          </div>
-        )}
       </div>
 
       {/* Print-Only Sheet Header */}
@@ -187,7 +158,6 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
           </span>
         </div>
         <p className="text-xs text-slate-600 mt-1">
-          Mode: {printWithHints ? "With Approach Hints" : "Questions Only"} •{" "}
           {questions.length} Questions
         </p>
       </div>
@@ -197,7 +167,6 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
       <div className="space-y-4">
         {questions.map((q, idx) => {
           const isRevealed = Boolean(revealedIds[q.id]);
-          const showHintInPrint = printWithHints ? "print:block" : "print:hidden";
 
           return (
             <article
@@ -239,7 +208,7 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
               <div
                 className={`${
                   isRevealed ? "block" : "hidden"
-                } ${showHintInPrint} rounded-xl bg-indigo-50/60 border border-indigo-200/80 p-3.5 text-xs sm:text-sm text-slate-700 space-y-1 print:bg-slate-50 print:border-slate-300`}
+                } print:hidden rounded-xl bg-indigo-50/60 border border-indigo-200/80 p-3.5 text-xs sm:text-sm text-slate-700 space-y-1`}
               >
                 <div className="font-bold text-indigo-950 flex items-center gap-1.5 text-xs">
                   <Lightbulb className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
@@ -304,27 +273,6 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
           ))}
         </div>
       </div>
-
-      {/* Mobile Sticky Action Bar (only when questions exist) */}
-      {questions.length > 0 && (
-        <div className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2.5 flex items-center gap-2 no-print">
-          <button
-            type="button"
-            onClick={() => setPrintWithHints((v) => !v)}
-            className="flex-1 min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800"
-          >
-            {printWithHints ? "Mode: With Hints" : "Mode: Questions Only"}
-          </button>
-          <button
-            type="button"
-            onClick={handlePrint}
-            className="flex-1 min-h-[44px] px-3 rounded-xl bg-teal-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"
-          >
-            <Printer className="w-4 h-4" />
-            <span>Save A4 PDF</span>
-          </button>
-        </div>
-      )}
     </div>
   );
 }
