@@ -3877,19 +3877,264 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     approachHint:
       "Evaluate policy paralysis vs calculated risk-taking, climate inaction, startup/innovation agility, crisis response, and ethical safeguards against reckless action.",
   },
+  // ── UPSC CSE Mains 2023 (GS-I: 20/20, GS-II: 20/20, GS-III: 20/20, GS-IV: 19/19, Essay: 8/8) ──
+  // GS-I (2023)
   {
     id: "upsc-mains-2023-gs1-1",
     examId: "upsc",
     year: 2023,
     paper: "GS-I",
-    marks: 15,
-    wordLimit: 250,
+    marks: 10,
+    wordLimit: 150,
+    topic: "Ancient India & Geography",
+    question: "Explain the role of geographical factors towards the development of Ancient India.",
+    approachHint:
+      "Discuss Himalayan passes (Khyber, Bolan), fertile Indo-Gangetic plains, Chota Nagpur iron ore for Magadha, Vindhyas as cultural bridge, and monsoon-driven maritime trade.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-2",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Modern Indian History",
+    question:
+      "What was the difference between Mahatma Gandhi and Rabindranath Tagore in their approach towards education and nationalism?",
+    approachHint:
+      "Contrast Gandhi's Nai Talim (craft-centred basic education) and Swadeshi mass nationalism with Tagore's Visva-Bharati cosmopolitanism and critique of narrow nationalism.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-3",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "World History",
+    question:
+      "Bring out the socio-economic effects of the introduction of railways in different countries of the world.",
+    approachHint:
+      "Compare industrialisation and market integration in Europe/USA with colonial extraction, deindustrialisation, and unintended national unification in India and other colonies.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-4",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography • Climate & Agriculture",
+    question:
+      "Discuss the consequences of climate change on the food security in tropical countries.",
+    approachHint:
+      "Cover erratic monsoons, heat stress on rice/wheat yields, pest proliferation, coastal salinisation, nutrition loss, and disproportionate impact on smallholders.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-5",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography • Water Resources",
+    question:
+      "Why is the world today confronted with a crisis of availability of and access to freshwater?",
+    approachHint:
+      "Cite uneven spatial distribution, groundwater over-extraction, pollution, climate-induced glacial retreat, urbanisation, and transboundary water conflicts.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-6",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geomorphology",
+    question:
+      "How are the fjords formed? Why do they constitute some of the most picturesque areas of the world?",
+    approachHint:
+      "Explain glacial erosion of U-shaped coastal valleys followed by post-glacial sea-level rise, and highlight steep cliffs, deep calm waters, waterfalls, and Nordic/Patagonian scenery.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-7",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
     topic: "Geography & Society",
     question:
-      "Why is the South-West Monsoon called 'Purvaiya' (easterly) in the Bhojpur region? How has this directional seasonal wind system influenced the cultural ethos of the region?",
+      "Why is the South-West Monsoon called 'Purvaiya' (easterly) in Bhojpur Region? How has this directional seasonal wind system influenced the cultural ethos of the region?",
     approachHint:
       "Explain Bay of Bengal branch deflection by the Himalayas into easterly winds across the Gangetic plains, and connect to agricultural rhythms, folk songs (Kajri, Biraha), and festivals.",
   },
+  {
+    id: "upsc-mains-2023-gs1-8",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society",
+    question: "Do you think marriage as a sacrament is losing its value in Modern India?",
+    approachHint:
+      "Examine rise of contractual/companionship views, delayed marriages, divorce rates, and live-in relationships alongside enduring rituals, family ties, and legal protections.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-9",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society • Gender",
+    question: "Explain why suicide among young women is increasing in Indian society.",
+    approachHint:
+      "Discuss NCRB trends, domestic violence and dowry harassment, early marriage pressures, mental health stigma, economic dependence, and academic/career stress.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-10",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society",
+    question:
+      "Child cuddling is now being replaced by mobile phones. Discuss its impact on the socialization of children.",
+    approachHint:
+      "Analyse reduced parent-child emotional bonding, delayed speech/empathy, screen addiction, cyber exposure, and nuclear-family caregiving pressures.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-11",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Ancient India & Culture",
+    question:
+      "What are the main features of Vedic society and religion? Do you think some of the features are still prevailing in Indian society?",
+    approachHint:
+      "Contrast Early and Later Vedic varna, patriarchy, pastoral-to-agrarian shift, yajnas, and Upanishadic philosophy; trace continuities in samskaras, endogamy, gotra, and Karma/Dharma.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-12",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Medieval India • Science & Society",
+    question:
+      "What were the major technological changes introduced during the Sultanate period? How did those technological changes influence the Indian society?",
+    approachHint:
+      "Cover Persian wheel (saqiya), spinning wheel (charkha), paper-making, lime mortar/true arch-dome, stirrup/horseshoe, and sericulture, and their impact on artisans and urbanisation.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-13",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Modern Indian History",
+    question:
+      "How did the colonial rule affect the tribals in India and what was the tribal response to the colonial oppression?",
+    approachHint:
+      "Detail forest laws, zamindari/diku exploitation, and loss of shifting cultivation; cite Santhal Hul, Munda Ulgulan, Kol, and Rampa rebellions.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-14",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography • Resources & Hazards",
+    question:
+      "Comment on the resource potentials of the long coastline of India and highlight the status of natural hazard preparedness in these areas.",
+    approachHint:
+      "Cover fisheries, ports/Sagarmala, offshore oil/gas, tidal/wind energy, and minerals; assess cyclone early warning (IMD/INCOIS), NCRMP, mangroves, and coastal erosion gaps.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-15",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography • Biogeography",
+    question:
+      "Identify and discuss the factors responsible for diversity of natural vegetation in India. Assess the significance of wildlife sanctuaries in rain forest regions of India.",
+    approachHint:
+      "Discuss latitude, altitude, monsoon rainfall gradient, soil, and topography; evaluate Western Ghats and Northeast rainforest sanctuaries for endemism and carbon sinks.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-16",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society • Development",
+    question: "Why did human development fail to keep pace with economic development in India?",
+    approachHint:
+      "Cite low public spending on health/education, jobless growth, informal sector dominance, gender/caste disparities, and nutrition/learning-outcome deficits.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-17",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography & Economy",
+    question:
+      "From being net food importer in 1960s, India has emerged as a net food exporter to the world. Provide reasons.",
+    approachHint:
+      "Highlight Green Revolution (HYV seeds, irrigation, MSP), White/Blue Revolutions, storage and logistics expansion, and export competitiveness in rice, sugar, and spices.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-18",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society • Urbanisation",
+    question:
+      "Does urbanization lead to more segregation and/or marginalization of the poor in Indian metropolises?",
+    approachHint:
+      "Examine gated communities, slum evictions, rising housing costs, and spatial segregation alongside urban mobility, informal livelihoods, and welfare schemes like PMAY-U.",
+  },
+  {
+    id: "upsc-mains-2023-gs1-19",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society • Caste",
+    question: "Why is caste identity in India both fluid and static?",
+    approachHint:
+      "Contrast static elements (endogamy, ritual hierarchy, social stigma) with fluid dynamics (Sanskritisation, political mobilisation, class mobility, and urban anonymity).",
+  },
+  {
+    id: "upsc-mains-2023-gs1-20",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society",
+    question: "Discuss the impact of post-liberal economy on ethnic identity and communalism.",
+    approachHint:
+      "Analyse post-1991 marketisation, regional migration anxieties, commodification of culture, uneven growth, and digital media polarisation.",
+  },
+
+  // GS-II (2023)
   {
     id: "upsc-mains-2023-gs2-1",
     examId: "upsc",
@@ -3897,12 +4142,768 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     paper: "GS-II",
     marks: 10,
     wordLimit: 150,
-    topic: "Indian Polity",
+    topic: "Indian Polity • Judiciary",
     question:
-      "Discuss the role of Presiding Officers of State Legislatures in maintaining order and impartiality in conducting legislative business.",
+      "“Constitutionally guaranteed judicial independence is a prerequisite of democracy.” Comment.",
     approachHint:
-      "Cite Articles 178–181, Tenth Schedule (anti-defection) adjudication, Kihoto Hollohan judgment, casting vote, and reforms recommended by law commissions for neutral Speakership.",
+      "Cite Articles 50, 124(4), 112, 129, Basic Structure doctrine, and protection of Fundamental Rights against majoritarian or executive overreach.",
   },
+  {
+    id: "upsc-mains-2023-gs2-2",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Polity & Social Justice",
+    question:
+      "Who are entitled to receive free legal aid? Assess the role of National Legal Services Authority (NALSA) in rendering free legal aid in India.",
+    approachHint:
+      "Cite Article 39A and Section 12 of Legal Services Authorities Act 1987 (women, SC/ST, children, disabled, low-income); assess Lok Adalats, legal literacy, and quality gaps.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-3",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Polity • Local Governance",
+    question:
+      "“The states in India seem reluctant to empower urban local bodies both functionally as well as financially.” Comment.",
+    approachHint:
+      "Point to incomplete devolution of the 18 functions (12th Schedule), weak municipal tax base, delayed SFCs, parastatal overlap, and bureaucratic dominance over mayors.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-4",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Comparative Polity",
+    question: "Compare and contrast the British and Indian approaches to Parliamentary sovereignty.",
+    approachHint:
+      "Contrast UK's unwritten constitution and supreme Parliament with India's written Constitution, federalism, Fundamental Rights, and judicial review.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-5",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity • Legislatures",
+    question:
+      "Discuss the role of Presiding Officers of state legislatures in maintaining order and impartiality in conducting legislative work and in facilitating best democratic practices.",
+    approachHint:
+      "Cite Articles 178–181, Tenth Schedule (anti-defection) adjudication, Kihoto Hollohan judgment, casting vote, and reforms for neutral Speakership.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-6",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Social Justice • HRD",
+    question:
+      "The crucial aspect of the development process has been the inadequate attention paid to Human Resource Development in India. Suggest measures that can address this inadequacy.",
+    approachHint:
+      "Cover NEP 2020 implementation, foundational literacy, healthcare spending (NHP target 2.5% GDP), industry-aligned skilling, and women's workforce participation.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-7",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Governance • Regulatory Bodies",
+    question:
+      "Discuss the role of the Competition Commission of India in containing the abuse of dominant position by the Multi-National Corporations in India. Refer to the recent decisions.",
+    approachHint:
+      "Cite Competition Act 2002 (Section 4), 2023 Amendment, and landmark CCI rulings on Google (Android/Play Store), MakeMyTrip/Oyo, or Amazon/Flipkart.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-8",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Governance • e-Governance",
+    question:
+      "e-governance, as a critical tool of governance, has ushered in effectiveness, transparency and accountability in governments. What inadequacies hamper the enhancement of these features?",
+    approachHint:
+      "Discuss digital divide, low digital literacy, interoperability silos, cybersecurity/privacy concerns, legacy bureaucratic resistance, and grievance redressal delays.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-9",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "International Relations • SCO",
+    question:
+      "“Virus of Conflict is affecting the functioning of the SCO”. In the light of the above statement point out the role of India in mitigating problems.",
+    approachHint:
+      "Examine India-Pakistan/China friction, Afghanistan instability, and RATS counter-terrorism; highlight India's 2023 Presidency focus on SECURE, connectivity, and multilateralism.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-10",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "International Relations • Diaspora",
+    question:
+      "Indian diaspora has scaled new heights in the West. Describe its economic and political benefits for India.",
+    approachHint:
+      "Highlight remittances, FDI/tech transfer, global corporate leadership, soft power, and diplomatic lobbying (e.g., US-India civil nuclear deal, Quad support).",
+  },
+  {
+    id: "upsc-mains-2023-gs2-11",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Constitution • Article 21",
+    question:
+      "“The Constitution of India is a living instrument with capabilities of enormous dynamism. It is a constitution made for a progressive society.” Illustrate with special reference to the expanding horizons of the right to life and personal liberty.",
+    approachHint:
+      "Trace A.K. Gopalan to Maneka Gandhi (Golden Triangle), and Article 21 expansion: dignity (Francis Coralie), livelihood (Olga Tellis), environment, privacy (Puttaswamy), and passive euthanasia.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-12",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Constitution • Gender Justice",
+    question:
+      "Explain the constitutional perspectives of Gender Justice with the help of relevant Constitutional Provisions and case laws.",
+    approachHint:
+      "Cite Articles 14, 15(3), 16, 21, 39(a)/(d), 42, 243D; illustrate with Vishaka, Shayara Bano, Sabarimala, Joseph Shine, and Navtej Singh Johar.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-13",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity • Federalism",
+    question:
+      "Account for the legal and political factors responsible for the reduced frequency of using Article 356 by the Union Governments since mid 1990s.",
+    approachHint:
+      "Discuss S.R. Bommai (1994) judicial review, Sarkaria/Punchhi Commissions, coalition politics, strong regional parties, and rise of Rajya Sabha checks.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-14",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Governance & Civil Society",
+    question:
+      "Discuss the contribution of civil society groups for women's effective and meaningful participation and representation in state legislatures in India.",
+    approachHint:
+      "Cover advocacy for Women's Reservation Bill, grassroots leadership training (PRIs to MLAs), voter mobilisation, policy watchdogs, and overcoming patriarchal barriers.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-15",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity • Federalism",
+    question:
+      "Explain the significance of the 101st Constitutional Amendment Act. To what extent does it reflect the accommodative spirit of federalism?",
+    approachHint:
+      "Explain GST's One Nation One Tax, Article 279A GST Council consensus mechanism, compensation cess, and tensions over fiscal autonomy.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-16",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity • Parliament",
+    question:
+      "Explain the structure of the Parliamentary Committee system. How far have the financial committees helped in the institutionalization of Indian Parliament?",
+    approachHint:
+      "Detail Standing vs Ad-hoc committees, DRSCs, and the three financial committees (PAC, Estimates, COPU) ensuring executive financial accountability.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-17",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Social Justice • Welfare",
+    question:
+      "“Development and welfare schemes for the vulnerable, by its nature, are discriminatory in approach.” Do you agree? Give reasons for your answer.",
+    approachHint:
+      "Distinguish positive discrimination/substantive equality (Articles 15(4), 16(4), 46) from exclusion errors, targeting leakages, and stigma; advocate universal + targeted balance.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-18",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Social Justice • Education & Skills",
+    question:
+      "Skill development programmes have succeeded in increasing human resources supply to various sectors. In the context of the statement, analyse the linkages between education, skill and employment.",
+    approachHint:
+      "Connect school/higher education quality, vocationalisation (NEP 2020, Skill India), industry-academia alignment, apprenticeship, and formal job creation.",
+  },
+  {
+    id: "upsc-mains-2023-gs2-19",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "International Relations • Geopolitics",
+    question:
+      "'The expansion and strengthening of NATO and a stronger US-Europe strategic partnership works well for India.' What is your opinion about this statement? Give reasons and examples to support your answer.",
+    approachHint:
+      "Weigh benefits (tech/defence cooperation, Indo-Pacific alignment) against risks (Russia-China axis deepening, strategic autonomy pressures, energy/sanctions friction).",
+  },
+  {
+    id: "upsc-mains-2023-gs2-20",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "International Relations • Institutions",
+    question:
+      "“Sea is an important Component of the Cosmos.” Discuss in the light of the above statement the role of the International Maritime Organisation (IMO) in protecting environment and enhancing maritime safety and security.",
+    approachHint:
+      "Cite MARPOL, SOLAS, Ballast Water Convention, IMO 2050/Net-Zero shipping targets, anti-piracy efforts, and India's SAGAR and Green Voyage 2050 role.",
+  },
+
+  // GS-III (2023)
+  {
+    id: "upsc-mains-2023-gs3-1",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Economy • Manufacturing",
+    question:
+      "Faster economic growth requires increased share of the manufacturing sector in GDP, particularly of MSMEs. Comment on the present policies of the government in this regard.",
+    approachHint:
+      "Evaluate PLI, Make in India, CGTMSE, Udyam, PM Vishwakarma, and PM Gati Shakti alongside challenges like the 'missing middle', credit gaps, and logistics costs.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-2",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Economy • Digitalisation",
+    question:
+      "What is the status of digitalization in the Indian economy? Examine the problems faced in this regard and suggest improvements.",
+    approachHint:
+      "Highlight DPI (UPI, Aadhaar, ONDC, DigiLocker) gains; examine rural-urban divide, MSME tech lag, cyber fraud, and data privacy; suggest digital literacy and DPDP implementation.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-3",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Agriculture • e-Technology",
+    question:
+      "How does e-Technology help farmers in production and marketing of agricultural produce? Explain it.",
+    approachHint:
+      "Cover precision farming, satellite/drone advisories, Soil Health Card, e-NAM, Kisan Suvidha, direct-to-consumer platforms, and transparent price discovery.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-4",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Agriculture • Land Reforms",
+    question:
+      "State the objectives and measures of land reforms in India. Discuss how land ceiling policy on landholding can be considered as an effective reform under economic criteria.",
+    approachHint:
+      "Outline intermediary abolition, tenancy reform, ceiling, and consolidation; evaluate ceiling's equity vs fragmentation trade-offs and modern land leasing/digitisation.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-5",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Science & Technology • AI",
+    question:
+      "Introduce the concept of Artificial Intelligence (AI). How does AI help clinical diagnosis? Do you perceive any threat to privacy of the individual in the use of AI in healthcare?",
+    approachHint:
+      "Explain ML/pattern recognition in radiology, pathology, and early screening; discuss sensitive health data breaches, algorithmic bias, and DPDP Act safeguards.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-6",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Science & Technology • Bioenergy",
+    question:
+      "Discuss several ways in which microorganisms can help in meeting the current fuel shortage.",
+    approachHint:
+      "Cover microbial bioethanol/butanol fermentation, algal biodiesel, biomethanation (CBG/SATAT), microbial fuel cells, and bio-hydrogen.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-7",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Disaster Management",
+    question:
+      "Dam failures are always catastrophic, especially on the downstream side, resulting in a colossal loss of life and property. Analyze the various causes of dam failures. Give two examples of large dam failures.",
+    approachHint:
+      "Analyse overtopping, foundation/seepage failure, seismic shocks, GLOFs, and poor maintenance; cite Machhu-II (1979) / Tiware (2019) / Derna (Libya 2023) or Banqiao (1975).",
+  },
+  {
+    id: "upsc-mains-2023-gs3-8",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment • Marine Pollution",
+    question: "What is oil pollution? What are its impacts on the marine ecosystem?",
+    approachHint:
+      "Explain tanker spills, ballast discharge, and offshore leaks; detail hypoxia, smothering of mangroves/corals, bioaccumulation, and fisheries/coastal livelihood damage.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-9",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security",
+    question:
+      "Winning of 'Hearts and Minds' in terrorism-affected areas is an essential step in restoring the trust of the population. Discuss the measures adopted by the Government in this respect as part of the conflict resolution in Jammu and Kashmir.",
+    approachHint:
+      "Discuss Operation Sadbhavana, Himayat/Udaan youth employment, grassroots Panchayat/DDC elections, infrastructure/tourism push, and community policing.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-10",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security • Border Management",
+    question:
+      "The use of unmanned aerial vehicles (UAVs) by our adversaries across the borders to ferry arms/ammunitions, drugs, etc., is a serious threat to the internal security. Comment on the measures being taken to tackle this threat.",
+    approachHint:
+      "Cover Punjab/J&K narco-terror drone drops, BSF anti-drone radar/jammer deployment (D4 system), drone registration/NPNT norms, and local intelligence.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-11",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Economy • Employment",
+    question:
+      "Most of the unemployment in India is structural in nature. Examine the methodology adopted to compute unemployment in the country and suggest improvements.",
+    approachHint:
+      "Analyse skill mismatch and farm disguised unemployment; examine NSO PLFS (UPSS, CWS, CDS) limitations (1-hour rule, unpaid care work); suggest ILO underutilisation metrics & e-Shram/EPFO integration.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-12",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Economy • Care Economy",
+    question:
+      "Distinguish between 'care economy' and 'monetized economy'. How can care economy be brought into monetized economy through women empowerment?",
+    approachHint:
+      "Contrast unpaid domestic/care work with GDP-measured market work; propose Time Use Surveys, crèches/elder-care infrastructure, formalised ASHA/anganwadi wages, and flexible work.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-13",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Agriculture • Cropping Pattern",
+    question:
+      "Explain the changes in cropping pattern in India in the context of changes in consumption pattern and marketing conditions.",
+    approachHint:
+      "Trace shift toward horticulture, oilseeds, pulses, and millets driven by rising protein/dietary demand, MSP/procurement distortions, e-NAM, FPOs, and cold-chain access.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-14",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Agriculture • WTO & Subsidies",
+    question:
+      "What are the direct and indirect subsidies provided to farm sector in India? Discuss the issues raised by the World Trade Organization (WTO) in relation to agricultural subsidies.",
+    approachHint:
+      "Distinguish PM-KISAN (direct) from fertiliser/power/irrigation/MSP (indirect); explain WTO Amber Box 10% de minimis breach, Peace Clause, and Public Stockholding debate.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-15",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Environment & Energy • EVs",
+    question:
+      "The adoption of electric vehicles is rapidly growing worldwide. How do electric vehicles contribute to reducing carbon emissions and what are the key benefits they offer compared to traditional combustion engine vehicles?",
+    approachHint:
+      "Discuss tailpipe emission elimination, grid-decarbonisation synergy, regenerative braking, lower running/maintenance costs, reduced oil imports, and FAME/PLI support.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-16",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Science & Technology • Space",
+    question:
+      "What is the main task of India's third moon mission which could not be achieved in its earlier mission? List the countries that have achieved this task. Introduce the subsystems in the spacecraft launched and explain the role of the 'Virtual Launch Control Centre' at the Vikram Sarabhai Space Centre which contributed to the successful launch from Sriharikota.",
+    approachHint:
+      "Cover soft landing near lunar south pole (achieved by USA, USSR, China, India), Propulsion/Vikram Lander/Pragyan Rover subsystems, and VSSC Virtual Launch Control Centre remote telemetry.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-17",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Environment • Wetlands",
+    question:
+      "Comment on the National Wetland Conservation Programme initiated by the Government of India and name a few India's wetlands of international importance included in the Ramsar Sites.",
+    approachHint:
+      "Discuss NWCP/NPCA objectives, Wetland Rules 2017, Amrit Dharohar, and key Ramsar sites (Chilika, Keoladeo, Loktak, Sundarbans, Vembanad, Wular).",
+  },
+  {
+    id: "upsc-mains-2023-gs3-18",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Environment • Climate Change",
+    question:
+      "The Intergovernmental Panel on Climate Change (IPCC) has predicted a global sea level rise of about one metre by AD 2100. What would be its impact in India and the other countries in the Indian Ocean region?",
+    approachHint:
+      "Assess coastal megacity inundation (Mumbai, Kolkata, Chennai), Sundarbans salinisation, Maldives/island state submergence, climate refugees, and coastal economy losses.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-19",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security • Agencies",
+    question:
+      "What are the internal security challenges being faced by India? Give out the role of Central Intelligence and Investigative Agencies tasked to counter such threats.",
+    approachHint:
+      "Map cross-border terrorism, LWE, Northeast insurgency, cyber warfare, and narco-crime; detail IB, RAW, NIA, CBI, ED, NCB, and MAC coordination.",
+  },
+  {
+    id: "upsc-mains-2023-gs3-20",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security • Terror Financing",
+    question:
+      "Give out the major sources of terror funding in India and the efforts being made to curtail these sources. In the light of this, also discuss the aim and objective of the 'No Money for Terror (NMFT)' Conference recently held at New Delhi in November 2022.",
+    approachHint:
+      "Cover FICN, hawala, narco-terror, shell NGOs, crypto; cite UAPA, PMLA, NIA TFFC, FIU-IND, FATF; explain 3rd NMFT goals on global cooperation and virtual assets.",
+  },
+
+  // GS-IV (2023)
+  {
+    id: "upsc-mains-2023-gs4-1a",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Corporate Governance",
+    question:
+      "What do you understand by 'moral integrity' and 'professional efficiency' in the context of corporate governance in India? Illustrate with suitable examples.",
+    approachHint:
+      "Contrast ethical honesty/fiduciary trust (moral integrity) with competence/value creation (professional efficiency); contrast Satyam failure with Tata/Infosys governance.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-1b",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • International Ethics",
+    question:
+      "'International aid' is an accepted form of helping 'resource-challenged' nations. Comment on 'ethics in contemporary international aid'. Support your answer with suitable examples.",
+    approachHint:
+      "Distinguish humanitarian/capacity-building aid (India's Vaccine Maitri, LoCs) from tied aid, debt-trap diplomacy, and conditionalities undermining sovereignty.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-2a",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Probity & Values",
+    question:
+      "“Corruption is the manifestation of the failure of core values in the society.” In your opinion, what measures can be adopted to uplift the core values in the society?",
+    approachHint:
+      "Link greed/materialism to value erosion; propose family/school value education, institutional transparency (DBT, RTI), role modelling, and social accountability.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-2b",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Work Culture",
+    question:
+      "In the context of work environment, differentiate between 'coercion' and 'undue influence' with suitable examples.",
+    approachHint:
+      "Contrast overt threat/intimidation (coercion, e.g., firing threat) with subtle misuse of authority/trust (undue influence, e.g., favouring a compliant subordinate).",
+  },
+  {
+    id: "upsc-mains-2023-gs4-3a",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers (Gandhi)",
+    question:
+      "Given below are three quotations of great thinkers. What do each of these quotations convey to you in the present context? (a) \"The simplest acts of kindness are by far more powerful than a thousand heads bowing in prayer.\" — Mahatma Gandhi",
+    approachHint:
+      "Emphasise practical compassion (Seva, Sarvodaya) over empty ritualism in public service, disaster relief, and everyday social empathy.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-3b",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers (Nehru)",
+    question:
+      "Given below are three quotations of great thinkers. What do each of these quotations convey to you in the present context? (b) \"To awaken the people, it is the women who must be awakened. Once she is on the move, the family moves, the village moves, the nation moves.\" — Jawaharlal Nehru",
+    approachHint:
+      "Connect women's education, health, and economic/political agency (SHGs, Panchayats) to multiplier effects on family welfare and national progress.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-3c",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers (Vivekananda)",
+    question:
+      "Given below are three quotations of great thinkers. What do each of these quotations convey to you in the present context? (c) \"Do not hate anybody, because that hatred that comes out from you must, in the long run, come back to you. If you love, that love will come back to you, completing the circle.\" — Swami Vivekananda",
+    approachHint:
+      "Apply to countering social polarisation, communal hatred, and workplace toxicity; highlight empathy and restorative harmony in governance.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-4a",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Emotional Intelligence",
+    question:
+      "“What really matters for success, character, happiness and lifelong achievements is a definite set of emotional skills – your EQ – not just purely cognitive abilities that are measured by conventional IQ tests.” Do you agree with this view? Give reasons in support of your answer.",
+    approachHint:
+      "Use Daniel Goleman's EQ pillars (self-awareness, empathy, social skills) alongside IQ; show why civil servants and leaders need both.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-4b",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Ethical Reasoning",
+    question: "Differentiate 'moral intuition' from 'moral reasoning' with suitable examples.",
+    approachHint:
+      "Contrast fast, gut-level moral judgment (moral intuition) with deliberative principle-based analysis (moral reasoning), noting bias risks in intuition.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-5a",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Conscience & Law",
+    question:
+      "Is conscience a more reliable guide when compared to laws, rules and regulations in the context of ethical decision-making? Discuss.",
+    approachHint:
+      "Balance law's objectivity and accountability with conscience's role in grey areas or unjust laws (Gandhi's civil disobedience); warn against subjective bias.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-5b",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Probity in Governance",
+    question:
+      "'Probity is essential for an effective system of governance and socio-economic development.' Discuss.",
+    approachHint:
+      "Link integrity, transparency, and zero-tolerance for corruption to investor trust, efficient welfare delivery, and institutional legitimacy.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-6a",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers",
+    question:
+      "What were the major teachings of Guru Nanak? Explain their relevance in the contemporary world.",
+    approachHint:
+      "Discuss Ik Onkar (equality), Kirat Karo (honest labour), Vand Chhako (sharing/langar), Naam Japo, and anti-caste/gender equality in today's divisive world.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-6b",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Social Capital",
+    question: "Explain the term social capital. How does it enhance good governance?",
+    approachHint:
+      "Define trust, norms, and civic networks (Putnam); show how SHGs, gram sabhas, and community trust lower transaction costs and improve compliance.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-7",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Banking & Integrity)",
+    question:
+      "You are working as an executive in a nationalised bank for several years. One day, a close colleague confides in you that her father is suffering from heart disease and needs immediate surgery costing about ₹10 lakh, and she has no insurance or resources. Later, she informs you that the branch manager kindly facilitated the release of ₹10 lakh from a dormant account on a confidential understanding that she would repay it in instalments. (a) What are the ethical issues involved? (b) Evaluate the behaviour of the bank manager from an ethical point of view. (c) How would you react to the situation?",
+    approachHint:
+      "Identify fiduciary breach, unauthorised diversion of customer funds, and misplaced compassion vs rule of law; recommend reporting internally while helping colleague via legitimate loans/crowdfunding.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-8",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Disaster & Protocol)",
+    question:
+      "A midnight landslide in a remote mountain hamlet 60 km from Uttarkashi causes massive destruction. As District Magistrate, you rush with a medical team, police, and NGOs. A man pleads for urgent help for his pregnant wife in labour losing heavy blood; the medical team says she needs an immediate blood transfusion. The ambulance has blood bags and kits and volunteers are ready to donate on the spot, but official protocols require blood to be procured only through a recognised blood bank, splitting the team. (a) What are the ethical dilemmas faced by the DM? (b) Evaluate the options available to the DM. Which course of action should be adopted, and why?",
+    approachHint:
+      "Balance right to life (Article 21) and medical urgency against procedural safety; verify cross-matching/screening under doctor supervision, document emergency exception, or arrange fastest air/ambulance blood bank backup.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-9",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Work-Life Balance)",
+    question:
+      "Rashika, a Joint Secretary working long hours, juggles high professional demands with caring for her two young children (aged 5 and 3) while her husband is frequently out of town. Late Saturday evening, her superior asks her to prepare a detailed note for a ministry meeting, forcing her to work through Sunday. Reflecting on missing key moments with her children, she wonders where to draw the line between work ethics and personal well-being. (a) Discuss the ethical issues involved in this case. (b) Briefly describe at least four laws enacted by the Government to provide a healthy, safe and equitable working environment for women. (c) Imagine you are in a similar situation; what suggestions would you make to mitigate such working conditions?",
+    approachHint:
+      "Cover organisational empathy, burnout, and gender equity; cite Maternity Benefit Act, POSH Act, Equal Remuneration/Code on Wages, Factories Act; suggest delegation, flexible hours, and crèche support.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-10",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Politicisation & Bribery)",
+    question:
+      "Vinod, an upright IAS officer facing his sixth transfer in three years, is posted as Managing Director of the State Road Transport Corporation. The Corporation's Chairman is a powerful politician close to the Chief Minister. An opposition Board Member hands Vinod documents and a video showing the Chairman demanding a bribe for a major tyre-supply order, urging him to expose the Chairman with promises of future career favours. (a) As a conscientious civil servant, evaluate the options available to Vinod. (b) In light of the case, comment upon the ethical issues that arise due to the politicisation of bureaucracy.",
+    approachHint:
+      "Avoid becoming a partisan pawn while upholding anti-corruption duty: verify authenticity, cancel/pause tainted tender, refer to Vigilance/Lokayukta/Chief Secretary through official channels; critique neutral-bureaucracy erosion.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-11",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Workplace Harassment)",
+    question:
+      "You are appointed as Additional Director General of the Central Public Works Department (CPWD). The retiring Chief Architect feels insecure about Seema, a newly joined UK-trained Senior Architect whose innovative suggestions cut project completion time, leading to passive-aggressive behaviour, public humiliation, and harassment by the Chief Architect, leaving Seema contemplating resignation. (a) What are the ethical issues involved in the above case? (b) What are the options available to you in order to complete the project as well as to retain Seema in the organization? (c) What would be your response to Seema's predicament and what measures would you institute to prevent such occurrences?",
+    approachHint:
+      "Address workplace bullying, ego/insecurity, meritocracy, and gender sensitivity; counsel Chief Architect, reassign reporting lines, protect Seema's contributions, and institute grievance/mentoring mechanisms.",
+  },
+  {
+    id: "upsc-mains-2023-gs4-12",
+    examId: "upsc",
+    year: 2023,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Social Media Ethics)",
+    question:
+      "You hold a responsible government position. Your 11-year-old son becomes withdrawn after being cyber-bullied and mocked by classmates on a WhatsApp group. Later, a manipulated one-sided video goes viral on social media falsely accusing you and your family of physically bullying children on a sports field. Following a junior's advice, you post a counter-video. (a) Based on the above case study, discuss the ethical issues involved in the use of social media. (b) Discuss the pros and cons of using social media by you to put across the facts to counter the fake propaganda against your family.",
+    approachHint:
+      "Examine cyber-bullying, child privacy, viral misinformation, and public servant restraint; weigh immediate fact-clarification against escalating trial-by-social-media instead of legal/school remedies.",
+  },
+
+  // Essay (2023)
   {
     id: "upsc-mains-2023-essay-1",
     examId: "upsc",
@@ -3910,11 +4911,97 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     paper: "Essay",
     marks: 125,
     wordLimit: 1000,
-    topic: "Essay",
-    question:
-      "Thinking is like a game; it does not begin unless there is an opposite team.",
+    topic: "Section A • Philosophy & Dialectics",
+    question: "Thinking is like a game, it does not begin unless there is an opposite team.",
     approachHint:
-      "Explore dialectics (thesis–antithesis–synthesis), scientific inquiry, democratic dissent, constitutional debates, and personal growth through constructive disagreement.",
+      "Explore dialectics (thesis–antithesis–synthesis), scientific falsifiability, democratic dissent, constitutional debates, and personal growth through constructive disagreement.",
+  },
+  {
+    id: "upsc-mains-2023-essay-2",
+    examId: "upsc",
+    year: 2023,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Decision Making",
+    question: "Visionary decision-making happens at the intersection of intuition and logic.",
+    approachHint:
+      "Synthesise analytical data/rationality (logic) with experience-honed foresight and empathy (intuition) across governance, science, entrepreneurship, and ethics.",
+  },
+  {
+    id: "upsc-mains-2023-essay-3",
+    examId: "upsc",
+    year: 2023,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Exploration & Purpose",
+    question: "Not all who wander are lost.",
+    approachHint:
+      "Discuss non-linear paths in discovery, art, spiritual quests, career experimentation, and societal evolution where exploration creates meaning beyond rigid templates.",
+  },
+  {
+    id: "upsc-mains-2023-essay-4",
+    examId: "upsc",
+    year: 2023,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Creativity & Wonder",
+    question:
+      "Inspiration for creativity springs from the effort to look for the magical in the mundane.",
+    approachHint:
+      "Show how everyday curiosity sparks scientific breakthroughs (Newton, Raman), literature, frugal innovation, and empathetic governance.",
+  },
+  {
+    id: "upsc-mains-2023-essay-5",
+    examId: "upsc",
+    year: 2023,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Gender & Conditioning",
+    question:
+      "Girls are weighed down by restrictions, boys with demands — two equally harmful disciplines.",
+    approachHint:
+      "Examine how patriarchal gender conditioning harms both women (curtailed agency) and men (toxic stoicism, provider burden); argue for egalitarian upbringing.",
+  },
+  {
+    id: "upsc-mains-2023-essay-6",
+    examId: "upsc",
+    year: 2023,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Mathematics & Aesthetics",
+    question: "Mathematics is the music of reason.",
+    approachHint:
+      "Connect pattern, symmetry, abstraction, and harmony in mathematics (Aryabhata, Ramanujan, Bach) with nature, computing, and rational clarity.",
+  },
+  {
+    id: "upsc-mains-2023-essay-7",
+    examId: "upsc",
+    year: 2023,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Justice & Welfare",
+    question: "A society that has more justice is a society that needs less charity.",
+    approachHint:
+      "Contrast structural rights-based justice (Ambedkar, Rawls, constitutional entitlements) with paternalistic charity; show how equity reduces dependency.",
+  },
+  {
+    id: "upsc-mains-2023-essay-8",
+    examId: "upsc",
+    year: 2023,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Education & Wisdom",
+    question:
+      "Education is what remains after one has forgotten what one has learned in school.",
+    approachHint:
+      "Distinguish rote memorisation from character, critical thinking, adaptability, and lifelong ethical learning (NEP 2020, Tagore, Einstein).",
   },
 
   // ── UPPCS Mains ─────────────────────────────────────────────────────────────
