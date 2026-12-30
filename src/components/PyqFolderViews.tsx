@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { FolderOpen, ExternalLink, Printer, PlayCircle, FileText, Search, X } from "lucide-react";
+import { FolderOpen, Printer, PlayCircle, FileText, Search, X, ArrowLeft } from "lucide-react";
 import {
   EXAMS,
   PYQ_QUESTIONS,
@@ -100,13 +100,15 @@ export function PyqExamFoldersGrid() {
 
   return (
     <div className="space-y-3 sm:space-y-5">
-      <nav aria-label="PYQ Folder Path" className="flex items-center gap-1.5 text-xs text-slate-500">
-        <Link href="/" className="hover:text-teal-700 font-medium">
-          Home
+      <div>
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Back to Home</span>
         </Link>
-        <span>/</span>
-        <span className="font-bold text-slate-900">PYQ Papers</span>
-      </nav>
+      </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -386,34 +388,21 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
 
   return (
     <div className="space-y-3 sm:space-y-5">
-      <nav aria-label="PYQ Folder Path" className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
-        <Link href="/" className="hover:text-teal-700 font-medium">
-          Home
+      <div>
+        <Link
+          href="/pyq/"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Back to PYQ Papers</span>
         </Link>
-        <span>/</span>
-        <Link href="/pyq/" className="hover:text-teal-700 font-medium">
-          PYQ Papers
-        </Link>
-        <span>/</span>
-        <span className="font-bold text-slate-900">{exam.shortName}</span>
-      </nav>
+      </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6 shadow-xs space-y-3">
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-teal-800 truncate">
-              {exam.latestCycle}
-            </span>
-            <a
-              href={exam.officialPapersUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-white hover:border-teal-300 text-[11px] sm:text-xs font-semibold text-slate-700 hover:text-teal-800 transition-colors"
-            >
-              <span>Official Portal</span>
-              <ExternalLink className="w-3 h-3" />
-            </a>
-          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-teal-800 truncate">
+            {exam.latestCycle}
+          </span>
           <h1 className="text-lg sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
             {exam.shortName} Papers <span className="text-slate-500 font-bold text-sm sm:text-xl">(Prelims &amp; Mains)</span>
           </h1>

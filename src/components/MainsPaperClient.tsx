@@ -9,6 +9,7 @@ import {
   EyeOff,
   ExternalLink,
   Lightbulb,
+  ArrowLeft,
 } from "lucide-react";
 import {
   EXAMS,
@@ -99,90 +100,62 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
 
   return (
     <div className="space-y-3 sm:space-y-5 pb-20 sm:pb-0">
-      {/* Breadcrumb */}
-      <nav aria-label="PYQ Folder Path" className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 no-print">
-        <Link href="/" className="hover:text-teal-700 font-medium">
-          Home
+      {/* Back Button */}
+      <div className="no-print">
+        <Link
+          href={`/pyq/${examMeta.id}/`}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Back to {examMeta.shortName}</span>
         </Link>
-        <span>/</span>
-        <Link href="/pyq/" className="hover:text-teal-700 font-medium">
-          PYQ Papers
-        </Link>
-        <span>/</span>
-        <Link href={`/pyq/${examMeta.id}/`} className="hover:text-teal-700 font-medium">
-          {examMeta.shortName}
-        </Link>
-        <span>/</span>
-        {paper ? (
-          <>
-            <Link href={`/pyq/${examMeta.id}/mains/${year}/`} className="hover:text-teal-700 font-medium">
-              {year} Mains
-            </Link>
-            <span>/</span>
-            <span className="font-bold text-slate-900">{paper}</span>
-          </>
-        ) : (
-          <span className="font-bold text-slate-900">{year} Mains Paper</span>
-        )}
-      </nav>
+      </div>
 
       {/* Header Banner */}
-      <div className="m-card p-3.5 sm:p-6 space-y-3 no-print">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-1 flex-1 min-w-0">
-            <div className="flex items-center justify-between gap-2">
-              <h1 className="text-lg sm:text-3xl font-extrabold text-slate-900 tracking-tight truncate">
-                {examMeta.shortName} {year} Mains {paper || ""}
-              </h1>
-              <a
-                href={examMeta.officialPapersUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-white text-[11px] sm:text-xs font-semibold text-teal-700"
-              >
-                <span>Portal</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
-          </div>
-
+      <div className="m-card p-3.5 sm:p-5 space-y-3 no-print">
+        <div className="flex items-center justify-between gap-2">
+          <h1 className="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight truncate">
+            {examMeta.shortName} {year} Mains {paper || ""}
+          </h1>
           {questions.length > 0 && (
-            <div className="flex flex-col sm:items-end gap-2 shrink-0 w-full sm:w-auto">
-              <button
-                type="button"
-                onClick={handlePrint}
-                className="m-btn w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center gap-2"
-              >
-                <Printer className="w-4 h-4" />
-                <span>Print / Save A4 PDF ({questions.length})</span>
-              </button>
-              <div className="grid grid-cols-2 sm:inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-semibold w-full sm:w-auto">
-                <button
-                  type="button"
-                  onClick={() => setPrintWithHints(false)}
-                  className={`min-h-[34px] px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
-                    !printWithHints
-                      ? "bg-slate-900 text-white shadow-2xs"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  Questions Only
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPrintWithHints(true)}
-                  className={`min-h-[34px] px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
-                    printWithHints
-                      ? "bg-teal-700 text-white shadow-2xs"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  With Hints
-                </button>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={handlePrint}
+              aria-label="Print / Save A4 PDF"
+              title="Print / Save A4 PDF"
+              className="shrink-0 h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white hover:border-slate-900 text-slate-700 inline-flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <Printer className="w-4 h-4" />
+            </button>
           )}
         </div>
+
+        {questions.length > 0 && (
+          <div className="grid grid-cols-2 sm:inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-semibold w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => setPrintWithHints(false)}
+              className={`min-h-[34px] px-3 py-1 rounded-lg transition-colors cursor-pointer ${
+                !printWithHints
+                  ? "bg-slate-900 text-white shadow-2xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              Questions Only
+            </button>
+            <button
+              type="button"
+              onClick={() => setPrintWithHints(true)}
+              className={`min-h-[34px] px-3 py-1 rounded-lg transition-colors cursor-pointer ${
+                printWithHints
+                  ? "bg-teal-700 text-white shadow-2xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              With Hints
+            </button>
+          </div>
+        )}
 
         {officialPdfs.length > 0 && (
           <div className="pt-2.5 border-t border-slate-100 flex flex-wrap gap-2">
