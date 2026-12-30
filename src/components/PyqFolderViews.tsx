@@ -108,19 +108,19 @@ export function PyqExamFoldersGrid() {
         <span className="font-bold text-slate-900">PYQ Papers</span>
       </nav>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-2">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-teal-800">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-teal-800">
             UPSC &amp; State PCS Prelims + Mains
           </span>
           <span className="text-[11px] font-semibold text-slate-500">
             Auto-synced: {LAST_PYQ_SYNC_DATE}
           </span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
           Previous Year Question Papers (PYQs)
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
+        <p className="hidden sm:block text-sm text-slate-600 max-w-2xl">
           Select an exam below to browse year-wise Prelims &amp; Mains papers, practice online, or download/print a clean A4 PDF.
         </p>
         <div className="pt-2">
@@ -408,36 +408,36 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
         <span className="font-bold text-slate-900">{exam.shortName}</span>
       </nav>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-teal-800">
+      <div className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6 shadow-xs space-y-3">
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-teal-800 truncate">
               {exam.latestCycle}
             </span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              {exam.shortName} Question Papers (Prelims &amp; Mains)
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">{exam.description}</p>
+            <a
+              href={exam.officialPapersUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-white hover:border-teal-300 text-[11px] sm:text-xs font-semibold text-slate-700 hover:text-teal-800 transition-colors"
+            >
+              <span>Official Portal</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
           </div>
-          <a
-            href={exam.officialPapersUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-teal-300 text-xs font-semibold text-slate-700 hover:text-teal-800 transition-colors"
-          >
-            <span>Official {exam.shortName} Portal</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+          <h1 className="text-lg sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+            {exam.shortName} Papers <span className="text-slate-500 font-bold text-sm sm:text-xl">(Prelims &amp; Mains)</span>
+          </h1>
+          <p className="hidden sm:block text-sm text-slate-600 max-w-2xl">{exam.description}</p>
         </div>
 
-        <div className="space-y-3 pt-1">
+        <div className="space-y-2 pt-0.5">
           {/* 1. Stage Filter: All Papers, Prelims, Mains */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-3 sm:inline-flex gap-1.5 sm:gap-2 rounded-xl bg-slate-100/80 p-1 sm:bg-transparent sm:p-0">
             {(
               [
                 { id: "all", label: "All Papers" },
                 { id: "prelims", label: `Prelims (${years.length})` },
-                { id: "mains", label: `Mains (${mainsYears.length} yrs)` },
+                { id: "mains", label: `Mains (${mainsYears.length})` },
               ] as const
             ).map((tab) => (
               <button
@@ -448,10 +448,10 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                   if (tab.id === "prelims") setMainsPaperFilter("all");
                   if (tab.id === "mains") setPrelimsPaperFilter("all");
                 }}
-                className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
+                className={`min-h-[36px] px-2 sm:px-3.5 py-1.5 rounded-lg sm:rounded-full text-[11px] sm:text-xs font-bold sm:border transition-colors cursor-pointer truncate ${
                   stageFilter === tab.id
-                    ? "bg-slate-900 text-white border-slate-900"
-                    : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                    ? "bg-slate-900 text-white sm:border-slate-900 shadow-2xs"
+                    : "text-slate-700 sm:bg-slate-50 sm:border-slate-200 hover:bg-white sm:hover:bg-slate-100"
                 }`}
               >
                 {tab.label}
@@ -461,8 +461,8 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
 
           {/* 2. Prelims Paper Filter: GS Paper-I, CSAT (Paper-II) */}
           {stageFilter !== "mains" && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
+              <span className="shrink-0 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-0.5">
                 Prelims:
               </span>
               {(
@@ -479,7 +479,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                     setPrelimsPaperFilter(item.id);
                     if (item.id !== "all" && stageFilter === "all") setStageFilter("prelims");
                   }}
-                  className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
                     prelimsPaperFilter === item.id
                       ? "bg-teal-700 text-white border-teal-700"
                       : "bg-white text-slate-600 border-slate-200 hover:bg-teal-50"
@@ -493,14 +493,14 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
 
           {/* 3. Mains Paper Filter: GS-I, GS-II, GS-III, GS-IV, Essay */}
           {stageFilter !== "prelims" && availableMainsPapers.length > 1 && (
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
+              <span className="shrink-0 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-0.5">
                 Mains:
               </span>
               <button
                 type="button"
                 onClick={() => setMainsPaperFilter("all")}
-                className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
                   mainsPaperFilter === "all"
                     ? "bg-indigo-700 text-white border-indigo-700"
                     : "bg-white text-slate-600 border-slate-200 hover:bg-indigo-50"
@@ -516,7 +516,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                     setMainsPaperFilter(p);
                     if (stageFilter === "all") setStageFilter("mains");
                   }}
-                  className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
                     mainsPaperFilter === p
                       ? "bg-indigo-700 text-white border-indigo-700"
                       : "bg-white text-slate-600 border-slate-200 hover:bg-indigo-50"
@@ -529,27 +529,27 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
           )}
 
           {/* 4. Year Filter */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
+            <span className="shrink-0 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-0.5">
               Year:
             </span>
             <button
               type="button"
               onClick={() => setYearFilter("all")}
-              className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
                 yearFilter === "all"
                   ? "bg-slate-900 text-white border-slate-900"
                   : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
               }`}
             >
-              All Years
+              All
             </button>
             {allExamYears.map((yr) => (
               <button
                 key={yr}
                 type="button"
                 onClick={() => setYearFilter(yr)}
-                className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
                   yearFilter === yr
                     ? "bg-slate-900 text-white border-slate-900"
                     : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
@@ -561,14 +561,14 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
           </div>
 
           <div className="relative max-w-xl">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={`Optional search inside ${exam.shortName} (e.g. Polity, Essay, 2026)...`}
+              placeholder={`Search ${exam.shortName} (e.g. Polity, Essay, 2026)...`}
               aria-label={`Search ${exam.shortName} papers`}
-              className="w-full min-h-[42px] pl-10 pr-10 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600"
+              className="w-full min-h-[40px] pl-9 pr-9 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600"
             />
             {query && (
               <button
