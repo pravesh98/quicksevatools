@@ -1382,6 +1382,105 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     approachHint:
       "Cover meta-ethics, normative (virtue, deontology, utilitarianism), and applied/professional ethics in workplace integrity.",
   },
+  // ── UPSC CSE Mains 2024: Essay (All 8 Topics) ───────────────────────────────
+  {
+    id: "upsc-mains-2024-essay-1",
+    examId: "upsc",
+    year: 2024,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Environment & Civilization",
+    question: "Forests precede civilizations and deserts follow them.",
+    approachHint:
+      "Explore ecological foundations of early river-valley civilizations (Indus, Mesopotamia), deforestation-driven collapse, modern climate overshoot, and sustainable reforestation.",
+  },
+  {
+    id: "upsc-mains-2024-essay-2",
+    examId: "upsc",
+    year: 2024,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Knowledge & Geopolitics",
+    question: "The empires of the future will be the empires of the mind.",
+    approachHint:
+      "Trace the shift from territorial/industrial power to AI, R&D, semiconductors, education, soft power, and intellectual capital (Churchill's quote in modern context).",
+  },
+  {
+    id: "upsc-mains-2024-essay-3",
+    examId: "upsc",
+    year: 2024,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Philosophy",
+    question: "There is no path to happiness; Happiness is the path.",
+    approachHint:
+      "Contrast hedonic/goal-obsessed chasing with eudaimonia, Nishkama Karma, mindfulness, process-oriented fulfilment, and societal well-being beyond GDP.",
+  },
+  {
+    id: "upsc-mains-2024-essay-4",
+    examId: "upsc",
+    year: 2024,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Science & Rationality",
+    question: "The doubter is a true man of science.",
+    approachHint:
+      "Examine scientific temper (Article 51A(h)), Popper's falsifiability, Galileo/Descartes methodical doubt, peer review, and distinguishing constructive skepticism from cynicism.",
+  },
+  {
+    id: "upsc-mains-2024-essay-5",
+    examId: "upsc",
+    year: 2024,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Society & Youth",
+    question:
+      "Social media is triggering 'Fear of Missing Out' (FOMO) amongst the youth, precipitating depression and loneliness.",
+    approachHint:
+      "Analyze algorithmic comparison loops, curated highlight reels vs real life, mental health impacts, digital detox, and healthy community/offline anchors.",
+  },
+  {
+    id: "upsc-mains-2024-essay-6",
+    examId: "upsc",
+    year: 2024,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Ethics & Power",
+    question:
+      "Nearly all men can stand adversity, but to test the character, give him power.",
+    approachHint:
+      "Discuss Lord Acton's dictum, constitutional checks & balances, administrative humility vs hubris, and historical/civic leaders who used power with restraint.",
+  },
+  {
+    id: "upsc-mains-2024-essay-7",
+    examId: "upsc",
+    year: 2024,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Ideas & Innovation",
+    question: "All ideas having large consequences are always simple.",
+    approachHint:
+      "Illustrate with Satyagraha, UPI/Aadhaar digital public infrastructure, germ theory, universal adult franchise—and nuance when simple ideas require complex execution.",
+  },
+  {
+    id: "upsc-mains-2024-essay-8",
+    examId: "upsc",
+    year: 2024,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Decision Making",
+    question: "The cost of being wrong is less than the cost of doing nothing.",
+    approachHint:
+      "Evaluate policy paralysis vs calculated risk-taking, climate inaction, startup/innovation agility, crisis response, and ethical safeguards against reckless action.",
+  },
   {
     id: "upsc-mains-2023-gs1-1",
     examId: "upsc",
