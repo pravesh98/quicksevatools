@@ -219,34 +219,8 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
         </p>
       </div>
 
-      {/* Mains Questions List OR Embedded Full Official Paper */}
-      {questions.length === 0 && officialPdfs.length > 0 ? (
-        <div className="m-card p-3 sm:p-4 space-y-3 no-print">
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-bold text-slate-700">
-              {officialPdfs[0].label}
-            </span>
-            <a
-              href={officialPdfs[0].url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-semibold text-indigo-700 hover:underline inline-flex items-center gap-1"
-            >
-              <span>Full Screen / Download</span>
-              <ExternalLink className="w-3 h-3" />
-            </a>
-          </div>
-          <div className="w-full h-[75vh] min-h-[520px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-            <iframe
-              src={`https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(
-                officialPdfs[0].url
-              )}`}
-              title={officialPdfs[0].label}
-              className="w-full h-full border-0"
-            />
-          </div>
-        </div>
-      ) : (
+      {/* Mains Questions List */}
+      {questions.length === 0 ? null : (
       <div className="space-y-4">
         {questions.map((q, idx) => {
           const isRevealed = Boolean(revealedIds[q.id]);

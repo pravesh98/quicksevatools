@@ -1123,6 +1123,110 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
       "Explain climate shocks, TOP volatility, supply-chain bottlenecks vs repo-rate limits on supply-side food inflation.",
   },
   {
+    id: "upsc-mains-2024-gs3-3",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Economy & Agriculture",
+    question:
+      "What were the factors responsible for the successful implementation of land reforms in some parts of the country? Elaborate.",
+    approachHint:
+      "Cite political will, peasant mobilization (Operation Barga in West Bengal, Kerala tenancy reforms), accurate land records, and abolition of zamindari intermediaries.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-4",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Agriculture",
+    question:
+      "Explain the role of millets for ensuring health and nutritional security in India.",
+    approachHint:
+      "Highlight Shree Anna's high iron/calcium/fiber, low glycemic index, climate resilience in rainfed regions, and PDS/Poshan Abhiyan integration.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-5",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Science & Tech",
+    question:
+      "What is the present world scenario of intellectual property rights with respect to life materials? Although, India is second in the world to file patents, still only a few have been commercialized. Explain the reasons behind this less commercialization.",
+    approachHint:
+      "Discuss TRIPS Art 27.3(b), Patents Act Sec 3(d)/3(j), academic-industry disconnect, weak VC funding for deep-tech, and regulatory delays.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-6",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Infrastructure & Tech",
+    question:
+      "What is the technology being employed for electronic toll collection on highways? What are its advantages and limitations? What are the proposed changes that will make this process seamless? Would this transition carry any potential hazards?",
+    approachHint:
+      "Compare RFID FASTag vs GNSS satellite-based tolling; cover fuel/time savings vs privacy/GPS spoofing/connectivity hazards.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-7",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment",
+    question:
+      "Industrial pollution of river water is a significant environmental issue in India. Discuss the various mitigation measures to deal with this problem and also the government's initiatives in this regard.",
+    approachHint:
+      "Cover CETPs, ZLD norms, OCEMS real-time monitoring, Namami Gange, CPCB/SPCB enforcement under Water Act 1974.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-8",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment",
+    question:
+      "What role do environmental NGOs and activists play in influencing Environmental Impact Assessment (EIA) outcomes for major projects in India? Cite four examples with all important details.",
+    approachHint:
+      "Discuss public hearings, NGT/PIL litigation, scientific counter-audits; cite examples like Niyamgiri, Silent Valley, Posco, Sterlite/Aarey.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-9",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security",
+    question:
+      "Explain how narco-terrorism has emerged as a serious threat across the country. Suggest suitable measures to counter narco-terrorism.",
+    approachHint:
+      "Detail Golden Crescent & Golden Triangle routes, drone drops in Punjab/J&K, maritime trafficking, PMLA/NCB coordination, and border tech surveillance.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-10",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security & Tech",
+    question:
+      "Describe the context and salient features of the Digital Personal Data Protection Act, 2023.",
+    approachHint:
+      "Cite Puttaswamy judgment, consent-notice framework, Data Fiduciary duties, Data Protection Board, penalties, and state exemptions.",
+  },
+  {
     id: "upsc-mains-2024-gs3-11",
     examId: "upsc",
     year: 2024,
@@ -1134,6 +1238,123 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
       "Discuss the merits and demerits of the four 'Labour Codes' in the context of labour market reforms in India. What has been the progress so far in this regard?",
     approachHint:
       "Cover consolidation of 29 laws, formalization/social security for gig workers vs retrenchment thresholds and state rule-framing delays.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-12",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Economy & Infrastructure",
+    question:
+      "What is the need for expanding regional air connectivity in India? In this context, discuss the government's UDAN Scheme and its achievements.",
+    approachHint:
+      "Discuss tier-2/3 economic integration, tourism, Viability Gap Funding (VGF), heliports/water aerodromes, and operational route sustainability.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-13",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Agriculture",
+    question:
+      "What are the major challenges faced by Indian irrigation system in recent times? State the measures taken by the government for efficient irrigation management.",
+    approachHint:
+      "Cover monsoon dependency, groundwater depletion, canal seepage, low water-use efficiency; cite PMKSY ('Per Drop More Crop'), micro-irrigation, and Atal Bhujal Yojana.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-14",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Agriculture & Economy",
+    question:
+      "Elucidate the importance of buffer stocks for stabilizing agricultural prices in India. What are the challenges associated with the storage of buffer stock? Discuss.",
+    approachHint:
+      "Explain FCI open-market sales, NFSA food security, MSP support vs open-ended procurement, CAP storage rotting, and Shanta Kumar Committee reforms.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-15",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Science & Environment",
+    question:
+      "The world is facing an acute shortage of clean and safe freshwater. What are the alternative technologies which can solve this crisis? Briefly discuss any three such technologies, citing their key merits and demerits.",
+    approachHint:
+      "Discuss Reverse Osmosis desalination (brine disposal/energy cost), atmospheric water generation (humidity/power limits), and decentralized wastewater recycling/greywater membrane bioreactors.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-16",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Science & Tech",
+    question:
+      "What are asteroids? How real is the threat of them causing extinction of life? What strategies have been developed to prevent such a catastrophe?",
+    approachHint:
+      "Define Near-Earth Objects (NEOs), Torino/Palermo scales, Chicxulub precedent, kinetic impactor (NASA DART), gravity tractor, and planetary defense tracking.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-17",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Disaster Management",
+    question:
+      "What is disaster resilience? How is it determined? Describe various elements of a resilience framework. Also mention the global targets of Sendai Framework for Disaster Risk Reduction (2015–2030).",
+    approachHint:
+      "Explain absorptive/adaptive/transformative capacity, hazard-exposure-vulnerability mapping, early warning, and Sendai's 7 global targets (mortality, affected people, economic loss, critical infra).",
+  },
+  {
+    id: "upsc-mains-2024-gs3-18",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Disaster Management",
+    question:
+      "Flooding in urban areas is an emerging climate-induced disaster. Discuss the causes of this disaster. Mention the features of two such major floods in the last two decades in India. Describe the policies and frameworks in India that aim at tackling such floods.",
+    approachHint:
+      "Cover concretization, wetland encroachment, choked storm drains, extreme rainfall; cite Mumbai (2005) & Chennai (2015); cite NDMA Urban Flood Guidelines & Sponge Cities.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-19",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security",
+    question:
+      "India has a long and troubled border with China and Pakistan, fraught with contentious issues. Examine the conflicting issues and security challenges along the border. Also give out the development being undertaken in these areas under the Border Area Development Programme (BADP) and Border Infrastructure and Management (BIM) Scheme.",
+    approachHint:
+      "Contrast LAC infrastructure/incursions with LoC cross-border terrorism/infiltration; detail BADP Vibrant Villages, BRO roads/tunnels, and CIBMS smart fencing.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-20",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security",
+    question:
+      "Social media and encrypting messaging services pose a serious security challenge. What measures have been adopted at various levels to address the security implications of social media? Also suggest any other remedies to address the problem.",
+    approachHint:
+      "Discuss radicalization, misinformation, end-to-end encryption traceability debates, IT Rules 2021, I4C/CERT-In, and balanced privacy-preserving lawful interception.",
   },
   {
     id: "upsc-mains-2024-gs4-1",
