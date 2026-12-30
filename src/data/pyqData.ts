@@ -14797,6 +14797,1134 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
       "Distinguish rote memorisation from character, critical thinking, adaptability, and lifelong ethical learning (NEP 2020, Tagore, Einstein).",
   },
 
+  // ── UPSC CSE Mains 2022 (GS-I: 20/20, GS-II: 20/20, GS-III: 20/20, GS-IV: 19/19, Essay: 8/8) ──
+  // GS-I (2022)
+  {
+    id: "upsc-mains-2022-gs1-1",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Art & Culture",
+    question:
+      "How will you explain that medieval Indian temple sculptures represent the social life of those days?",
+    approachHint:
+      "Cite Konark (trade, military processions), Khajuraho (everyday leisure, women's roles), Brihadeeswara/Ramappa (dance, music), and Hoysaleswara (court life).",
+  },
+  {
+    id: "upsc-mains-2022-gs1-2",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Modern Indian History",
+    question:
+      "Why did the armies of the British East India Company – mostly comprising of Indian soldiers – win consistently against the more numerous and better equipped armies of the Indian rulers? Give reasons.",
+    approachHint:
+      "Cover regular pay/discipline, European drill/artillery, unified command, financial backing from Bengal revenues, and fragmented Indian polities.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-3",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Modern Indian History",
+    question:
+      "Why was there a sudden spurt in famines in colonial India since the mid-eighteenth century? Give reasons.",
+    approachHint:
+      "Analyse extractive land revenue (Permanent/Ryotwari), commercialisation of agriculture, deindustrialisation, grain exports, and laissez-faire relief policies.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-4",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geomorphology",
+    question: "Describe the characteristics and types of primary rocks.",
+    approachHint:
+      "Define igneous rocks (crystalline, non-fossiliferous, hard); distinguish intrusive (plutonic/hypabyssal: granite, gabbro) from extrusive (volcanic: basalt) with examples.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-5",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography • Disaster Management",
+    question:
+      "Discuss the meaning of colour-coded weather warnings for cyclone prone areas given by India Meteorological department.",
+    approachHint:
+      "Explain Green (no action), Yellow (be updated), Orange (be prepared), and Red (take action) alerts tied to wind speed, storm surge, and evacuation protocols.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-6",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography • Resources",
+    question: "Discuss the natural resource potentials of 'Deccan trap'.",
+    approachHint:
+      "Cover black cotton soil (regur), basaltic construction stone, groundwater aquifers, bauxite/laterite, geothermal/wind potential, and river valleys.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-7",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography • Energy",
+    question:
+      "Examine the potential of wind energy in India and explain the reasons for their limited spatial spread.",
+    approachHint:
+      "Cite 695+ GW onshore & offshore potential; explain concentration in TN/Gujarat/Maharashtra due to wind-corridor physics, grid integration, and land acquisition.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-8",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society",
+    question: "Explore and evaluate the impact of 'Work From Home' on family relationships.",
+    approachHint:
+      "Weigh increased family time and shared parenting against blurred work-life boundaries, gendered unpaid-care burdens, and space stress in urban homes.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-9",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society • Urbanisation",
+    question:
+      "How is the growth of Tier 2 cities related to the rise of a new middle class with an emphasis on the culture of consumption?",
+    approachHint:
+      "Connect IT/service decentralisation, reverse migration, e-commerce/UPI penetration, malls/multiplexes, and aspirational lifestyle spending.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-10",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society • Tribes",
+    question:
+      "Given the diversities among the tribal communities in India, in which specific contexts should they be considered as a single category?",
+    approachHint:
+      "Cite constitutional Fifth/Sixth Schedules, FRA 2006, PESA, land alienation, ecological dependence, and socio-economic/educational marginalisation.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-11",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Modern & Post-Independence History",
+    question:
+      "The political and administrative reorganization of states and territories has been a continuous ongoing process since the mid-nineteenth century. Discuss with examples.",
+    approachHint:
+      "Trace British presidencies/1905 Bengal/1935 Act, post-1947 Dhar/JVP/SRC linguistic states (1956), Northeast/Uttarakhand/Jharkhand/Chhattisgarh, Telangana, and J&K/Ladakh.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-12",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Art & Culture",
+    question:
+      "Discuss the main contributions of Gupta period and Chola period to Indian heritage and culture.",
+    approachHint:
+      "Highlight Gupta Nagara temples, Ajanta/Sarnath sculpture, Sanskrit literature, and science alongside Chola Dravida vimanas, bronze Nataraja, and maritime cultural spread.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-13",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Art & Culture",
+    question:
+      "Discuss the significance of the lion and bull figures in Indian mythology, art and architecture.",
+    approachHint:
+      "Cover Indus bull seals, Mauryan Ashokan lion/Rampurva bull capitals, Shiva's Nandi, Durga's vahana, Narasimha, and the National Emblem.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-14",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography • Oceanography",
+    question:
+      "What are the forces that influence ocean currents? Describe their role in fishing industry of the world.",
+    approachHint:
+      "Explain planetary winds, Coriolis force, salinity/temperature density, and coastline geometry; link cold-warm mixing (Grand Banks, Kuroshio-Oyashio) and upwelling to plankton/fisheries.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-15",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography • Economic Geography",
+    question:
+      "Describing the distribution of rubber producing countries, indicate the major environmental issues faced by them.",
+    approachHint:
+      "Map Southeast Asia (Thailand, Indonesia, Vietnam), India (Kerala/NE), and West Africa; detail tropical deforestation, biodiversity loss, monoculture, and effluent pollution.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-16",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography • Trade & Geopolitics",
+    question: "Mention the significance of straits and isthmus in international trade.",
+    approachHint:
+      "Illustrate maritime chokepoints (Malacca, Hormuz, Bab-el-Mandeb, Gibraltar) and isthmus canals (Suez, Panama) in cutting transit time, energy security, and global supply chains.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-17",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography • Climatology",
+    question:
+      "Troposphere is a very significant atmospheric layer that determines weather processes. How?",
+    approachHint:
+      "Explain 75–80% atmospheric mass, water vapour/aerosols, convective instability, jet streams, lapse rate, cloud/precipitation formation, and cyclones.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-18",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society",
+    question:
+      "Analyze the salience of 'sect' in Indian society vis-a-vis caste, region and religion.",
+    approachHint:
+      "Examine Bhakti/Sufi/panthic traditions (Shaiva, Vaishnava, Kabirpanth, Lingayat, Shia/Sunni) intersecting with caste mobility, regional identity, and religious pluralism.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-19",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society • Secularism",
+    question:
+      "Are tolerance, assimilation and pluralism the key elements in the making of an Indian form of secularism? Justify your answer.",
+    approachHint:
+      "Contrast Indian Sarva Dharma Sambhava and principled distance (Articles 25–28) with Western strict separation; balance syncretic heritage with communal/majoritarian challenges.",
+  },
+  {
+    id: "upsc-mains-2022-gs1-20",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society • Globalisation",
+    question:
+      "Elucidate the relationship between globalization and new technology in a world of scarce resources, with special reference to India.",
+    approachHint:
+      "Discuss tech transfer, renewable/circular-economy innovation, DPI, e-waste/water stress, and India's green-tech & LiFE mission leadership.",
+  },
+
+  // GS-II (2022)
+  {
+    id: "upsc-mains-2022-gs2-1",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity • Judiciary",
+    question:
+      "“The most significant achievement of modern law in India is the constitutionalization of environmental problems by the Supreme Court.” Discuss this statement with the help of relevant case laws.",
+    approachHint:
+      "Link Article 21, 48A, 51A(g) via PILs: RLEK Dehradun, Subhash Kumar, M.C. Mehta (Oleum Gas Absolute Liability, Kamal Nath Public Trust), and Vellore Citizens (Polluter Pays).",
+  },
+  {
+    id: "upsc-mains-2022-gs2-2",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Constitution • Fundamental Rights",
+    question:
+      "“Right of movement and residence throughout the territory of India are freely available to the Indian citizens, but these rights are not absolute.” Comment.",
+    approachHint:
+      "Cite Articles 19(1)(d)-(e) and reasonable restrictions under Article 19(5) (public interest, ST protection/ILP, Sixth Schedule, pandemic/externment orders).",
+  },
+  {
+    id: "upsc-mains-2022-gs2-3",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Polity • Local Governance",
+    question:
+      "To what extent, in your opinion, has the decentralisation of power in India changed the governance landscape at the grassroots?",
+    approachHint:
+      "Evaluate 73rd/74th Amendments: women/SC-ST representation and Gram Sabhas vs 3Fs (Funds, Functions, Functionaries) deficits and proxy sarpanch culture.",
+  },
+  {
+    id: "upsc-mains-2022-gs2-4",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity • Parliament",
+    question: "Discuss the role of the Vice-President of India as the Chairman of the Rajya Sabha.",
+    approachHint:
+      "Cite Articles 63–64, 89, 100 (casting vote), Money Bill/bill certification boundaries, Tenth Schedule powers, and maintaining Rajya Sabha decorum and federal voice.",
+  },
+  {
+    id: "upsc-mains-2022-gs2-5",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity • Constitutional Bodies",
+    question:
+      "Discuss the role of the National Commission for Backward Classes (NCBC) in the wake of its transformation from a statutory body to a constitutional body.",
+    approachHint:
+      "Cite 102nd Constitutional Amendment (Article 338B), expanded powers to investigate grievances and advise on SEBC lists, and 105th Amendment restoring State list powers.",
+  },
+  {
+    id: "upsc-mains-2022-gs2-6",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Governance • Infrastructure",
+    question:
+      "The Gati-Shakti Yojana needs meticulous coordination between the government and the private sector to achieve the goal of connectivity. Discuss.",
+    approachHint:
+      "Explain PM Gati Shakti National Master Plan (16 ministries GIS platform), breaking departmental silos, PPP/land-clearance hurdles, and multimodal logistics efficiency.",
+  },
+  {
+    id: "upsc-mains-2022-gs2-7",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Social Justice • Disability Rights",
+    question:
+      "The Rights of Persons with Disabilities Act, 2016 remains only a legal document without intense sensitisation of government functionaries and citizens regarding disability. Comment.",
+    approachHint:
+      "Contrast RPwD Act 2016 provisions (21 disabilities, 4% quota, Sugamya Bharat) with accessibility gaps, attitudinal barriers, and need for administrative/civic sensitisation.",
+  },
+  {
+    id: "upsc-mains-2022-gs2-8",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Governance • Welfare Delivery",
+    question:
+      "Reforming the government delivery system through the Direct Benefit Transfer (DBT) Scheme is a progressive step, but it has its limitations too. Comment.",
+    approachHint:
+      "Highlight JAM trinity, leakage reduction, and fiscal savings vs Aadhaar/biometric exclusion errors, banking-correspondent gaps, and cash-vs-in-kind inflation risks.",
+  },
+  {
+    id: "upsc-mains-2022-gs2-9",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Governance • Development",
+    question:
+      "Do you agree with the view that increasing dependence on donor agencies for development reduces the importance of community participation in the development process? Justify your answer.",
+    approachHint:
+      "Weigh top-down donor conditionalities and accountability upward against participatory models (SHGs, Gram Sabhas, CSR co-design).",
+  },
+  {
+    id: "upsc-mains-2022-gs2-10",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Social Justice • Nutrition",
+    question:
+      "The Rights of Children to Free and Compulsory Education Act, 2009 / Poshan Abhiyaan & Saksham Anganwadi — Highlighting the salient aspects of the restructured Saksham Anganwadi and POSHAN 2.0, examine the achievements in fighting the nutritional crisis in India.",
+    approachHint:
+      "Cover Saksham Anganwadi infrastructure, Poshan Tracker, millet/fortified food, convergence across ICDS/Swachh Bharat, and NFHS-5 stunting/anaemia challenges.",
+  },
+  {
+    id: "upsc-mains-2022-gs2-11",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity • Elections",
+    question:
+      "Discuss the procedures to decide the disputes arising out of the election of a Member of the Parliament or State Legislature under The Representation of the People Act, 1951. What are the grounds on which the election of any returned candidate may be declared void? What remedy is available to the aggrieved party against the decision?",
+    approachHint:
+      "Cite Article 329(b), Section 80A RPA 1951 (High Court election petition within 45 days), Section 100 grounds (corrupt practices, improper acceptance/rejection, disqualification), and Section 116A appeal to Supreme Court.",
+  },
+  {
+    id: "upsc-mains-2022-gs2-12",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity • Judiciary",
+    question:
+      "Examine the evolution of jurisdiction of the Supreme Court of India as a constitutional court.",
+    approachHint:
+      "Trace Original (Art 131), Writ (Art 32), Appellate/SLP (Arts 132–136), Advisory (Art 143), Basic Structure (Kesavananda), PILs, and Article 142 complete justice.",
+  },
+  {
+    id: "upsc-mains-2022-gs2-13",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Comparative Polity",
+    question:
+      "Despite having the same parliamentary system, there are marked differences between the Indian and British parliamentary systems. Which system would you prefer more and why? Argue.",
+    approachHint:
+      "Contrast UK parliamentary sovereignty, unitary state, and hereditary Lords with India's constitutional supremacy, federalism, judicial review, and elected President.",
+  },
+  {
+    id: "upsc-mains-2022-gs2-14",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity • Parliament",
+    question:
+      "Has the upper house of the Indian Parliament (Rajya Sabha) been able to uphold the principle of checks and balances in legislation? Evaluate.",
+    approachHint:
+      "Assess federal representation, Select/Standing Committee scrutiny, and revising hasty bills vs Money Bill bypasses, disruptions, and party-whip constraints.",
+  },
+  {
+    id: "upsc-mains-2022-gs2-15",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity • Fiscal Federalism",
+    question:
+      "Explain the role of the Finance Commission in ensuring just and equitable resource sharing among the local bodies, states, and the Union.",
+    approachHint:
+      "Cite Article 280, vertical/horizontal devolution criteria (15th FC), Article 280(3)(bb)/(c) grants to PRIs/ULBs, and performance-linked grants.",
+  },
+  {
+    id: "upsc-mains-2022-gs2-16",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Governance • Civil Society",
+    question:
+      "Civil Society Organizations, although important to bridge the 'governance gap', have sometimes been blamed for restricting the promotion of government programmes. In this regard, do you think stricter limitations on CSOs are justified? Argue.",
+    approachHint:
+      "Balance FCRA/transparency accountability against shrinking civic space, grassroots advocacy, and constitutional right to association (Article 19(1)(c)).",
+  },
+  {
+    id: "upsc-mains-2022-gs2-17",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity • Civil Services & Federalism",
+    question:
+      "Critically analyze the rationale behind the amendments to the Indian Administrative Service (Cadre) Rules, 1954, to ensure the availability of officers for central deputation, and its impact on India's federal structure.",
+    approachHint:
+      "Weigh Centre's shortage of Joint/Deputy Secretary officers against unilateral central override of State consent under Article 312 cooperative federalism.",
+  },
+  {
+    id: "upsc-mains-2022-gs2-18",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Social Justice • Tribal Governance",
+    question:
+      "Despite the enforcement of the PESA Act of 1996, effective provisions towards tribal integration and empowerment have not been enforced in letter and spirit. Analyze the reasons behind it and suggest possible measures to overcome them.",
+    approachHint:
+      "Cite delayed State PESA rules, weak Gram Sabha consent on minor minerals/land, overlapping forest bureaucracy, and need for capacity-building & strict compliance.",
+  },
+  {
+    id: "upsc-mains-2022-gs2-19",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "International Relations • India-EU",
+    question:
+      "Limitations in India-European Union ties could be overcome by utilizing the opportunities that the current geopolitical situation presents. Analyze.",
+    approachHint:
+      "Discuss Trade and Technology Council (TTC), FTA/BTIA talks, Indo-Pacific convergence, green hydrogen, and friction over CBAM and Ukraine stance.",
+  },
+  {
+    id: "upsc-mains-2022-gs2-20",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "International Relations • Geopolitics",
+    question: "Discuss the impact of the Russia-Ukraine crisis on India's Indo-Pacific interests.",
+    approachHint:
+      "Analyse Russia-China deepening, US/Quad bandwidth diversion, defence spares reliance, discounted energy, and India's strategic autonomy balancing act.",
+  },
+
+  // GS-III (2022)
+  {
+    id: "upsc-mains-2022-gs3-1",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Economy • Infrastructure",
+    question:
+      "Why is Public Private Partnership (PPP) required in infrastructural projects? Examine the role of PPP model in the redevelopment of Railway Stations in India.",
+    approachHint:
+      "Cite fiscal space, private efficiency/innovation, and risk sharing; evaluate Station Redevelopment (DBFOT/HAM, commercial real-estate monetisation, passenger amenities).",
+  },
+  {
+    id: "upsc-mains-2022-gs3-2",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Economy • Inclusive Growth",
+    question:
+      "Is inclusive growth possible under market economy? State the significance of financial inclusion in achieving economic growth in India.",
+    approachHint:
+      "Balance market efficiency with redistributive welfare/regulation; highlight PMJDY, UPI, DBT, and Mudra credit in formalising savings and MSME growth.",
+  },
+  {
+    id: "upsc-mains-2022-gs3-3",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Agriculture • PDS",
+    question:
+      "What are the major challenges of Public Distribution System (PDS) in India? How can it be made effective and transparent?",
+    approachHint:
+      "Address inclusion/exclusion errors, FCI storage losses, procurement skew, and leakages; cite ONORC, e-PoS/end-to-end computerisation, and Shanta Kumar Committee reforms.",
+  },
+  {
+    id: "upsc-mains-2022-gs3-4",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Agriculture • Food Processing",
+    question: "Elaborate the scope and significance of the food processing industry in India.",
+    approachHint:
+      "Highlight agricultural surplus, reducing post-harvest wastage, farmer income doubling, export value-addition, employment, and PMKSY/Mega Food Parks.",
+  },
+  {
+    id: "upsc-mains-2022-gs3-5",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Economy • Health",
+    question:
+      "The increase in life expectancy in the country has led to newer health challenges in the community. What are those challenges and what steps need to be taken to meet them?",
+    approachHint:
+      "Cover NCDs (diabetes, hypertension, dementia), geriatric care burden, and out-of-pocket costs; propose Ayushman Bharat HWCs, geriatric wards, and preventive screening.",
+  },
+  {
+    id: "upsc-mains-2022-gs3-6",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment • Biogeochemical Cycles",
+    question:
+      "Each year a large amount of plant material, cellulose, is deposited on the surface of Planet Earth. What are the natural processes this cellulose undergoes before yielding carbon dioxide, water and other end products?",
+    approachHint:
+      "Explain decomposition: fragmentation, leaching, catabolism by cellulase-producing fungi/bacteria, humification, and mineralisation under aerobic/anaerobic conditions.",
+  },
+  {
+    id: "upsc-mains-2022-gs3-7",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment • Air Pollution",
+    question:
+      "Discuss in detail the photochemical smog emphasizing its formation, effects and mitigation. Explain the 1999 Gothenburg Protocol.",
+    approachHint:
+      "Explain sunlight + NOx + VOCs -> ground-level ozone/PAN; respiratory/crop damage; EVs/BS-VI mitigation; detail UNECE 1999 Gothenburg Protocol targeting acidification, eutrophication, and ozone.",
+  },
+  {
+    id: "upsc-mains-2022-gs3-8",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Disaster Management",
+    question:
+      "Explain the mechanism and occurrence of cloudburst in the context of the Indian subcontinent. Discuss two recent examples.",
+    approachHint:
+      "Define >100 mm/hr rainfall over ~20–30 sq km from orographic lifting and cumulonimbus convergence; cite Amarnath (2022) and Kedarnath/Chamoli/Himachal events.",
+  },
+  {
+    id: "upsc-mains-2022-gs3-9",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security",
+    question:
+      "Discuss the types of organised crimes. Describe the linkages between terrorists and organised crime that exist at the national and transnational levels.",
+    approachHint:
+      "Cover narco-trafficking, arms smuggling, FICN, human trafficking, and cyber-extortion; explain D-Company/Golden Crescent-Triangle terror-funding nexus and FATF/NIA counters.",
+  },
+  {
+    id: "upsc-mains-2022-gs3-10",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security • Maritime",
+    question:
+      "What are the maritime security challenges in India? Discuss the organisational, technical and procedural initiatives taken to improve the maritime security.",
+    approachHint:
+      "Cover piracy, smuggling, coastal infiltration, IUU fishing, and submarine/IOR threats; cite MAC, NC3I, IMAC, Sagar Prahari Bal, and Coastal Radar Network.",
+  },
+  {
+    id: "upsc-mains-2022-gs3-11",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Economy • Employment",
+    question:
+      "\"Economic growth in the recent past has been led by increase in labour productivity.\" Explain this statement. Suggest the growth pattern that will lead to creation of more jobs without compromising labour productivity.",
+    approachHint:
+      "Analyse capital/skill-intensive services growth; propose labour-intensive manufacturing (textiles, electronics, food processing), MSME formalisation, skilling, and farm-to-non-farm transition.",
+  },
+  {
+    id: "upsc-mains-2022-gs3-12",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Economy & Energy",
+    question:
+      "Do you think India will meet 50 percent of its energy needs from renewable energy by 2030? Justify your answer. How will the shift of subsidies from fossil fuels to renewables help achieve the above objective? Explain.",
+    approachHint:
+      "Distinguish 50% installed electric capacity (Panchamrit) from total primary energy; evaluate solar/wind/storage/grid hurdles and shifting coal/diesel subsidies to PLI/green hydrogen.",
+  },
+  {
+    id: "upsc-mains-2022-gs3-13",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Agriculture • Marketing",
+    question:
+      "What are the main bottlenecks in upstream and downstream process of marketing of agricultural products in India?",
+    approachHint:
+      "Contrast upstream (fragmented holdings, poor quality/grading, credit/input gaps) with downstream (APMC monopolies, inadequate cold chains, middlemen, processing/export logistics).",
+  },
+  {
+    id: "upsc-mains-2022-gs3-14",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Agriculture • Sustainable Farming",
+    question:
+      "What is Integrated Farming System? How is it helpful to small and marginal farmers in India?",
+    approachHint:
+      "Explain synergistic crop + livestock + fishery + agroforestry recycling; highlight year-round cash flow, input-cost reduction, climate resilience, and nutrition security.",
+  },
+  {
+    id: "upsc-mains-2022-gs3-15",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Science & Technology • Space",
+    question:
+      "Launched on 25th December, 2021, James Webb Space Telescope has been much in the news since then. What are its unique features which make it superior to its predecessor Space Telescopes? What are the key goals of this mission? What potential benefits does it hold for the human race?",
+    approachHint:
+      "Compare JWST's 6.5m gold-coated segmented mirror, infrared spectrum, and Sun-Earth L2 orbit with Hubble; cover early universe/exoplanet atmospheres and spin-off tech.",
+  },
+  {
+    id: "upsc-mains-2022-gs3-16",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Science & Technology • Biotechnology",
+    question:
+      "What is the basic principle behind vaccine development? How do vaccines work? What approaches were adopted by the Indian vaccine manufacturers to produce COVID-19 vaccines?",
+    approachHint:
+      "Explain antigen presentation, adaptive B/T-cell memory; compare inactivated virus (Covaxin), viral vector (Covishield), protein subunit (Corbevax), and DNA plasmid (ZyCoV-D).",
+  },
+  {
+    id: "upsc-mains-2022-gs3-17",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Environment • Climate Change",
+    question:
+      "Discuss global warming and mention its effects on the global climate. Explain the control measures to bring down the level of greenhouse gases which cause global warming, in the light of the Kyoto Protocol, 1997.",
+    approachHint:
+      "Cover radiative forcing, sea-level rise, extreme weather, and permafrost thaw; explain Kyoto's Annex-I binding targets, CDM, Joint Implementation, and Emissions Trading.",
+  },
+  {
+    id: "upsc-mains-2022-gs3-18",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Environment • Coastal Management",
+    question:
+      "Explain the causes and effects of coastal erosion in India. What are the available coastal management techniques for combating the hazard?",
+    approachHint:
+      "Cite cyclones, sea-level rise, sand mining, and dams trapping sediment; cover hard engineering (seawalls, groynes) vs soft nature-based solutions (mangroves, beach nourishment, CRZ).",
+  },
+  {
+    id: "upsc-mains-2022-gs3-19",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security • Cyber Security",
+    question:
+      "What are the different elements of cyber security? Keeping in view the challenges in cyber security, examine the extent to which India has successfully developed a comprehensive National Cyber Security Strategy.",
+    approachHint:
+      "Cover network, application, cloud, endpoint, and critical-infrastructure security; assess CERT-In, NCIIPC, I4C, and gaps in updating the 2013 policy & skilled manpower.",
+  },
+  {
+    id: "upsc-mains-2022-gs3-20",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security • LWE",
+    question:
+      "Naxalism is a social, economic and developmental issue manifesting as a violent internal security threat. In this context, discuss the emerging issues and suggest a multilayered strategy to tackle the menace of Naxalism.",
+    approachHint:
+      "Link tribal displacement/forest-rights/governance deficits with SAMADHAN doctrine, Greyhounds/CRPF coordination, surrender-rehab, and road/mobile connectivity.",
+  },
+
+  // GS-IV (2022)
+  {
+    id: "upsc-mains-2022-gs4-1a",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Ethics in Public Administration",
+    question:
+      "\"Wisdom lies in knowing what to reckon with and what to overlook. An officer being engrossed with the periphery, ignoring the core issues before him, is not rare in the bureaucracy.\" Do you agree that such preoccupation of an administrator leads to travesty of justice to the cause of effective service delivery and good governance? Critically evaluate.",
+    approachHint:
+      "Contrast proceduralism/red-tape ('rule-fetishism') with outcome-oriented public welfare; illustrate with citizen grievance redressal vs trivial file objections.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-1b",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Foundational Values",
+    question:
+      "Apart from intellectual competency and moral qualities, empathy and compassion are some of the other vital attributes that facilitate the civil servants to be more competent in tackling the crucial issues or taking critical decisions. Explain with suitable illustrations.",
+    approachHint:
+      "Show how empathy and compassion humanise discretion in disaster relief, welfare inclusion, and conflict resolution without compromising objectivity.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-2a",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Attitude & Rules",
+    question:
+      "\"The Rules and Regulations provided to all the civil servants are same, yet there is difference in the performance. Positive minded officers are able to interpret the Rules and Regulations in favour of the case and achieve success, whereas negative minded officers are unable to achieve goals by interpreting the same Rules and Regulations against the case.\" Discuss with illustrations.",
+    approachHint:
+      "Contrast enabling/problem-solving interpretation (within legal bounds) with risk-averse 'status-quoism'; cite Metro Man E. Sreedharan or Armstrong Pame.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-2b",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Organisational Ethics",
+    question:
+      "It is believed that adherence to ethics in human actions would ensure in smooth functioning of an organization/system. If so, what does ethics seek to promote in human life? How do ethical values assist in the resolution of conflicts faced by him in his day-to-day functioning?",
+    approachHint:
+      "Highlight eudaimonia/trust/fairness as goals of ethics; show how integrity, objectivity, and public interest resolve personal-vs-professional conflicts.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-3a",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers (Potter Stewart)",
+    question:
+      "Given below are three quotations of great thinkers. What do each of these quotations convey to you in the present context? (a) \"Ethics is knowing the difference between what you have the right to do and what is right to do.\" — Potter Stewart",
+    approachHint:
+      "Distinguish legal permissibility ('right to do') from moral duty ('what is right') in discretionary administration, corporate lobbying, and social media conduct.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-3b",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers (A.P.J. Abdul Kalam)",
+    question:
+      "Given below are three quotations of great thinkers. What do each of these quotations convey to you in the present context? (b) \"If a country is to be corruption free and become a nation of beautiful minds, I strongly feel there are three key societal members who can make a difference. They are the father, the mother and the teacher.\" — A.P.J. Abdul Kalam",
+    approachHint:
+      "Connect early moral socialisation in family and school with civic character, honesty, and long-term anti-corruption culture.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-3c",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers (Dalai Lama)",
+    question:
+      "Given below are three quotations of great thinkers. What do each of these quotations convey to you in the present context? (c) \"Judge your success by what you had to give up in order to get it.\" — Dalai Lama",
+    approachHint:
+      "Examine means-end ethics: material success achieved by sacrificing integrity, environment, or family peace vs sustainable, principled achievement.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-4a",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Good Governance",
+    question:
+      "What do you understand by the term 'good governance'? How far recent initiatives in terms of e-Governance steps taken by the State have helped the beneficiaries? Discuss with suitable examples.",
+    approachHint:
+      "Cite World Bank/UN 8 pillars (transparency, responsiveness, equity, rule of law); illustrate with UMANG, DigiLocker, CoWIN, GeM, and DBT.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-4b",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Digital Ethics",
+    question:
+      "Online methodology is being used for day-to-day meetings, institutional approvals in the administration and for teaching and learning in education sector to the extent telemedicine in the health sector is getting popular with the approvals of the competent authority. No doubt, it has advantages and disadvantages for both the beneficiaries and the system at large. Describe and discuss the ethical issues involved in the use of online method particularly to the vulnerable section of the society.",
+    approachHint:
+      "Highlight digital divide, exclusion of rural/elderly/disabled citizens, data privacy, loss of human empathy in telemedicine/education, and need for assisted offline alternatives.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-5a",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • International Ethics",
+    question:
+      "Russia and Ukraine war has been going on for the last seven months. Different countries have taken independent stands and actions keeping in view their own national interests. We are all aware that war has its own impact on the different aspects of society, including human tragedy. What are those ethical issues that are crucial to be considered while launching the war and its continuation so far? Illustrate with justification.",
+    approachHint:
+      "Apply Just War Theory (jus ad bellum & jus in bello): sovereignty, proportionality, civilian protection, humanitarian corridors, and global food/energy ethics.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-5b",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Short Notes",
+    question:
+      "Write short notes on the following in 30 words each: (i) Constitutional morality (ii) Conflict of interest (iii) Probity in public life (iv) Challenges of digitalization (v) Devotion to duty.",
+    approachHint:
+      "Give crisp 30-word definitions + one concrete governance example for each of the five foundational concepts.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-6a",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Probity & Whistleblowing",
+    question:
+      "Whistle-blower, who reports corruption and illegal activities, wrongdoing and misconduct to the concerned authorities, runs the risk of being exposed to grave danger, physical harm and victimization by the vested interests, accused persons and his team. What policy measures would you suggest to strengthen protection mechanism to safeguard the whistle-blower?",
+    approachHint:
+      "Suggest operationalising Whistle Blowers Protection Act 2014, strict anonymity, witness protection, anti-retaliation transfer safeguards, and independent ombudsman.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-6b",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Corporate Governance",
+    question:
+      "In the contemporary world, the corporate sector's contribution in generating wealth and employment is increasing. In doing so, they are bringing in unprecedented onslaught on the climate, environmental sustainability and living conditions of human beings. In this background, do you find the Corporate Social Responsibility (CSR) is efficient and sufficient enough to fulfill the social roles and responsibilities needed in the corporate work mandated? Critically examine.",
+    approachHint:
+      "Evaluate Section 135 Companies Act 2% CSR: tokenism/greenwashing vs genuine ESG integration, supply-chain accountability, and Polluter Pays compliance.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-7",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Corporate Ethics)",
+    question:
+      "Prabhat, Vice President (Marketing) at Sterling Electric Ltd., faces falling sales, threat of division closure, and severe personal financial strain (children's education, ailing mother, home loan EMI). Candidate Subhash Verma — whose CV arrived via the Defence Minister's office — offers confidential copies of rival Unique Electronics Ltd.'s Defence Ministry bid documents in exchange for a Manager job. (a) Discuss the ethical issues involved in the case. (b) Critically examine the options available to Prabhat in the above situation. (c) Which of the above would be the most appropriate for Prabhat and why?",
+    approachHint:
+      "Reject corporate espionage and unfair trade practices despite personal/financial pressure; report the leak ethically, hire strictly on merit, and compete via legitimate innovation.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-8",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (National Security & Integrity)",
+    question:
+      "Ramesh, Director in the Home Department of a border State (with a cancer-stricken mother and school-going children settled in the capital), catches illegal migrants infiltrating with forged Aadhaar/Ration/Voter cards in connivance with border security personnel. The Additional Home Secretary warns him to withdraw his confidential report or face transfer and stalled promotion. (a) What are the options available to Ramesh? (b) What option should Ramesh adopt and why? (c) Critically evaluate each of the options. (d) What are the ethical dilemmas being faced by Ramesh? (e) What policy measures would you suggest to combat the menace of infiltration of illegal migrants?",
+    approachHint:
+      "Stand firm on national security and constitutional duty; insist on written orders, escalate with documented evidence to Chief Secretary/Union Home Ministry/CVC, and propose biometric border checks & digitised registries.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-9",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Media Ethics & Whistleblowing)",
+    question:
+      "After an upright young SP is run over and killed by an illegal Aravalli stone-mining truck despite a Supreme Court ban, investigative journalist Ashok exposes a nexus of forest officials, police, and a local MLA close to the CM. His TV channel's CMD — noting the MLA is a relative and silent 20% shareholder — offers Ashok promotion, pay hike, and adjustment of his ₹10 lakh medical loan if he drops the story. (a) What are the options available with Ashok? (b) Critically evaluate each option. (c) What are the ethical dilemmas being faced by Ashok? (d) Which option would be most appropriate and why? (e) What type of training would you suggest for police officers posted to such districts?",
+    approachHint:
+      "Uphold journalistic integrity and public interest over personal financial relief; hand verified evidence to SIT/Supreme Court CEC/CBI or publish via independent outlets; recommend tactical & anti-mafia police training.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-10",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Product Quality & Conscience)",
+    question:
+      "An MBA graduate working in the Inspection Section of a leading shoe company (supporting aged parents and newly married after COVID recession) finds top management ordering a Europe-rejected defective consignment to be cleared for the domestic market. All other team members sign off, and management threatens termination if you refuse. (a) What are the options available to you? (b) Critically evaluate each option. (c) What option would you adopt and why? (d) What are the ethical dilemmas being faced by you? (e) What can be the consequences of overlooking the observations raised by the Inspecting Team?",
+    approachHint:
+      "Refuse to certify substandard goods for domestic consumers (equal safety/quality standards); propose discounted 'factory seconds' disclosure or rework, record written dissent, and protect consumer trust.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-11",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Crisis Management & Empathy)",
+    question:
+      "Rakesh, Joint Commissioner in the City Transport Department, faces a 10-day drivers' union strike demanding full extra compensation and compassionate job for the family of a 52-year-old bus driver who died after a road-rage altercation with a car driver (FIR found the bus driver initiated physical violence). (a) What are the options available to Rakesh? (b) Critically examine each option. (c) What are the ethical dilemmas being faced by Rakesh? (d) What course of action would Rakesh adopt to diffuse the situation?",
+    approachHint:
+      "Balance rule of law (no precedent rewarding violence) with compassion for the bereaved family (standard statutory dues, welfare fund/NGO aid, skill/contract support for daughters) and transparent union dialogue.",
+  },
+  {
+    id: "upsc-mains-2022-gs4-12",
+    examId: "upsc",
+    year: 2022,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Environment vs Livelihood)",
+    question:
+      "As an officer in the Environment Pollution Control Board, you issue notices to polluting small/medium units (holding older clearances) to seek fresh clearance. Industrialists, politicians, and migrant workers' unions turn hostile fearing job losses, while colleagues and NGOs demand immediate closure. (a) What are the options available to you? (b) Critically examine the options. (c) What mechanism would you suggest to ensure environmental compliance? (d) What are the ethical dilemmas you faced?",
+    approachHint:
+      "Avoid binary 'ignore pollution vs abrupt mass unemployment': enforce phased time-bound ETP/pollution-control retrofits, common effluent treatment plants (CETPs), and strict closure only for recalcitrant units.",
+  },
+
+  // Essay (2022)
+  {
+    id: "upsc-mains-2022-essay-1",
+    examId: "upsc",
+    year: 2022,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Ecology & Economics",
+    question: "Forests are the best case studies for economic excellence.",
+    approachHint:
+      "Examine circularity, zero-waste nutrient cycling, decentralised resilience, and sustainable ecosystems vs extractive short-term GDP growth.",
+  },
+  {
+    id: "upsc-mains-2022-essay-2",
+    examId: "upsc",
+    year: 2022,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Literature & Society",
+    question: "Poets are the unacknowledged legislators of the world.",
+    approachHint:
+      "Explore Shelley's quote: how poetry, literature, and moral imagination shape public conscience, freedom struggles, and social reform ahead of formal laws.",
+  },
+  {
+    id: "upsc-mains-2022-essay-3",
+    examId: "upsc",
+    year: 2022,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Reason & Progress",
+    question: "History is a series of victories won by the scientific man over the romantic man.",
+    approachHint:
+      "Contrast empirical rationality/technology driving material progress with romanticism/humanism safeguarding meaning, ethics, and ecological empathy.",
+  },
+  {
+    id: "upsc-mains-2022-essay-4",
+    examId: "upsc",
+    year: 2022,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Courage & Purpose",
+    question: "A ship in harbour is safe, but that is not what a ship is for.",
+    approachHint:
+      "Discuss calculated risk-taking in innovation, governance reform, personal growth, and national ambition beyond comfort zones.",
+  },
+  {
+    id: "upsc-mains-2022-essay-5",
+    examId: "upsc",
+    year: 2022,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Foresight & Governance",
+    question: "The time to repair the roof is when the sun is shining.",
+    approachHint:
+      "Apply JFK's maxim to counter-cyclical fiscal policy, climate adaptation, healthcare preparedness, and institutional reform during calm periods.",
+  },
+  {
+    id: "upsc-mains-2022-essay-6",
+    examId: "upsc",
+    year: 2022,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Philosophy & Change",
+    question: "You cannot step twice in the same river.",
+    approachHint:
+      "Explore Heraclitus's flux: continuous evolution of geopolitics, technology, constitutional interpretation, and individual identity.",
+  },
+  {
+    id: "upsc-mains-2022-essay-7",
+    examId: "upsc",
+    year: 2022,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Psychology & Society",
+    question: "A smile is the chosen vehicle for all ambiguities.",
+    approachHint:
+      "Analyse human communication: diplomacy, resilience, politeness masking conflict, and emotional intelligence in public life.",
+  },
+  {
+    id: "upsc-mains-2022-essay-8",
+    examId: "upsc",
+    year: 2022,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Ethics & Choice",
+    question:
+      "Just because you have a choice, it does not mean that any of them has to be right.",
+    approachHint:
+      "Examine false binaries, lesser-evil dilemmas in policy/ethics, critical thinking, and creating better third alternatives.",
+  },
+
   // ── UPPCS Mains ─────────────────────────────────────────────────────────────
   {
     id: "uppcs-mains-2023-gs1-1",
