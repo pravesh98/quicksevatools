@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
-import { SeoJsonLd } from "@/components/SeoJsonLd";
+import { SeoJsonLd, PyqQuestionsJsonLd } from "@/components/SeoJsonLd";
 import { ToolGuideSection } from "@/components/ToolGuideSection";
 import { MainsPaperClient } from "@/components/MainsPaperClient";
 import {
@@ -75,6 +75,10 @@ export default async function ExamMainsIndividualPaperPage({ params }: Props) {
   const paperType = slugToMainsPaper(paper);
   if (!meta || !Number.isFinite(yearNum) || !paperType) notFound();
 
+  const paperQs = MAINS_QUESTIONS.filter(
+    (q) => q.examId === meta.id && q.year === yearNum && q.paper === paperType
+  );
+
   return (
     <div className="mx-auto max-w-5xl px-3 sm:px-4 py-3 sm:py-6 space-y-4 sm:space-y-6">
       <SeoJsonLd
@@ -89,6 +93,14 @@ export default async function ExamMainsIndividualPaperPage({ params }: Props) {
           { name: `${yearNum} Mains`, path: `/pyq/${meta.id}/mains/${yearNum}/` },
           { name: paperType, path: `/pyq/${meta.id}/mains/${yearNum}/${paper}/` },
         ]}
+      />
+      <PyqQuestionsJsonLd
+        paperName={`${meta.shortName} ${yearNum} Mains ${paperType} Question Paper`}
+        path={`/pyq/${meta.id}/mains/${yearNum}/${paper}/`}
+        questions={paperQs.map((q) => ({
+          question: q.question,
+          answerText: q.approachHint,
+        }))}
       />
       <MainsPaperClient examId={meta.id} year={yearNum} paper={paperType} />
       <div className="no-print">

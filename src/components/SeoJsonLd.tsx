@@ -70,3 +70,41 @@ export function SeoJsonLd({
     </>
   );
 }
+
+export function PyqQuestionsJsonLd({
+  paperName,
+  path,
+  questions,
+}: {
+  paperName: string;
+  path: string;
+  questions: Array<{ question: string; answerText: string }>;
+}) {
+  if (questions.length === 0) return null;
+  const quizLd = {
+    "@context": "https://schema.org",
+    "@type": "Quiz",
+    name: paperName,
+    url: `${SITE_CONFIG.domain}${path}`,
+    educationalAlignment: {
+      "@type": "AlignmentObject",
+      alignmentType: "educationalSubject",
+      targetName: "Civil Services Examination",
+    },
+    hasPart: questions.map((q) => ({
+      "@type": "Question",
+      name: q.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: q.answerText,
+      },
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(quizLd) }}
+    />
+  );
+}

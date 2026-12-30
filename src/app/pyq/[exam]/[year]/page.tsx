@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
-import { SeoJsonLd } from "@/components/SeoJsonLd";
+import { SeoJsonLd, PyqQuestionsJsonLd } from "@/components/SeoJsonLd";
 import { ToolGuideSection } from "@/components/ToolGuideSection";
 import { PyqBankClient } from "@/components/PyqBankClient";
 import { EXAMS, PYQ_QUESTIONS, OFFICIAL_PAPER_PDFS, type ExamId } from "@/data/pyqData";
@@ -65,6 +65,8 @@ export default async function ExamYearPyqPage({ params }: Props) {
   const yearNum = Number(year);
   if (!meta || !Number.isFinite(yearNum)) notFound();
 
+  const yearQs = PYQ_QUESTIONS.filter((q) => q.examId === meta.id && q.year === yearNum);
+
   return (
     <div className="mx-auto max-w-5xl px-3 sm:px-4 py-3 sm:py-6 space-y-4 sm:space-y-6">
       <SeoJsonLd
@@ -78,6 +80,14 @@ export default async function ExamYearPyqPage({ params }: Props) {
           { name: meta.shortName, path: `/pyq/${meta.id}/` },
           { name: `${meta.shortName} ${yearNum}`, path: `/pyq/${meta.id}/${yearNum}/` },
         ]}
+      />
+      <PyqQuestionsJsonLd
+        paperName={`${meta.shortName} ${yearNum} Prelims Question Paper`}
+        path={`/pyq/${meta.id}/${yearNum}/`}
+        questions={yearQs.map((q) => ({
+          question: q.question,
+          answerText: `${q.options[q.answerIndex]} — ${q.explanation}`,
+        }))}
       />
       <PyqBankClient initialExam={meta.id} initialYear={yearNum} />
       <div className="no-print">

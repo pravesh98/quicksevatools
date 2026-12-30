@@ -20,13 +20,13 @@
   <url><loc>https://quicksevatool.com/reels-image-resizer/</loc><priority>0.9</priority></url>
   <url><loc>https://quicksevatool.com/linkedin-image-resizer/</loc><priority>0.9</priority></url>
   <url><loc>https://quicksevatool.com/youtube-thumbnail-resizer/</loc><priority>0.9</priority></url>
-  <url><loc>https://quicksevatool.com/pyq/</loc><priority>0.9</priority></url>
-  <url><loc>https://quicksevatool.com/pyq/upsc/</loc><priority>0.85</priority></url>
-  <url><loc>https://quicksevatool.com/pyq/uppcs/</loc><priority>0.85</priority></url>
-  <url><loc>https://quicksevatool.com/pyq/bpsc/</loc><priority>0.85</priority></url>
-  <url><loc>https://quicksevatool.com/pyq/hcs/</loc><priority>0.85</priority></url>
-  <url><loc>https://quicksevatool.com/pyq/wbcs/</loc><priority>0.85</priority></url>
-  <url><loc>https://quicksevatool.com/pyq/hpas/</loc><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/uppcs/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/bpsc/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/hcs/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/wbcs/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/hpas/</loc><priority>0.8</priority></url>
   <url><loc>https://quicksevatool.com/pyq/upsc/2024/</loc><priority>0.8</priority></url>
   <url><loc>https://quicksevatool.com/pyq/upsc/2023/</loc><priority>0.8</priority></url>
   <url><loc>https://quicksevatool.com/pyq/upsc/2022/</loc><priority>0.8</priority></url>
@@ -62,8 +62,67 @@
   <url><loc>https://quicksevatool.com/pyq/hcs/mains/2023/gs-1/</loc><priority>0.8</priority></url>
   <url><loc>https://quicksevatool.com/pyq/wbcs/mains/2023/gs-1/</loc><priority>0.8</priority></url>
   <url><loc>https://quicksevatool.com/pyq/hpas/mains/2023/gs-1/</loc><priority>0.8</priority></url>
-  <url><loc>https://quicksevatool.com/about/</loc><priority>0.5</priority></url>
+  <url><loc>https://quicksevatool.com/about/</loc><priority>0.4</priority></url>
   <url><loc>https://quicksevatool.com/privacy-policy/</loc><priority>0.4</priority></url>
   <url><loc>https://quicksevatool.com/terms/</loc><priority>0.4</priority></url>
-  <url><loc>https://quicksevatool.com/contact/</loc><priority>0.5</priority></url>
+  <url><loc>https://quicksevatool.com/contact/</loc><priority>0.4</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2026/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2026/gs-1/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2026/gs-2/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2026/gs-3/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2026/gs-4/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2026/essay/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/2026/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2025/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2025/gs-1/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2025/gs-2/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2025/gs-3/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2025/gs-4/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2025/essay/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/2025/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2024/essay/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2023/gs-3/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2023/gs-4/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2022/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2022/essay/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2021/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2021/essay/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2021/gs-1/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2021/gs-2/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2021/gs-3/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2021/gs-4/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2020/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2020/gs-1/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2020/gs-2/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2020/gs-3/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2020/gs-4/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2020/essay/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/2020/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2019/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2019/essay/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2019/gs-1/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2019/gs-2/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2019/gs-3/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2019/gs-4/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/2019/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2018/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2018/essay/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2018/gs-1/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2018/gs-2/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2018/gs-3/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2018/gs-4/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/2018/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2017/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2017/gs-1/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2017/gs-2/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2017/gs-3/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2017/gs-4/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2017/essay/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2016/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2016/essay/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2016/gs-1/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2016/gs-2/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2016/gs-3/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/mains/2016/gs-4/</loc><priority>0.8</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/2016/</loc><priority>0.8</priority></url>
 </urlset>
