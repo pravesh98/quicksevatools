@@ -16,6 +16,7 @@ import {
   EXAMS,
   PYQ_QUESTIONS,
   PYQ_TOPICS,
+  OFFICIAL_PAPER_PDFS,
   type ExamId,
   type PyqTopic,
 } from "@/data/pyqData";
@@ -50,6 +51,13 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
 
   const activeExamMeta =
     selectedExam === "all" ? null : EXAMS.find((e) => e.id === selectedExam) || null;
+
+  const officialPrelimsPdfs = useMemo(() => {
+    if (!isSinglePaperView || !activeExamMeta || typeof initialYear !== "number") return [];
+    return OFFICIAL_PAPER_PDFS.filter(
+      (p) => p.examId === activeExamMeta.id && p.stage === "prelims" && p.year === initialYear
+    );
+  }, [isSinglePaperView, activeExamMeta, initialYear]);
 
   const availableYears = useMemo(() => {
     const years = new Set<number>();
@@ -214,6 +222,36 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
             </div>
           </div>
         </div>
+
+        {isSinglePaperView && (
+          <div className="pt-3 border-t border-slate-100 space-y-2.5">
+            {officialPrelimsPdfs.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {officialPrelimsPdfs.map((pdf) => (
+                  <a
+                    key={pdf.url}
+                    href={pdf.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 text-xs font-bold text-teal-900 transition-colors"
+                  >
+                    <BookOpen className="w-3.5 h-3.5 text-teal-700 shrink-0" />
+                    <span>{pdf.label}</span>
+                    <ExternalLink className="w-3 h-3 opacity-70" />
+                  </a>
+                ))}
+              </div>
+            )}
+            <p className="text-[11px] text-slate-500">
+              Showing {filteredQuestions.length} interactive sample practice {filteredQuestions.length === 1 ? "question" : "questions"} below.{" "}
+              {officialPrelimsPdfs.length > 0
+                ? "Use the Official PDF buttons above for the complete 100-question booklet."
+                : activeExamMeta
+                ? `For the complete official question booklet, visit the ${activeExamMeta.shortName} archive link above.`
+                : ""}
+            </p>
+          </div>
+        )}
 
         {/* Exam Selector Tabs (hidden on single paper view) */}
         {!isSinglePaperView && (

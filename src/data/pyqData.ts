@@ -485,8 +485,84 @@ export interface MainsQuestion {
   approachHint: string;
 }
 
+export interface OfficialPaperPdf {
+  examId: ExamId;
+  stage: "prelims" | "mains";
+  year: number;
+  label: string;
+  url: string;
+}
+
+export const OFFICIAL_PAPER_PDFS: OfficialPaperPdf[] = [
+  // UPSC Prelims Official PDFs (upsc.gov.in)
+  {
+    examId: "upsc",
+    stage: "prelims",
+    year: 2024,
+    label: "UPSC Prelims 2024 GS Paper-I (Official PDF)",
+    url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-4-1.pdf",
+  },
+  {
+    examId: "upsc",
+    stage: "prelims",
+    year: 2024,
+    label: "UPSC Prelims 2024 CSAT Paper-II (Official PDF)",
+    url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-4-1.pdf",
+  },
+  {
+    examId: "upsc",
+    stage: "prelims",
+    year: 2025,
+    label: "UPSC Prelims 2025 GS Paper-I (Official PDF)",
+    url: "https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf",
+  },
+  {
+    examId: "upsc",
+    stage: "prelims",
+    year: 2025,
+    label: "UPSC Prelims 2025 CSAT Paper-II (Official PDF)",
+    url: "https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-II-26052025-1.pdf",
+  },
+  // UPSC Mains Official PDFs (upsc.gov.in)
+  {
+    examId: "upsc",
+    stage: "mains",
+    year: 2024,
+    label: "GS Paper-I (Official PDF)",
+    url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-3-1.pdf",
+  },
+  {
+    examId: "upsc",
+    stage: "mains",
+    year: 2024,
+    label: "GS Paper-II (Official PDF)",
+    url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-3-1.pdf",
+  },
+  {
+    examId: "upsc",
+    stage: "mains",
+    year: 2024,
+    label: "GS Paper-III (Official PDF)",
+    url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-1-1.pdf",
+  },
+  {
+    examId: "upsc",
+    stage: "mains",
+    year: 2024,
+    label: "GS Paper-IV Ethics (Official PDF)",
+    url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-1-1.pdf",
+  },
+  {
+    examId: "upsc",
+    stage: "mains",
+    year: 2024,
+    label: "Essay Paper (Official PDF)",
+    url: "https://www.upsc.gov.in/uploads/2026/07/essay-1-1.pdf",
+  },
+];
+
 export const MAINS_QUESTIONS: MainsQuestion[] = [
-  // ── UPSC CSE Mains ──────────────────────────────────────────────────────────
+  // ── UPSC CSE Mains 2024: GS-I (All 20 Questions) ────────────────────────────
   {
     id: "upsc-mains-2024-gs1-1",
     examId: "upsc",
@@ -498,10 +574,388 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     question:
       "Underline the changes in the field of society and economy from the Rig Vedic to the later Vedic period.",
     approachHint:
-      "Compare pastoral semi-nomadic Rig Vedic society with agrarian Later Vedic society: rise of rigid varna hierarchy, decline in women's status, iron (Shyama Ayas) use, emergence of territorial kingdoms (Janapadas), and regular taxation (Bali/Bhaga).",
+      "Compare pastoral semi-nomadic Rig Vedic society with agrarian Later Vedic society: rigid varna hierarchy, decline in women's status, iron (Shyama Ayas) use, territorial kingdoms (Janapadas), and regular taxation (Bali/Bhaga).",
   },
   {
+    id: "upsc-mains-2024-gs1-2",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "History & Culture",
+    question:
+      "Estimate the contribution of Pallavas of Kanchi for the development of art and literature of South India.",
+    approachHint:
+      "Highlight rock-cut cave temples (Mahendravarman), Mamallapuram rathas/Shore Temple (Narasimhavarman I/II), Dravidian style origins, and literary works (Mattavilasa Prahasana, Bharavi, Dandin, Alvars/Nayanars).",
+  },
+  {
+    id: "upsc-mains-2024-gs1-3",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "History & Culture",
+    question:
+      "What were the events that led to the Quit India Movement? Point out its results.",
+    approachHint:
+      "Cover failure of Cripps Mission, WWII inflation/shortages, Japanese advance in SE Asia, Wardha/Gowalia Tank resolutions ('Do or Die'); results: mass underground resistance, parallel governments (Satara, Ballia, Tamluk), and irreversibility of independence.",
+  },
+  {
+    id: "upsc-mains-2024-gs1-4",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography",
+    question:
+      "What is sea surface temperature rise? How does it affect the formation of tropical cyclones?",
+    approachHint:
+      "Explain >26.5°C SST threshold, latent heat flux fueling rapid intensification, poleward expansion of cyclone genesis, and rising Bay of Bengal/Arabian Sea severe cyclones.",
+  },
+  {
+    id: "upsc-mains-2024-gs1-5",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography & Society",
+    question:
+      "Why do large cities tend to attract more migrants than smaller towns? Discuss in the light of conditions in developing countries.",
+    approachHint:
+      "Discuss agglomeration economies, informal/service job absorption, higher wage differentials, educational/health infrastructure, social networks, and rural agrarian distress push factors.",
+  },
+  {
+    id: "upsc-mains-2024-gs1-6",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography",
+    question: "What is the phenomenon of 'cloudbursts'? Explain.",
+    approachHint:
+      "Define IMD threshold (>100 mm/hour over ~20-30 sq km), orographic lifting of moisture-laden monsoon air in steep Himalayan/Western Ghats valleys, cumulonimbus convection, and flash-flood impacts.",
+  },
+  {
+    id: "upsc-mains-2024-gs1-7",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society",
+    question:
+      "What is the concept of a 'demographic winter'? Is the world moving towards such a situation? Elaborate.",
+    approachHint:
+      "Define TFR falling below replacement level (2.1) with ageing populations; cite East Asia/Europe (Japan, South Korea, China) and southern Indian states vs Sub-Saharan Africa's remaining growth.",
+  },
+  {
+    id: "upsc-mains-2024-gs1-8",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society",
+    question:
+      "Distinguish between gender equality, gender equity and women's empowerment. Why is it important to take gender concerns into account in programme design and implementation?",
+    approachHint:
+      "Differentiate equal rights/opportunity (equality), fairness/compensatory support (equity), and agency/decision-making power (empowerment); connect to gender budgeting and effective welfare outcomes.",
+  },
+  {
+    id: "upsc-mains-2024-gs1-9",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society",
+    question:
+      "Intercaste marriages between castes which have socio-economic parity have increased, to some extent, but this is less true of interreligious marriages. Discuss.",
+    approachHint:
+      "Examine urbanization, higher education, workplace mixing, and class convergence enabling similar-status intercaste marriages vs stronger communal boundaries, family endogamy, and legal/social hurdles in interfaith unions.",
+  },
+  {
+    id: "upsc-mains-2024-gs1-10",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society",
+    question:
+      "In dealing with socio-economic issues of development, what kind of collaboration between government, NGOs and private sector would be most productive?",
+    approachHint:
+      "Outline tripartite synergy: state policy/funding/scale, NGO last-mile trust/social audit, private CSR/tech efficiency (e.g. Aspirational Districts, skill missions, primary healthcare).",
+  },
+  {
+    id: "upsc-mains-2024-gs1-11",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "History & Culture",
+    question:
+      "\"Though the great Cholas are no more, yet their name is still remembered with great pride because of their highest achievements in the domain of art and architecture.\" Comment.",
+    approachHint:
+      "Detail Dravidian vimana architecture (Brihadisvara at Thanjavur, Gangaikondacholapuram, Airavatesvara), lost-wax Chola bronzes (Nataraja), temple frescoes, and cultural patronage.",
+  },
+  {
+    id: "upsc-mains-2024-gs1-12",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "History & Culture",
+    question:
+      "How far is it correct to say that the First World War was fought essentially for the preservation of balance of power?",
+    approachHint:
+      "Analyze Triple Entente vs Triple Alliance, German Weltpolitik & naval race, Balkan nationalism, colonial rivalries, and whether balance-of-power alliances turned a regional crisis into global war.",
+  },
+  {
+    id: "upsc-mains-2024-gs1-13",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "History & Culture",
+    question:
+      "How far was the Industrial Revolution in England responsible for the decline of handicrafts and cottage industries in India?",
+    approachHint:
+      "Discuss cheap Lancashire machine-made textiles, one-way free trade tariffs, loss of royal court patronage, railway penetration, and forced ruralization of artisans.",
+  },
+  {
+    id: "upsc-mains-2024-gs1-14",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography",
+    question:
+      "The groundwater potential of the gangetic valley is on a serious decline. How may it affect the food security of India?",
+    approachHint:
+      "Link over-extraction for rice-wheat green revolution belt (Punjab-Haryana-UP-Bihar), subsidized power/MSP distortion, falling water tables, arsenic/salinity contamination, and yield risks for national PDS stocks.",
+  },
+  {
+    id: "upsc-mains-2024-gs1-15",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography",
+    question:
+      "What are aurora australis and aurora borealis? How are these triggered?",
+    approachHint:
+      "Explain solar wind charged particles (electrons/protons) deflected by Earth's magnetosphere toward polar cusps, exciting atmospheric oxygen (green/red) and nitrogen (violet/blue) in the thermosphere.",
+  },
+  {
+    id: "upsc-mains-2024-gs1-16",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography",
+    question:
+      "What is a twister? Why are the majority of twisters observed in areas around the Gulf of Mexico?",
+    approachHint:
+      "Define tornado (violently rotating column of air from supercell thunderstorms); explain Tornado Alley dynamics—warm moist Gulf of Mexico air colliding with cold dry Rocky/Canadian air and strong wind shear.",
+  },
+  {
+    id: "upsc-mains-2024-gs1-17",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society",
+    question:
+      "What is regional disparity? How does it differ from diversity? How serious is the issue of regional disparity in India?",
+    approachHint:
+      "Distinguish cultural/linguistic diversity (strength) from unequal socio-economic outcomes (per-capita income, HDI, infra gaps between coastal/southern vs eastern/central states).",
+  },
+  {
+    id: "upsc-mains-2024-gs1-18",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society",
+    question:
+      "Despite comprehensive policies for equity and social justice, underprivileged sections are not yet getting the full benefits of affirmative action envisaged by the Constitution. Comment.",
+    approachHint:
+      "Examine creamy-layer/intra-group disparities, quality gaps in foundational schooling, contractualization/informal sector outside reservation ambit, and social discrimination.",
+  },
+  {
+    id: "upsc-mains-2024-gs1-19",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society",
+    question:
+      "Globalization has increased urban migration by skilled, young, unmarried women from various classes. How has this trend impacted upon their personal freedom and relationship with family?",
+    approachHint:
+      "Analyze financial autonomy, delayed marriage, mobility, living independently vs safety concerns, care burdens, and renegotiated patriarchal expectations.",
+  },
+  {
+    id: "upsc-mains-2024-gs1-20",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society",
+    question:
+      "Critically analyse the proposition that there is a high correlation between India's cultural diversities and socio-economic marginalities.",
+    approachHint:
+      "Evaluate spatial overlap in tribal belts, linguistic minorities, and caste/gender intersections alongside counter-examples where diverse regions achieved high human development.",
+  },
+
+  // ── UPSC CSE Mains 2024: GS-II (All 20 Questions) ───────────────────────────
+  {
     id: "upsc-mains-2024-gs2-1",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity",
+    question:
+      "Examine the need for electoral reforms as suggested by various committees with particular reference to \"one nation – one election\" principle.",
+    approachHint:
+      "Cite Law Commission/Kovind Committee arguments (cost, MCC disruption, security deployment) vs federal/constitutional concerns (fixed terms, hung assemblies, regional voter conflation).",
+  },
+  {
+    id: "upsc-mains-2024-gs2-2",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity",
+    question:
+      "Explain and distinguish between Lok Adalats and Arbitration Tribunals. Whether they entertain civil as well as criminal cases?",
+    approachHint:
+      "Contrast Legal Services Authorities Act 1987 (conciliatory, no appeal, compoundable criminal + civil cases) with Arbitration & Conciliation Act 1996 (adjudicatory, commercial/civil contractual disputes, non-arbitrability of criminal offences).",
+  },
+  {
+    id: "upsc-mains-2024-gs2-3",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity",
+    question:
+      "\"The growth of cabinet system has practically resulted in the marginalisation of the parliamentary supremacy.\" Elucidate.",
+    approachHint:
+      "Discuss party whips/Anti-Defection Law, declining sitting days, ordinance/money-bill routes, guillotine of grants, and weakened committee scrutiny.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-4",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity",
+    question:
+      "\"The duty of the Comptroller and Auditor General is not merely to ensure the legality of expenditure but also its propriety.\" Comment.",
+    approachHint:
+      "Cover Articles 148–151, regularity/compliance audit vs propriety/performance audit (economy, efficiency, effectiveness, public interest) and PAC linkage.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-5",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Governance",
+    question:
+      "Analyse the role of local bodies in providing good governance at local level and bring out the pros and cons of merging the rural local bodies with the urban local bodies.",
+    approachHint:
+      "Discuss 73rd/74th Amendments, peri-urban rurban transitions, unified planning vs loss of rural representation/Gram Sabha autonomy.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-6",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Governance",
+    question:
+      "Public charitable trusts have the potential to make India's development more inclusive as they relate to certain vital public issues. Comment.",
+    approachHint:
+      "Highlight education, healthcare, livelihood philanthropy, last-mile innovation, and need for transparent governance under charity/CSR frameworks.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-7",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Social Justice",
+    question:
+      "Poverty and malnutrition create a vicious cycle, adversely affecting human capital formation. What steps can be taken to break the cycle?",
+    approachHint:
+      "Connect stunting/wasting/anemia to cognitive/wage losses; suggest Poshan 2.0, ICDS, PM-POSHAN, clean WASH, women's literacy, and livelihood diversification.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-8",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Governance",
+    question:
+      "The Doctrine of Democratic Governance makes it necessary that the public perception of the integrity and commitment of civil servants becomes absolutely positive. Discuss.",
+    approachHint:
+      "Emphasize citizen trust as administrative legitimacy, Citizen Charters, Mission Karmayogi, transparent digital delivery, and impartiality.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-9",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "International Relations",
+    question:
+      "'The West is fostering India as an alternative to reduce dependence on China's supply chain and as a strategic ally to counter China's political and economic dominance.' Explain this statement with examples.",
+    approachHint:
+      "Cite China+1 friend-shoring, iCET (India–US), Quad, semiconductor/defense co-production, IMEC, alongside India's strategic autonomy.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-10",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "International Relations",
+    question:
+      "Assess the significance of the Central Asian Republics (CARs) highlighting their increasing significance in regional and global geopolitics.",
+    approachHint:
+      "Cover energy/uranium/critical minerals, INSTC & Chabahar connectivity, India–Central Asia Summit, SCO, and balancing Russia-China influence.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-11",
     examId: "upsc",
     year: 2024,
     paper: "GS-II",
@@ -509,22 +963,167 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     wordLimit: 250,
     topic: "Indian Polity",
     question:
-      "Examine the role of the Finance Commission in maintaining fiscal federalism in India. How have recent Terms of Reference impacted Centre–State financial relations?",
+      "What are the aims and objects of recently passed and enforced, The Public Examination (Prevention of Unfair Means) Act, 2024? Whether University/State Education Board examinations, too, are covered under the Act?",
     approachHint:
-      "Cite Article 280, vertical and horizontal devolution criteria (income distance, population, forest/ecology, tax effort), GST compensation transitions, and debates around 15th/16th Finance Commission mandates.",
+      "Explain deterrence against paper leaks/organized exam fraud (UPSC, SSC, NEET, JEE, RRB); clarify it covers Central public examinations while serving as a model law for States (universities/state boards are not automatically covered unless notified/adopted by states).",
   },
+  {
+    id: "upsc-mains-2024-gs2-12",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity",
+    question:
+      "Discuss the role of the Governor of a State in the light of recent controversies surrounding the exercise of discretionary powers regarding the assent to bills passed by the State Legislature.",
+    approachHint:
+      "Cite Article 200, SC rulings (Punjab Governor case 2023—cannot sit indefinitely on bills), Sarkaria/Punchhi Commission recommendations.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-13",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Governance",
+    question:
+      "Do you think that the introduction of e-Courts has made justice more accessible, affordable, and transparent to the common man? Analyze with examples.",
+    approachHint:
+      "Discuss e-Courts Phase I-III, virtual hearings, NJDG, live-streaming, e-filing vs digital divide and rural bandwidth gaps.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-14",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity",
+    question:
+      "Regionalism and regional parties are often perceived as threats to national integration. Do you agree? Give arguments in support of your answer.",
+    approachHint:
+      "Balance constructive federalism (voice to linguistic/regional aspirations, coalition governance) against parochial/son-of-the-soil friction.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-15",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Social Justice",
+    question:
+      "Though India has enacted robust laws for the protection of women, deep-rooted patriarchal mindset remains a major hurdle in ensuring their safety and dignity. Discuss.",
+    approachHint:
+      "Mention BNS/BNSS, POSH Act, DV Act vs victim-blaming, under-reporting, low conviction rates, and need for gender-sensitization.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-16",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Governance",
+    question:
+      "Analyze the structural and functional bottlenecks in the implementation of the Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA). How can transparency and accountability be enhanced in the scheme?",
+    approachHint:
+      "Cover delayed wage payments, Aadhaar-ABPS/NMMS glitches, fake job cards, asset quality vs social audits, geo-tagging, and timely devolution.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-17",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Social Justice",
+    question:
+      "What are the key challenges in primary healthcare delivery in rural India? Discuss the role of Ayushman Bharat-Health and Wellness Centres (AB-HWCs) in addressing these challenges.",
+    approachHint:
+      "Detail doctor/nurse shortages, high OOPE, NCD burden vs Ayushman Arogya Mandirs' comprehensive primary care, tele-consultation (e-Sanjeevani), and free diagnostics.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-18",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Governance",
+    question:
+      "The growing clout of 'Think Tanks' in policy formulation has transformed the nature of governance in India. Examine their role and the concerns related to their transparency and accountability.",
+    approachHint:
+      "Discuss evidence-based inputs, domain expertise vs donor-driven agenda, lack of democratic mandate, and conflict-of-interest disclosures.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-19",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "International Relations",
+    question:
+      "'India's Neighbourhood First policy is tested by persistent geopolitical frictions.' Discuss this statement in the context of India's relations with its immediate neighbors.",
+    approachHint:
+      "Analyze Maldives, Bangladesh political transitions, Sri Lanka debt crisis, Nepal border/BRI dynamics, and India's HADR/LOC economic diplomacy.",
+  },
+  {
+    id: "upsc-mains-2024-gs2-20",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "International Relations",
+    question:
+      "Discuss the evolution of India's policy on the Indo-Pacific region. How does the Quad (Quadrilateral Security Dialogue) serve India's strategic and economic interests in the region?",
+    approachHint:
+      "Trace Look East → Act East → IPOI (SAGAR); examine Quad's maritime domain awareness (IPMDA), resilient supply chains, critical tech, and HADR.",
+  },
+
+  // ── UPSC CSE Mains 2024: GS-III & GS-IV Highlights ──────────────────────────
   {
     id: "upsc-mains-2024-gs3-1",
     examId: "upsc",
     year: 2024,
     paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Economy",
+    question:
+      "Examine the pattern and trend of public expenditure on social services in the post-reforms period in India. To what extent this has been in consonance with achieving the objective of inclusive growth?",
+    approachHint:
+      "Review health/education GDP share trends, FRBM constraints vs post-COVID social capex, and gaps in human capital outcomes.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-2",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Economy",
+    question:
+      "What are the causes of persistent high food inflation in India? Comment on the effectiveness of the monetary policy of the RBI to control this type of inflation.",
+    approachHint:
+      "Explain climate shocks, TOP volatility, supply-chain bottlenecks vs repo-rate limits on supply-side food inflation.",
+  },
+  {
+    id: "upsc-mains-2024-gs3-11",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-III",
     marks: 15,
     wordLimit: 250,
-    topic: "Economy & Agriculture",
+    topic: "Economy",
     question:
-      "What are the major challenges facing agricultural marketing in India? Discuss how e-NAM and Farmer Producer Organizations (FPOs) can improve price discovery.",
+      "Discuss the merits and demerits of the four 'Labour Codes' in the context of labour market reforms in India. What has been the progress so far in this regard?",
     approachHint:
-      "Cover APMC fragmentation, middlemen layers, lack of cold-chain/grading, interstate movement barriers, and how e-NAM assaying + FPO collectivization raise bargaining power.",
+      "Cover consolidation of 29 laws, formalization/social security for gig workers vs retrenchment thresholds and state rule-framing delays.",
   },
   {
     id: "upsc-mains-2024-gs4-1",
@@ -535,9 +1134,22 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     wordLimit: 150,
     topic: "Ethics & Integrity",
     question:
-      "\"Integrity without knowledge is weak and useless, but knowledge without integrity is dangerous and dreadful.\" Explain what this statement means in the context of public administration.",
+      "The application of Artificial Intelligence as a dependable source of input for administrative rational decision-making is a debatable issue. Critically examine the statement from the ethical point of view.",
     approachHint:
-      "Define integrity and administrative competence; illustrate with real-world governance examples where technical skill without ethical grounding leads to corruption or apathy, and vice versa.",
+      "Discuss algorithmic bias, black-box opacity, accountability vacuum, privacy vs efficiency, and human-in-the-loop ethical governance.",
+  },
+  {
+    id: "upsc-mains-2024-gs4-2",
+    examId: "upsc",
+    year: 2024,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Ethics & Integrity",
+    question:
+      "\"Ethics encompasses several key dimensions that are crucial in guiding individuals and organizations towards morally responsible behaviour.\" Explain the key dimensions of ethics that influence human actions. Discuss how these dimensions shape ethical decision-making in the professional context.",
+    approachHint:
+      "Cover meta-ethics, normative (virtue, deontology, utilitarianism), and applied/professional ethics in workplace integrity.",
   },
   {
     id: "upsc-mains-2023-gs1-1",

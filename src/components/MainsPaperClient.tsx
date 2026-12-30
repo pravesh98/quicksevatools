@@ -10,7 +10,7 @@ import {
   ExternalLink,
   Lightbulb,
 } from "lucide-react";
-import { EXAMS, MAINS_QUESTIONS, type ExamId } from "@/data/pyqData";
+import { EXAMS, MAINS_QUESTIONS, OFFICIAL_PAPER_PDFS, type ExamId } from "@/data/pyqData";
 import { trackEvent } from "@/lib/analytics";
 
 interface MainsPaperClientProps {
@@ -37,6 +37,14 @@ export function MainsPaperClient({ examId, year }: MainsPaperClientProps) {
 
   const questions = useMemo(
     () => MAINS_QUESTIONS.filter((q) => q.examId === examId && q.year === year),
+    [examId, year]
+  );
+
+  const officialPdfs = useMemo(
+    () =>
+      OFFICIAL_PAPER_PDFS.filter(
+        (p) => p.examId === examId && p.stage === "mains" && p.year === year
+      ),
     [examId, year]
   );
 
@@ -154,6 +162,29 @@ export function MainsPaperClient({ examId, year }: MainsPaperClientProps) {
             </div>
           </div>
         </div>
+
+        {officialPdfs.length > 0 && (
+          <div className="pt-3 border-t border-slate-100 space-y-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              Official Full Paper PDFs (UPSC.gov.in)
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {officialPdfs.map((pdf) => (
+                <a
+                  key={pdf.url}
+                  href={pdf.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-xs font-bold text-indigo-900 transition-colors"
+                >
+                  <FileText className="w-3.5 h-3.5 text-indigo-700 shrink-0" />
+                  <span>{pdf.label}</span>
+                  <ExternalLink className="w-3 h-3 opacity-70" />
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Print-Only Sheet Header */}
