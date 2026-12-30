@@ -143,29 +143,11 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
       </nav>
 
       {/* Header Banner */}
-      <div className="m-card p-5 sm:p-7 space-y-4 no-print">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="m-card p-4 sm:p-6 space-y-3.5 no-print">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-teal-800">
-              <BookOpen className="w-3.5 h-3.5" />
-              <span>Official Prelims PYQ Bank • Printable A4</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              {isSinglePaperView && activeExamMeta
-                ? `${activeExamMeta.shortName} ${initialYear} Prelims Question Paper`
-                : activeExamMeta
-                ? `${activeExamMeta.shortName} Topic-Wise PYQs`
-                : "UPSC & State PCS Topic-Wise PYQs"}
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
-              {isSinglePaperView && activeExamMeta
-                ? `Complete ${activeExamMeta.shortName} ${initialYear} Prelims paper with official answers, explanations, and full multi-page A4 PDF print.`
-                : activeExamMeta
-                ? activeExamMeta.description
-                : "Practice topic-wise Previous Year Questions for UPSC CSE, UPPCS, BPSC, Haryana PCS (HCS), WBCS, and HPAS — or save any filtered set as a clean A4 PDF."}
-            </p>
             {isSinglePaperView && activeExamMeta && (
-              <div className="pt-1 flex flex-wrap items-center gap-3 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <Link
                   href={`/pyq/${activeExamMeta.id}/`}
                   className="font-semibold text-slate-600 hover:text-slate-900"
@@ -178,78 +160,81 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-semibold text-teal-700 hover:underline"
                 >
-                  <span>Official {activeExamMeta.shortName} Papers Archive</span>
+                  <span>Official Portal</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
             )}
+            <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              {isSinglePaperView && activeExamMeta
+                ? `${activeExamMeta.shortName} ${initialYear} Prelims`
+                : activeExamMeta
+                ? `${activeExamMeta.shortName} Topic-Wise PYQs`
+                : "UPSC & State PCS Topic-Wise PYQs"}
+            </h1>
+            {!isSinglePaperView && (
+              <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
+                {activeExamMeta
+                  ? activeExamMeta.description
+                  : "Practice topic-wise Previous Year Questions for UPSC CSE, UPPCS, BPSC, Haryana PCS (HCS), WBCS, and HPAS — or save any filtered set as a clean A4 PDF."}
+              </p>
+            )}
           </div>
 
-          {/* Print Controls */}
-          <div className="flex flex-col sm:items-end gap-2 shrink-0 w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={handlePrint}
-              disabled={filteredQuestions.length === 0}
-              className="m-btn w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 disabled:opacity-50"
-            >
-              <Printer className="w-4 h-4" />
-              <span>Print / Save A4 PDF ({filteredQuestions.length})</span>
-            </button>
-            <div className="grid grid-cols-2 sm:inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-semibold w-full sm:w-auto">
+          {/* Print Controls (only shown when interactive questions exist) */}
+          {filteredQuestions.length > 0 && (
+            <div className="flex flex-col sm:items-end gap-2 shrink-0 w-full sm:w-auto">
               <button
                 type="button"
-                onClick={() => setPrintWithAnswers(false)}
-                className={`min-h-[36px] px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                  !printWithAnswers
-                    ? "bg-slate-900 text-white shadow-2xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
+                onClick={handlePrint}
+                className="m-btn w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center gap-2"
               >
-                Practice (Questions)
+                <Printer className="w-4 h-4" />
+                <span>Print / Save A4 PDF ({filteredQuestions.length})</span>
               </button>
-              <button
-                type="button"
-                onClick={() => setPrintWithAnswers(true)}
-                className={`min-h-[36px] px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                  printWithAnswers
-                    ? "bg-teal-700 text-white shadow-2xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                Revision (With Answers)
-              </button>
+              <div className="grid grid-cols-2 sm:inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-semibold w-full sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => setPrintWithAnswers(false)}
+                  className={`min-h-[34px] px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
+                    !printWithAnswers
+                      ? "bg-slate-900 text-white shadow-2xs"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  Practice
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPrintWithAnswers(true)}
+                  className={`min-h-[34px] px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
+                    printWithAnswers
+                      ? "bg-teal-700 text-white shadow-2xs"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  With Answers
+                </button>
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
-        {isSinglePaperView && (
-          <div className="pt-3 border-t border-slate-100 space-y-2.5">
-            {officialPrelimsPdfs.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {officialPrelimsPdfs.map((pdf) => (
-                  <a
-                    key={pdf.url}
-                    href={pdf.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 text-xs font-bold text-teal-900 transition-colors"
-                  >
-                    <BookOpen className="w-3.5 h-3.5 text-teal-700 shrink-0" />
-                    <span>{pdf.label}</span>
-                    <ExternalLink className="w-3 h-3 opacity-70" />
-                  </a>
-                ))}
-              </div>
-            )}
-            <p className="text-[11px] text-slate-500">
-              Showing {filteredQuestions.length} interactive sample practice {filteredQuestions.length === 1 ? "question" : "questions"} below.{" "}
-              {officialPrelimsPdfs.length > 0
-                ? "Use the Official PDF buttons above for the complete 100-question booklet."
-                : activeExamMeta
-                ? `For the complete official question booklet, visit the ${activeExamMeta.shortName} archive link above.`
-                : ""}
-            </p>
+        {isSinglePaperView && officialPrelimsPdfs.length > 0 && (
+          <div className="pt-2 border-t border-slate-100 flex flex-wrap gap-2">
+            {officialPrelimsPdfs.map((pdf) => (
+              <a
+                key={pdf.url}
+                href={pdf.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[42px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 text-xs sm:text-sm font-bold text-teal-900 transition-colors"
+              >
+                <BookOpen className="w-4 h-4 text-teal-700 shrink-0" />
+                <span>{pdf.label}</span>
+                <ExternalLink className="w-3.5 h-3.5 opacity-70 shrink-0" />
+              </a>
+            ))}
           </div>
         )}
 
@@ -398,18 +383,14 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
 
       {/* Questions List */}
       {filteredQuestions.length === 0 ? (
-        <div className="m-card p-6 sm:p-8 text-center space-y-2 no-print">
-          <p className="text-sm font-bold text-slate-900">
-            {isSinglePaperView && officialPrelimsPdfs.length > 0
-              ? `Official ${activeExamMeta?.shortName ?? ""} ${initialYear} Prelims PDFs Available Above`
-              : "No matching questions found"}
-          </p>
-          <p className="text-xs text-slate-500">
-            {isSinglePaperView && officialPrelimsPdfs.length > 0
-              ? "Click the Official GS Paper-I or CSAT Paper-II PDF buttons above to open or download the complete official question booklet."
-              : "Try clearing your keyword filter or switching to All Topics / All Years."}
-          </p>
-        </div>
+        !(isSinglePaperView && officialPrelimsPdfs.length > 0) ? (
+          <div className="m-card p-6 sm:p-8 text-center space-y-2 no-print">
+            <p className="text-sm font-bold text-slate-900">No matching questions found</p>
+            <p className="text-xs text-slate-500">
+              Try clearing your keyword filter or switching to All Topics / All Years.
+            </p>
+          </div>
+        ) : null
       ) : (
         <div className="space-y-4">
           {filteredQuestions.map((q, idx) => {
@@ -588,25 +569,26 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
         )}
       </div>
 
-      {/* Mobile Sticky Action Bar */}
-      <div className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2.5 flex items-center gap-2 no-print">
-        <button
-          type="button"
-          onClick={() => setPrintWithAnswers((v) => !v)}
-          className="flex-1 min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800"
-        >
-          {printWithAnswers ? "Mode: With Answers" : "Mode: Questions Only"}
-        </button>
-        <button
-          type="button"
-          onClick={handlePrint}
-          disabled={filteredQuestions.length === 0}
-          className="flex-1 min-h-[44px] px-3 rounded-xl bg-teal-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
-        >
-          <Printer className="w-4 h-4" />
-          <span>Save A4 PDF</span>
-        </button>
-      </div>
+      {/* Mobile Sticky Action Bar (only when questions exist) */}
+      {filteredQuestions.length > 0 && (
+        <div className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2.5 flex items-center gap-2 no-print">
+          <button
+            type="button"
+            onClick={() => setPrintWithAnswers((v) => !v)}
+            className="flex-1 min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800"
+          >
+            {printWithAnswers ? "Mode: With Answers" : "Mode: Questions Only"}
+          </button>
+          <button
+            type="button"
+            onClick={handlePrint}
+            className="flex-1 min-h-[44px] px-3 rounded-xl bg-teal-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"
+          >
+            <Printer className="w-4 h-4" />
+            <span>Save A4 PDF</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }

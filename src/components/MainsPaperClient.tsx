@@ -127,22 +127,10 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
       </nav>
 
       {/* Header Banner */}
-      <div className="m-card p-4 sm:p-7 space-y-4 no-print">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="m-card p-4 sm:p-6 space-y-3.5 no-print">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 border border-indigo-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-indigo-800">
-              <FileText className="w-3.5 h-3.5" />
-              <span>Official Mains Question Paper • Printable A4</span>
-            </div>
-            <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              {examMeta.shortName} {year} Mains {paper ? `${paper} ` : ""}Question Paper
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
-              {paper
-                ? `Complete ${examMeta.shortName} ${year} Mains ${paper} descriptive questions with marks, word limits, answer-writing approach hints, and full multi-page A4 PDF print.`
-                : `Complete ${examMeta.shortName} ${year} Mains descriptive questions with marks, word limits, answer-writing approach hints, and full multi-page A4 PDF print.`}
-            </p>
-            <div className="pt-1 flex flex-wrap items-center gap-3 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <Link
                 href={`/pyq/${examMeta.id}/`}
                 className="font-semibold text-slate-600 hover:text-slate-900"
@@ -155,69 +143,68 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 font-semibold text-teal-700 hover:underline"
               >
-                <span>Official {examMeta.shortName} Papers Archive</span>
+                <span>Official Portal</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
             </div>
+            <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              {examMeta.shortName} {year} Mains {paper || ""}
+            </h1>
           </div>
 
-          <div className="flex flex-col sm:items-end gap-2 shrink-0 w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={handlePrint}
-              disabled={questions.length === 0}
-              className="m-btn w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 disabled:opacity-50"
-            >
-              <Printer className="w-4 h-4" />
-              <span>Print / Save A4 PDF ({questions.length})</span>
-            </button>
-            <div className="grid grid-cols-2 sm:inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-semibold w-full sm:w-auto">
+          {questions.length > 0 && (
+            <div className="flex flex-col sm:items-end gap-2 shrink-0 w-full sm:w-auto">
               <button
                 type="button"
-                onClick={() => setPrintWithHints(false)}
-                className={`min-h-[36px] px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                  !printWithHints
-                    ? "bg-slate-900 text-white shadow-2xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
+                onClick={handlePrint}
+                className="m-btn w-full sm:w-auto min-h-[42px] inline-flex items-center justify-center gap-2"
               >
-                Practice (Questions)
+                <Printer className="w-4 h-4" />
+                <span>Print / Save A4 PDF ({questions.length})</span>
               </button>
-              <button
-                type="button"
-                onClick={() => setPrintWithHints(true)}
-                className={`min-h-[36px] px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                  printWithHints
-                    ? "bg-teal-700 text-white shadow-2xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                Revision (With Hints)
-              </button>
+              <div className="grid grid-cols-2 sm:inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-semibold w-full sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => setPrintWithHints(false)}
+                  className={`min-h-[34px] px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
+                    !printWithHints
+                      ? "bg-slate-900 text-white shadow-2xs"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  Practice
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPrintWithHints(true)}
+                  className={`min-h-[34px] px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${
+                    printWithHints
+                      ? "bg-teal-700 text-white shadow-2xs"
+                      : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  With Hints
+                </button>
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {officialPdfs.length > 0 && (
-          <div className="pt-3 border-t border-slate-100 space-y-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              Official Full Paper PDFs (UPSC.gov.in)
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {officialPdfs.map((pdf) => (
-                <a
-                  key={pdf.url}
-                  href={pdf.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-xs font-bold text-indigo-900 transition-colors"
-                >
-                  <FileText className="w-3.5 h-3.5 text-indigo-700 shrink-0" />
-                  <span>{pdf.label}</span>
-                  <ExternalLink className="w-3 h-3 opacity-70" />
-                </a>
-              ))}
-            </div>
+          <div className="pt-2 border-t border-slate-100 flex flex-wrap gap-2">
+            {officialPdfs.map((pdf) => (
+              <a
+                key={pdf.url}
+                href={pdf.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[42px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-xs sm:text-sm font-bold text-indigo-900 transition-colors"
+              >
+                <FileText className="w-4 h-4 text-indigo-700 shrink-0" />
+                <span>{pdf.label}</span>
+                <ExternalLink className="w-3.5 h-3.5 opacity-70 shrink-0" />
+              </a>
+            ))}
           </div>
         )}
       </div>
@@ -349,24 +336,26 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
         </div>
       </div>
 
-      {/* Mobile Sticky Action Bar */}
-      <div className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2.5 flex items-center gap-2 no-print">
-        <button
-          type="button"
-          onClick={() => setPrintWithHints((v) => !v)}
-          className="flex-1 min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800"
-        >
-          {printWithHints ? "Mode: With Hints" : "Mode: Questions Only"}
-        </button>
-        <button
-          type="button"
-          onClick={handlePrint}
-          className="flex-1 min-h-[44px] px-3 rounded-xl bg-teal-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"
-        >
-          <Printer className="w-4 h-4" />
-          <span>Save A4 PDF</span>
-        </button>
-      </div>
+      {/* Mobile Sticky Action Bar (only when questions exist) */}
+      {questions.length > 0 && (
+        <div className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2.5 flex items-center gap-2 no-print">
+          <button
+            type="button"
+            onClick={() => setPrintWithHints((v) => !v)}
+            className="flex-1 min-h-[44px] px-3 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-800"
+          >
+            {printWithHints ? "Mode: With Hints" : "Mode: Questions Only"}
+          </button>
+          <button
+            type="button"
+            onClick={handlePrint}
+            className="flex-1 min-h-[44px] px-3 rounded-xl bg-teal-700 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5"
+          >
+            <Printer className="w-4 h-4" />
+            <span>Save A4 PDF</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }
