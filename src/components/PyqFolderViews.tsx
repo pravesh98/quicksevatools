@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FolderOpen, ArrowRight, ExternalLink, Printer, PlayCircle, FileText } from "lucide-react";
+import { FolderOpen, ExternalLink, Printer, PlayCircle, FileText } from "lucide-react";
 import { EXAMS, PYQ_QUESTIONS, MAINS_QUESTIONS, mainsPaperToSlug, type ExamId } from "@/data/pyqData";
 
 export function PyqExamFoldersGrid() {
@@ -69,11 +69,6 @@ export function PyqExamFoldersGrid() {
                     </span>
                   ))}
                 </div>
-              </div>
-
-              <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-teal-700">
-                <span>Open {exam.shortName} Folder</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </div>
             </Link>
           );
