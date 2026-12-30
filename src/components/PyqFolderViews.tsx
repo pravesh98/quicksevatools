@@ -298,6 +298,7 @@ export function PyqExamFoldersGrid() {
 export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
   const [query, setQuery] = useState("");
   const [stageFilter, setStageFilter] = useState<"all" | "prelims" | "mains">("all");
+  const [prelimsPaperFilter, setPrelimsPaperFilter] = useState<"all" | "gs1" | "csat">("all");
   const [yearFilter, setYearFilter] = useState<number | "all">("all");
   const [mainsPaperFilter, setMainsPaperFilter] = useState<MainsPaperType | "all">("all");
   const exam = EXAMS.find((e) => e.id === examId);
@@ -335,6 +336,28 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
       : years.filter((yr) => {
           if (yearFilter !== "all" && yr !== yearFilter) return false;
           const yearQs = examQuestions.filter((q) => q.year === yr);
+          const yearPdfs = OFFICIAL_PAPER_PDFS.filter(
+            (p) => p.examId === exam.id && p.stage === "prelims" && p.year === yr
+          );
+          if (prelimsPaperFilter === "csat") {
+            const hasCsatPdf = yearPdfs.some(
+              (p) =>
+                p.label.toLowerCase().includes("paper - ii") ||
+                p.label.toLowerCase().includes("paper-ii") ||
+                p.label.toLowerCase().includes("csat")
+            );
+            const hasCsatQ = yearQs.some((q) => q.paper.toLowerCase().includes("csat"));
+            if (!hasCsatPdf && !hasCsatQ) return false;
+          }
+          if (prelimsPaperFilter === "gs1") {
+            const hasGs1Pdf = yearPdfs.some(
+              (p) =>
+                p.label.toLowerCase().includes("paper - i") &&
+                !p.label.toLowerCase().includes("paper - ii")
+            );
+            const hasGs1Q = yearQs.some((q) => !q.paper.toLowerCase().includes("csat"));
+            if (!hasGs1Pdf && !hasGs1Q) return false;
+          }
           const topics = Array.from(new Set(yearQs.map((q) => q.topic))).join(" ");
           const paperName = yearQs[0]?.paper || "Prelims GS Paper";
           return matchesSmartQuery(
@@ -408,7 +431,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
         </div>
 
         <div className="space-y-3 pt-1">
-          {/* 1-Click Stage & Year Segregation */}
+          {/* 1. Stage Filter: All Papers, Prelims, Mains */}
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
@@ -423,6 +446,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                 onClick={() => {
                   setStageFilter(tab.id);
                   if (tab.id === "prelims") setMainsPaperFilter("all");
+                  if (tab.id === "mains") setPrelimsPaperFilter("all");
                 }}
                 className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
                   stageFilter === tab.id
@@ -433,41 +457,45 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                 {tab.label}
               </button>
             ))}
-
-            <span className="hidden sm:inline text-slate-300">|</span>
-
-            <button
-              type="button"
-              onClick={() => setYearFilter("all")}
-              className={`min-h-[36px] px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                yearFilter === "all"
-                  ? "bg-teal-700 text-white border-teal-700"
-                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-              }`}
-            >
-              All Years
-            </button>
-            {allExamYears.map((yr) => (
-              <button
-                key={yr}
-                type="button"
-                onClick={() => setYearFilter(yr)}
-                className={`min-h-[36px] px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                  yearFilter === yr
-                    ? "bg-teal-700 text-white border-teal-700"
-                    : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-                }`}
-              >
-                {yr}
-              </button>
-            ))}
           </div>
 
-          {/* 1-Click Mains Paper Segregation (GS-I, GS-II, GS-III, GS-IV, Essay) */}
+          {/* 2. Prelims Paper Filter: GS Paper-I, CSAT (Paper-II) */}
+          {stageFilter !== "mains" && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
+                Prelims:
+              </span>
+              {(
+                [
+                  { id: "all", label: "All" },
+                  { id: "gs1", label: "GS Paper-I" },
+                  { id: "csat", label: "CSAT (Paper-II)" },
+                ] as const
+              ).map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setPrelimsPaperFilter(item.id);
+                    if (item.id !== "all" && stageFilter === "all") setStageFilter("prelims");
+                  }}
+                  className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                    prelimsPaperFilter === item.id
+                      ? "bg-teal-700 text-white border-teal-700"
+                      : "bg-white text-slate-600 border-slate-200 hover:bg-teal-50"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* 3. Mains Paper Filter: GS-I, GS-II, GS-III, GS-IV, Essay */}
           {stageFilter !== "prelims" && availableMainsPapers.length > 1 && (
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
-                Mains Paper:
+                Mains:
               </span>
               <button
                 type="button"
@@ -499,6 +527,38 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
               ))}
             </div>
           )}
+
+          {/* 4. Year Filter */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
+              Year:
+            </span>
+            <button
+              type="button"
+              onClick={() => setYearFilter("all")}
+              className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                yearFilter === "all"
+                  ? "bg-slate-900 text-white border-slate-900"
+                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+              }`}
+            >
+              All Years
+            </button>
+            {allExamYears.map((yr) => (
+              <button
+                key={yr}
+                type="button"
+                onClick={() => setYearFilter(yr)}
+                className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  yearFilter === yr
+                    ? "bg-slate-900 text-white border-slate-900"
+                    : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                }`}
+              >
+                {yr}
+              </button>
+            ))}
+          </div>
 
           <div className="relative max-w-xl">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -653,6 +713,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
             onClick={() => {
               setQuery("");
               setStageFilter("all");
+              setPrelimsPaperFilter("all");
               setYearFilter("all");
               setMainsPaperFilter("all");
             }}
