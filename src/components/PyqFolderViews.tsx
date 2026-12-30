@@ -54,6 +54,9 @@ export function PyqExamFoldersGrid() {
           const mainsYears = Array.from(
             new Set([...examMains.map((q) => q.year), ...pdfMainsYears])
           ).sort((a, b) => b - a);
+          const allYears = Array.from(new Set([...years, ...mainsYears])).sort((a, b) => b - a);
+          const latestYear = allYears[0];
+          const oldestYear = allYears[allYears.length - 1];
           return (
             <Link
               key={exam.id}
@@ -82,8 +85,19 @@ export function PyqExamFoldersGrid() {
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">{exam.commission}</p>
                 </div>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {years.map((yr) => (
+                {latestYear && oldestYear && (
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-slate-600">
+                    <span>
+                      Latest: <strong className="text-slate-900">{latestYear}</strong>
+                    </span>
+                    <span className="text-slate-300">•</span>
+                    <span>
+                      Oldest: <strong className="text-slate-900">{oldestYear}</strong>
+                    </span>
+                  </div>
+                )}
+                <div className="flex flex-wrap gap-1.5 pt-0.5">
+                  {allYears.map((yr) => (
                     <span
                       key={yr}
                       className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200 text-slate-700"
