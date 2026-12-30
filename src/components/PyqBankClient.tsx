@@ -66,6 +66,11 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
         years.add(q.year);
       }
     }
+    for (const pdf of OFFICIAL_PAPER_PDFS) {
+      if (pdf.stage === "prelims" && (selectedExam === "all" || pdf.examId === selectedExam)) {
+        years.add(pdf.year);
+      }
+    }
     return Array.from(years).sort((a, b) => b - a);
   }, [selectedExam]);
 
@@ -143,35 +148,29 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
       </nav>
 
       {/* Header Banner */}
-      <div className="m-card p-4 sm:p-6 space-y-3.5 no-print">
+      <div className="m-card p-3.5 sm:p-6 space-y-3 no-print">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-1.5">
-            {isSinglePaperView && activeExamMeta && (
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <Link
-                  href={`/pyq/${activeExamMeta.id}/`}
-                  className="font-semibold text-slate-600 hover:text-slate-900"
-                >
-                  ← All {activeExamMeta.shortName} Papers
-                </Link>
+          <div className="space-y-1 flex-1 min-w-0">
+            <div className="flex items-center justify-between gap-2">
+              <h1 className="text-lg sm:text-3xl font-extrabold text-slate-900 tracking-tight truncate">
+                {isSinglePaperView && activeExamMeta
+                  ? `${activeExamMeta.shortName} ${initialYear} Prelims`
+                  : activeExamMeta
+                  ? `${activeExamMeta.shortName} Topic-Wise PYQs`
+                  : "UPSC & State PCS Topic-Wise PYQs"}
+              </h1>
+              {isSinglePaperView && activeExamMeta && (
                 <a
                   href={activeExamMeta.officialPapersUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-teal-700 hover:underline"
+                  className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-white text-[11px] sm:text-xs font-semibold text-teal-700"
                 >
-                  <span>Official Portal</span>
+                  <span>Portal</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
-              </div>
-            )}
-            <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              {isSinglePaperView && activeExamMeta
-                ? `${activeExamMeta.shortName} ${initialYear} Prelims`
-                : activeExamMeta
-                ? `${activeExamMeta.shortName} Topic-Wise PYQs`
-                : "UPSC & State PCS Topic-Wise PYQs"}
-            </h1>
+              )}
+            </div>
             {!isSinglePaperView && (
               <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
                 {activeExamMeta
@@ -221,18 +220,18 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
         </div>
 
         {isSinglePaperView && officialPrelimsPdfs.length > 0 && (
-          <div className="pt-2 border-t border-slate-100 flex flex-wrap gap-2">
+          <div className="pt-2.5 border-t border-slate-100 grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
             {officialPrelimsPdfs.map((pdf) => (
               <a
                 key={pdf.url}
                 href={pdf.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[42px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 text-xs sm:text-sm font-bold text-teal-900 transition-colors"
+                className="min-h-[40px] inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-100 text-[11px] sm:text-sm font-bold text-teal-900 transition-colors"
               >
-                <BookOpen className="w-4 h-4 text-teal-700 shrink-0" />
-                <span>{pdf.label}</span>
-                <ExternalLink className="w-3.5 h-3.5 opacity-70 shrink-0" />
+                <BookOpen className="w-3.5 h-3.5 text-teal-700 shrink-0" />
+                <span className="truncate">{pdf.label}</span>
+                <ExternalLink className="w-3 h-3 opacity-70 shrink-0" />
               </a>
             ))}
           </div>
