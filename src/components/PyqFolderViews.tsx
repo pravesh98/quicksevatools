@@ -11,6 +11,7 @@ import {
   LAST_PYQ_SYNC_DATE,
   mainsPaperToSlug,
   type ExamId,
+  type MainsPaperType,
 } from "@/data/pyqData";
 
 function matchesSmartQuery(haystack: string, query: string): boolean {
@@ -296,6 +297,9 @@ export function PyqExamFoldersGrid() {
 
 export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
   const [query, setQuery] = useState("");
+  const [stageFilter, setStageFilter] = useState<"all" | "prelims" | "mains">("all");
+  const [yearFilter, setYearFilter] = useState<number | "all">("all");
+  const [mainsPaperFilter, setMainsPaperFilter] = useState<MainsPaperType | "all">("all");
   const exam = EXAMS.find((e) => e.id === examId);
   if (!exam) return null;
 
@@ -313,6 +317,59 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
   const mainsYears = Array.from(
     new Set([...examMains.map((q) => q.year), ...pdfMainsYears])
   ).sort((a, b) => b - a);
+
+  const allExamYears = Array.from(new Set([...years, ...mainsYears])).sort((a, b) => b - a);
+
+  const availableMainsPapers = Array.from(
+    new Set([
+      ...examMains.map((q) => q.paper),
+      ...OFFICIAL_PAPER_PDFS.filter(
+        (p) => p.examId === exam.id && p.stage === "mains" && p.paper
+      ).map((p) => p.paper!),
+    ])
+  );
+
+  const filteredPrelimsYears =
+    stageFilter === "mains"
+      ? []
+      : years.filter((yr) => {
+          if (yearFilter !== "all" && yr !== yearFilter) return false;
+          const yearQs = examQuestions.filter((q) => q.year === yr);
+          const topics = Array.from(new Set(yearQs.map((q) => q.topic))).join(" ");
+          const paperName = yearQs[0]?.paper || "Prelims GS Paper";
+          return matchesSmartQuery(
+            `${exam.shortName} ${yr} prelims ${paperName} ${topics}`,
+            query
+          );
+        });
+
+  const filteredMainsCards =
+    stageFilter === "prelims"
+      ? []
+      : mainsYears.flatMap((yr) => {
+          if (yearFilter !== "all" && yr !== yearFilter) return [];
+          const yearMains = examMains.filter((q) => q.year === yr);
+          const pdfPapers = OFFICIAL_PAPER_PDFS.filter(
+            (p) => p.examId === exam.id && p.stage === "mains" && p.year === yr && p.paper
+          ).map((p) => p.paper!);
+          const papers = Array.from(new Set([...yearMains.map((q) => q.paper), ...pdfPapers]));
+          return papers
+            .filter((paperName) => {
+              if (mainsPaperFilter !== "all" && paperName !== mainsPaperFilter) return false;
+              const paperQs = yearMains.filter((q) => q.paper === paperName);
+              const topics = Array.from(new Set(paperQs.map((q) => q.topic))).join(" ");
+              return matchesSmartQuery(
+                `${exam.shortName} ${yr} mains ${paperName} ${topics}`,
+                query
+              );
+            })
+            .map((paperName) => ({
+              yr,
+              paperName,
+              paperQs: yearMains.filter((q) => q.paper === paperName),
+              paperSlug: mainsPaperToSlug(paperName),
+            }));
+        });
 
   return (
     <div className="space-y-6">
@@ -350,46 +407,131 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
           </a>
         </div>
 
-        <div className="relative max-w-xl">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={`Search ${exam.shortName} papers by year, GS-1, GS-2, Essay, Prelims, or topic...`}
-            aria-label={`Search ${exam.shortName} papers`}
-            className="w-full min-h-[44px] pl-10 pr-10 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600"
-          />
-          {query && (
+        <div className="space-y-3 pt-1">
+          {/* 1-Click Stage & Year Segregation */}
+          <div className="flex flex-wrap items-center gap-2">
+            {(
+              [
+                { id: "all", label: "All Papers" },
+                { id: "prelims", label: `Prelims (${years.length})` },
+                { id: "mains", label: `Mains (${mainsYears.length} yrs)` },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => {
+                  setStageFilter(tab.id);
+                  if (tab.id === "prelims") setMainsPaperFilter("all");
+                }}
+                className={`min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
+                  stageFilter === tab.id
+                    ? "bg-slate-900 text-white border-slate-900"
+                    : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+
+            <span className="hidden sm:inline text-slate-300">|</span>
+
             <button
               type="button"
-              onClick={() => setQuery("")}
-              aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700"
+              onClick={() => setYearFilter("all")}
+              className={`min-h-[36px] px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                yearFilter === "all"
+                  ? "bg-teal-700 text-white border-teal-700"
+                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+              }`}
             >
-              <X className="w-4 h-4" />
+              All Years
             </button>
+            {allExamYears.map((yr) => (
+              <button
+                key={yr}
+                type="button"
+                onClick={() => setYearFilter(yr)}
+                className={`min-h-[36px] px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  yearFilter === yr
+                    ? "bg-teal-700 text-white border-teal-700"
+                    : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                }`}
+              >
+                {yr}
+              </button>
+            ))}
+          </div>
+
+          {/* 1-Click Mains Paper Segregation (GS-I, GS-II, GS-III, GS-IV, Essay) */}
+          {stageFilter !== "prelims" && availableMainsPapers.length > 1 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-1">
+                Mains Paper:
+              </span>
+              <button
+                type="button"
+                onClick={() => setMainsPaperFilter("all")}
+                className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  mainsPaperFilter === "all"
+                    ? "bg-indigo-700 text-white border-indigo-700"
+                    : "bg-white text-slate-600 border-slate-200 hover:bg-indigo-50"
+                }`}
+              >
+                All
+              </button>
+              {availableMainsPapers.map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => {
+                    setMainsPaperFilter(p);
+                    if (stageFilter === "all") setStageFilter("mains");
+                  }}
+                  className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                    mainsPaperFilter === p
+                      ? "bg-indigo-700 text-white border-indigo-700"
+                      : "bg-white text-slate-600 border-slate-200 hover:bg-indigo-50"
+                  }`}
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
           )}
+
+          <div className="relative max-w-xl">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={`Optional search inside ${exam.shortName} (e.g. Polity, Essay, 2026)...`}
+              aria-label={`Search ${exam.shortName} papers`}
+              className="w-full min-h-[42px] pl-10 pr-10 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
       {/* Prelims Question Papers */}
+      {filteredPrelimsYears.length > 0 && (
       <div className="space-y-3">
         <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-700">
-          Prelims Question Papers
+          Prelims Question Papers ({filteredPrelimsYears.length})
         </h2>
         <div className="grid gap-4 sm:grid-cols-2">
-          {years
-            .filter((yr) => {
-              const yearQs = examQuestions.filter((q) => q.year === yr);
-              const topics = Array.from(new Set(yearQs.map((q) => q.topic))).join(" ");
-              const paperName = yearQs[0]?.paper || "Prelims GS Paper";
-              return matchesSmartQuery(
-                `${exam.shortName} ${yr} prelims ${paperName} ${topics}`,
-                query
-              );
-            })
-            .map((yr) => {
+          {filteredPrelimsYears.map((yr) => {
             const yearQs = examQuestions.filter((q) => q.year === yr);
             const topics = Array.from(new Set(yearQs.map((q) => q.topic)));
             const paperName = yearQs[0]?.paper || "Prelims GS Paper";
@@ -444,80 +586,80 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
           })}
         </div>
       </div>
+      )}
 
       {/* Mains Question Papers (Separate Card per Paper: GS-I, GS-II, GS-III, GS-IV, Essay) */}
-      {mainsYears.length > 0 && (
+      {filteredMainsCards.length > 0 && (
         <div className="space-y-3 pt-2">
           <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-700">
-            Mains Question Papers (Separate Papers)
+            Mains Question Papers ({filteredMainsCards.length})
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
-            {mainsYears.flatMap((yr) => {
-              const yearMains = examMains.filter((q) => q.year === yr);
-              const pdfPapers = OFFICIAL_PAPER_PDFS.filter(
-                (p) => p.examId === exam.id && p.stage === "mains" && p.year === yr && p.paper
-              ).map((p) => p.paper!);
-              const papers = Array.from(new Set([...yearMains.map((q) => q.paper), ...pdfPapers]));
-              return papers
-                .filter((paperName) => {
-                  const paperQs = yearMains.filter((q) => q.paper === paperName);
-                  const topics = Array.from(new Set(paperQs.map((q) => q.topic))).join(" ");
-                  return matchesSmartQuery(
-                    `${exam.shortName} ${yr} mains ${paperName} ${topics}`,
-                    query
-                  );
-                })
-                .map((paperName) => {
-                const paperQs = yearMains.filter((q) => q.paper === paperName);
-                const paperSlug = mainsPaperToSlug(paperName);
-
-                return (
-                  <div
-                    key={`mains-${yr}-${paperSlug}`}
-                    className="group relative rounded-2xl border border-indigo-200/80 bg-white hover:border-indigo-400 hover:shadow-md p-4 sm:p-5 shadow-xs transition-all flex flex-col justify-between gap-4"
-                  >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="px-2.5 py-0.5 rounded-full bg-indigo-700 text-white text-xs font-bold">
-                          {exam.shortName} {yr} • {paperName}
-                        </span>
-                        <span className="text-xs font-semibold text-indigo-700">Mains</span>
-                      </div>
-                      <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-indigo-700 transition-colors">
-                        <Link
-                          href={`/pyq/${exam.id}/mains/${yr}/${paperSlug}/`}
-                          className="after:absolute after:inset-0 focus:outline-none"
-                        >
-                          {exam.shortName} {yr} Mains {paperName} Paper
-                        </Link>
-                      </h3>
-                      <p className="text-xs text-slate-500">
-                        {paperQs.length} {paperQs.length === 1 ? "Question" : "Questions"} • Printable A4 PDF &amp; Approach Hints
-                      </p>
-                    </div>
-
-                    <div className="relative z-10 grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
-                      <Link
-                        href={`/pyq/${exam.id}/mains/${yr}/${paperSlug}/?print=1`}
-                        rel="nofollow"
-                        className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold transition-colors"
-                      >
-                        <Printer className="w-4 h-4 text-teal-700 shrink-0" />
-                        <span>Download PDF</span>
-                      </Link>
-                      <Link
-                        href={`/pyq/${exam.id}/mains/${yr}/${paperSlug}/`}
-                        className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold transition-colors"
-                      >
-                        <FileText className="w-4 h-4 text-indigo-200 shrink-0" />
-                        <span>Open Paper</span>
-                      </Link>
-                    </div>
+            {filteredMainsCards.map(({ yr, paperName, paperQs, paperSlug }) => (
+              <div
+                key={`mains-${yr}-${paperSlug}`}
+                className="group relative rounded-2xl border border-indigo-200/80 bg-white hover:border-indigo-400 hover:shadow-md p-4 sm:p-5 shadow-xs transition-all flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full bg-indigo-700 text-white text-xs font-bold">
+                      {exam.shortName} {yr} • {paperName}
+                    </span>
+                    <span className="text-xs font-semibold text-indigo-700">Mains</span>
                   </div>
-                );
-              });
-            })}
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-indigo-700 transition-colors">
+                    <Link
+                      href={`/pyq/${exam.id}/mains/${yr}/${paperSlug}/`}
+                      className="after:absolute after:inset-0 focus:outline-none"
+                    >
+                      {exam.shortName} {yr} Mains {paperName} Paper
+                    </Link>
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    {paperQs.length > 0
+                      ? `${paperQs.length} ${paperQs.length === 1 ? "Question" : "Questions"} • Printable A4 PDF & Approach Hints`
+                      : `Official ${exam.shortName} ${yr} Mains ${paperName} PDF`}
+                  </p>
+                </div>
+
+                <div className="relative z-10 grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+                  <Link
+                    href={`/pyq/${exam.id}/mains/${yr}/${paperSlug}/?print=1`}
+                    rel="nofollow"
+                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold transition-colors"
+                  >
+                    <Printer className="w-4 h-4 text-teal-700 shrink-0" />
+                    <span>Download PDF</span>
+                  </Link>
+                  <Link
+                    href={`/pyq/${exam.id}/mains/${yr}/${paperSlug}/`}
+                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold transition-colors"
+                  >
+                    <FileText className="w-4 h-4 text-indigo-200 shrink-0" />
+                    <span>Open Paper</span>
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
+        </div>
+      )}
+
+      {filteredPrelimsYears.length === 0 && filteredMainsCards.length === 0 && (
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center space-y-2">
+          <p className="text-sm font-bold text-slate-900">No matching papers for this selection</p>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery("");
+              setStageFilter("all");
+              setYearFilter("all");
+              setMainsPaperFilter("all");
+            }}
+            className="text-xs font-bold text-teal-700 hover:underline"
+          >
+            Reset Filters
+          </button>
         </div>
       )}
     </div>
