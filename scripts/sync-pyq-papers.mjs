@@ -32,10 +32,16 @@ function mapMainsPaper(title) {
   return null;
 }
 
-function formatShortPdfLabel(isPrelims, title, paper) {
-  const lower = title.toLowerCase();
+function formatShortPdfLabel(isPrelims, title, paper, url = "") {
+  const lower = `${title} ${url}`.toLowerCase();
   if (isPrelims) {
-    if (lower.includes("paper - ii") || lower.includes("paper-ii") || lower.includes("csat")) {
+    if (
+      lower.includes("paper - ii") ||
+      lower.includes("paper-ii") ||
+      lower.includes("paper ii") ||
+      lower.includes("gs-ii") ||
+      lower.includes("csat")
+    ) {
       return "CSAT (Paper-II) PDF";
     }
     return "GS Paper-I PDF";
@@ -91,7 +97,7 @@ async function fetchUpscOfficialPdfs() {
             stage: isPrelims ? "prelims" : "mains",
             year,
             ...(paper ? { paper } : {}),
-            label: formatShortPdfLabel(isPrelims, title, paper),
+            label: formatShortPdfLabel(isPrelims, title, paper, url),
             url,
           });
         }
