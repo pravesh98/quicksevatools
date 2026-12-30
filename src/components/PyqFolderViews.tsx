@@ -141,7 +141,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
             return (
               <div
                 key={yr}
-                className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-4"
+                className="group relative rounded-2xl border border-slate-200 bg-white hover:border-teal-400 hover:shadow-md p-4 sm:p-5 shadow-xs transition-all flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
@@ -150,8 +150,13 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                     </span>
                     <span className="text-xs font-semibold text-slate-500">{paperName}</span>
                   </div>
-                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
-                    {exam.shortName} {yr} Prelims Question Paper
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-teal-700 transition-colors">
+                    <Link
+                      href={`/pyq/${exam.id}/${yr}/`}
+                      className="after:absolute after:inset-0 focus:outline-none"
+                    >
+                      {exam.shortName} {yr} Prelims Question Paper
+                    </Link>
                   </h3>
                   <p className="text-xs text-slate-500">
                     Topics: {topics.join(" • ")} ({yearQs.length} {yearQs.length === 1 ? "Question" : "Questions"})
@@ -159,7 +164,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                 </div>
 
                 {/* 2 Action Buttons: Download PDF & Practice Exam */}
-                <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+                <div className="relative z-10 grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
                   <Link
                     href={`/pyq/${exam.id}/${yr}/?print=1`}
                     rel="nofollow"
@@ -199,7 +204,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                 return (
                   <div
                     key={`mains-${yr}-${paperSlug}`}
-                    className="rounded-2xl border border-indigo-200/80 bg-white p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-4"
+                    className="group relative rounded-2xl border border-indigo-200/80 bg-white hover:border-indigo-400 hover:shadow-md p-4 sm:p-5 shadow-xs transition-all flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
@@ -208,15 +213,20 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                         </span>
                         <span className="text-xs font-semibold text-indigo-700">Mains</span>
                       </div>
-                      <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
-                        {exam.shortName} {yr} Mains {paperName} Paper
+                      <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-indigo-700 transition-colors">
+                        <Link
+                          href={`/pyq/${exam.id}/mains/${yr}/${paperSlug}/`}
+                          className="after:absolute after:inset-0 focus:outline-none"
+                        >
+                          {exam.shortName} {yr} Mains {paperName} Paper
+                        </Link>
                       </h3>
                       <p className="text-xs text-slate-500">
                         {paperQs.length} {paperQs.length === 1 ? "Question" : "Questions"} • Printable A4 PDF &amp; Approach Hints
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+                    <div className="relative z-10 grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
                       <Link
                         href={`/pyq/${exam.id}/mains/${yr}/${paperSlug}/?print=1`}
                         rel="nofollow"
