@@ -265,7 +265,7 @@ export function PyqExamFoldersGrid() {
                   <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">{exam.commission}</p>
                 </div>
                 {latestYear && oldestYear && (
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-slate-600">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-slate-600 pt-0.5">
                     <span>
                       Latest: <strong className="text-slate-900">{latestYear}</strong>
                     </span>
@@ -275,16 +275,6 @@ export function PyqExamFoldersGrid() {
                     </span>
                   </div>
                 )}
-                <div className="flex flex-wrap gap-1.5 pt-0.5">
-                  {allYears.map((yr) => (
-                    <span
-                      key={yr}
-                      className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-50 border border-slate-200 text-slate-700"
-                    >
-                      {yr}
-                    </span>
-                  ))}
-                </div>
               </div>
             </Link>
           );
