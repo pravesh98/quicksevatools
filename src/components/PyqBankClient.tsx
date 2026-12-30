@@ -46,6 +46,7 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
   const [printWithAnswers, setPrintWithAnswers] = useState(true);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
+  const [activePdfIdx, setActivePdfIdx] = useState(0);
 
   const isSinglePaperView = initialExam !== "all" && initialYear !== "all";
 
@@ -380,16 +381,55 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
         </p>
       </div>
 
-      {/* Questions List */}
+      {/* Questions List OR Embedded Full Official Paper */}
       {filteredQuestions.length === 0 ? (
-        !(isSinglePaperView && officialPrelimsPdfs.length > 0) ? (
+        isSinglePaperView && officialPrelimsPdfs.length > 0 ? (
+          <div className="m-card p-3 sm:p-4 space-y-3 no-print">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-1.5">
+                {officialPrelimsPdfs.map((pdf, idx) => (
+                  <button
+                    key={pdf.url}
+                    type="button"
+                    onClick={() => setActivePdfIdx(idx)}
+                    className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                      activePdfIdx === idx
+                        ? "bg-slate-900 text-white border-slate-900"
+                        : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                    }`}
+                  >
+                    {pdf.label}
+                  </button>
+                ))}
+              </div>
+              <a
+                href={officialPrelimsPdfs[activePdfIdx]?.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-semibold text-teal-700 hover:underline inline-flex items-center gap-1"
+              >
+                <span>Full Screen / Download</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+            <div className="w-full h-[75vh] min-h-[520px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+              <iframe
+                src={`https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(
+                  officialPrelimsPdfs[activePdfIdx]?.url || ""
+                )}`}
+                title={officialPrelimsPdfs[activePdfIdx]?.label || "Official Question Paper"}
+                className="w-full h-full border-0"
+              />
+            </div>
+          </div>
+        ) : (
           <div className="m-card p-6 sm:p-8 text-center space-y-2 no-print">
             <p className="text-sm font-bold text-slate-900">No matching questions found</p>
             <p className="text-xs text-slate-500">
               Try clearing your keyword filter or switching to All Topics / All Years.
             </p>
           </div>
-        ) : null
+        )
       ) : (
         <div className="space-y-4">
           {filteredQuestions.map((q, idx) => {
