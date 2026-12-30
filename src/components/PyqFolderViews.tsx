@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FolderOpen, ArrowRight, ExternalLink, Printer, PlayCircle, FileText } from "lucide-react";
-import { EXAMS, PYQ_QUESTIONS, MAINS_QUESTIONS, type ExamId } from "@/data/pyqData";
+import { EXAMS, PYQ_QUESTIONS, MAINS_QUESTIONS, mainsPaperToSlug, type ExamId } from "@/data/pyqData";
 
 export function PyqExamFoldersGrid() {
   return (
@@ -182,56 +182,60 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
         </div>
       </div>
 
-      {/* Mains Question Papers */}
+      {/* Mains Question Papers (Separate Card per Paper: GS-I, GS-II, GS-III, GS-IV, Essay) */}
       {mainsYears.length > 0 && (
         <div className="space-y-3 pt-2">
           <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-700">
-            Mains Question Papers (GS &amp; Essay)
+            Mains Question Papers (Separate Papers)
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
-            {mainsYears.map((yr) => {
+            {mainsYears.flatMap((yr) => {
               const yearMains = examMains.filter((q) => q.year === yr);
               const papers = Array.from(new Set(yearMains.map((q) => q.paper)));
+              return papers.map((paperName) => {
+                const paperQs = yearMains.filter((q) => q.paper === paperName);
+                const paperSlug = mainsPaperToSlug(paperName);
 
-              return (
-                <div
-                  key={`mains-${yr}`}
-                  className="rounded-2xl border border-indigo-200/80 bg-white p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-4"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full bg-indigo-700 text-white text-xs font-bold">
-                        {exam.shortName} {yr} Mains
-                      </span>
-                      <span className="text-xs font-semibold text-indigo-700">Descriptive</span>
+                return (
+                  <div
+                    key={`mains-${yr}-${paperSlug}`}
+                    className="rounded-2xl border border-indigo-200/80 bg-white p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-4"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="px-2.5 py-0.5 rounded-full bg-indigo-700 text-white text-xs font-bold">
+                          {exam.shortName} {yr} • {paperName}
+                        </span>
+                        <span className="text-xs font-semibold text-indigo-700">Mains</span>
+                      </div>
+                      <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
+                        {exam.shortName} {yr} Mains {paperName} Paper
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        {paperQs.length} {paperQs.length === 1 ? "Question" : "Questions"} • Printable A4 PDF &amp; Approach Hints
+                      </p>
                     </div>
-                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
-                      {exam.shortName} {yr} Mains Question Paper
-                    </h3>
-                    <p className="text-xs text-slate-500">
-                      Papers: {papers.join(" • ")} ({yearMains.length} {yearMains.length === 1 ? "Question" : "Questions"})
-                    </p>
-                  </div>
 
-                  <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
-                    <Link
-                      href={`/pyq/${exam.id}/mains/${yr}/?print=1`}
-                      rel="nofollow"
-                      className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold transition-colors"
-                    >
-                      <Printer className="w-4 h-4 text-teal-700 shrink-0" />
-                      <span>Download PDF</span>
-                    </Link>
-                    <Link
-                      href={`/pyq/${exam.id}/mains/${yr}/`}
-                      className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold transition-colors"
-                    >
-                      <FileText className="w-4 h-4 text-indigo-200 shrink-0" />
-                      <span>Open Paper</span>
-                    </Link>
+                    <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+                      <Link
+                        href={`/pyq/${exam.id}/mains/${yr}/${paperSlug}/?print=1`}
+                        rel="nofollow"
+                        className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold transition-colors"
+                      >
+                        <Printer className="w-4 h-4 text-teal-700 shrink-0" />
+                        <span>Download PDF</span>
+                      </Link>
+                      <Link
+                        href={`/pyq/${exam.id}/mains/${yr}/${paperSlug}/`}
+                        className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold transition-colors"
+                      >
+                        <FileText className="w-4 h-4 text-indigo-200 shrink-0" />
+                        <span>Open Paper</span>
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              );
+                );
+              });
             })}
           </div>
         </div>

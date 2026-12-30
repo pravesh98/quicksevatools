@@ -473,6 +473,23 @@ export const PYQ_QUESTIONS: PyqQuestion[] = [
 
 export type MainsPaperType = "GS-I" | "GS-II" | "GS-III" | "GS-IV" | "Essay";
 
+export const MAINS_PAPER_SLUGS: Record<MainsPaperType, string> = {
+  "GS-I": "gs-1",
+  "GS-II": "gs-2",
+  "GS-III": "gs-3",
+  "GS-IV": "gs-4",
+  Essay: "essay",
+};
+
+export function mainsPaperToSlug(paper: MainsPaperType): string {
+  return MAINS_PAPER_SLUGS[paper];
+}
+
+export function slugToMainsPaper(slug: string): MainsPaperType | null {
+  const entry = Object.entries(MAINS_PAPER_SLUGS).find(([, s]) => s === slug.toLowerCase());
+  return entry ? (entry[0] as MainsPaperType) : null;
+}
+
 export interface MainsQuestion {
   id: string;
   examId: ExamId;
@@ -489,6 +506,7 @@ export interface OfficialPaperPdf {
   examId: ExamId;
   stage: "prelims" | "mains";
   year: number;
+  paper?: MainsPaperType;
   label: string;
   url: string;
 }
@@ -528,6 +546,7 @@ export const OFFICIAL_PAPER_PDFS: OfficialPaperPdf[] = [
     examId: "upsc",
     stage: "mains",
     year: 2024,
+    paper: "GS-I",
     label: "GS Paper-I (Official PDF)",
     url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-3-1.pdf",
   },
@@ -535,6 +554,7 @@ export const OFFICIAL_PAPER_PDFS: OfficialPaperPdf[] = [
     examId: "upsc",
     stage: "mains",
     year: 2024,
+    paper: "GS-II",
     label: "GS Paper-II (Official PDF)",
     url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-3-1.pdf",
   },
@@ -542,6 +562,7 @@ export const OFFICIAL_PAPER_PDFS: OfficialPaperPdf[] = [
     examId: "upsc",
     stage: "mains",
     year: 2024,
+    paper: "GS-III",
     label: "GS Paper-III (Official PDF)",
     url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-1-1.pdf",
   },
@@ -549,6 +570,7 @@ export const OFFICIAL_PAPER_PDFS: OfficialPaperPdf[] = [
     examId: "upsc",
     stage: "mains",
     year: 2024,
+    paper: "GS-IV",
     label: "GS Paper-IV Ethics (Official PDF)",
     url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-1-1.pdf",
   },
@@ -556,6 +578,7 @@ export const OFFICIAL_PAPER_PDFS: OfficialPaperPdf[] = [
     examId: "upsc",
     stage: "mains",
     year: 2024,
+    paper: "Essay",
     label: "Essay Paper (Official PDF)",
     url: "https://www.upsc.gov.in/uploads/2026/07/essay-1-1.pdf",
   },

@@ -10,15 +10,23 @@ import {
   ExternalLink,
   Lightbulb,
 } from "lucide-react";
-import { EXAMS, MAINS_QUESTIONS, OFFICIAL_PAPER_PDFS, type ExamId } from "@/data/pyqData";
+import {
+  EXAMS,
+  MAINS_QUESTIONS,
+  OFFICIAL_PAPER_PDFS,
+  mainsPaperToSlug,
+  type ExamId,
+  type MainsPaperType,
+} from "@/data/pyqData";
 import { trackEvent } from "@/lib/analytics";
 
 interface MainsPaperClientProps {
   examId: ExamId;
   year: number;
+  paper?: MainsPaperType;
 }
 
-export function MainsPaperClient({ examId, year }: MainsPaperClientProps) {
+export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps) {
   const [printWithHints, setPrintWithHints] = useState(true);
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
 
@@ -36,17 +44,32 @@ export function MainsPaperClient({ examId, year }: MainsPaperClientProps) {
   const examMeta = EXAMS.find((e) => e.id === examId);
 
   const questions = useMemo(
-    () => MAINS_QUESTIONS.filter((q) => q.examId === examId && q.year === year),
-    [examId, year]
+    () =>
+      MAINS_QUESTIONS.filter(
+        (q) => q.examId === examId && q.year === year && (!paper || q.paper === paper)
+      ),
+    [examId, year, paper]
   );
 
   const officialPdfs = useMemo(
     () =>
       OFFICIAL_PAPER_PDFS.filter(
-        (p) => p.examId === examId && p.stage === "mains" && p.year === year
+        (p) =>
+          p.examId === examId &&
+          p.stage === "mains" &&
+          p.year === year &&
+          (!paper || !p.paper || p.paper === paper)
       ),
-    [examId, year]
+    [examId, year, paper]
   );
+
+  const siblingPapers = useMemo(() => {
+    const papers = new Set<MainsPaperType>();
+    for (const q of MAINS_QUESTIONS) {
+      if (q.examId === examId && q.year === year) papers.add(q.paper);
+    }
+    return Array.from(papers);
+  }, [examId, year]);
 
   const availableMainsYears = useMemo(() => {
     const yrs = new Set<number>();
@@ -90,7 +113,17 @@ export function MainsPaperClient({ examId, year }: MainsPaperClientProps) {
           {examMeta.shortName}
         </Link>
         <span>/</span>
-        <span className="font-bold text-slate-900">{year} Mains Paper</span>
+        {paper ? (
+          <>
+            <Link href={`/pyq/${examMeta.id}/mains/${year}/`} className="hover:text-teal-700 font-medium">
+              {year} Mains
+            </Link>
+            <span>/</span>
+            <span className="font-bold text-slate-900">{paper}</span>
+          </>
+        ) : (
+          <span className="font-bold text-slate-900">{year} Mains Paper</span>
+        )}
       </nav>
 
       {/* Header Banner */}
@@ -102,10 +135,12 @@ export function MainsPaperClient({ examId, year }: MainsPaperClientProps) {
               <span>Official Mains Question Paper • Printable A4</span>
             </div>
             <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              {examMeta.shortName} {year} Mains Question Paper
+              {examMeta.shortName} {year} Mains {paper ? `${paper} ` : ""}Question Paper
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
-              Complete {examMeta.shortName} {year} Mains descriptive questions with marks, word limits, answer-writing approach hints, and full multi-page A4 PDF print.
+              {paper
+                ? `Complete ${examMeta.shortName} ${year} Mains ${paper} descriptive questions with marks, word limits, answer-writing approach hints, and full multi-page A4 PDF print.`
+                : `Complete ${examMeta.shortName} ${year} Mains descriptive questions with marks, word limits, answer-writing approach hints, and full multi-page A4 PDF print.`}
             </p>
             <div className="pt-1 flex flex-wrap items-center gap-3 text-xs">
               <Link
@@ -191,7 +226,7 @@ export function MainsPaperClient({ examId, year }: MainsPaperClientProps) {
       <div className="hidden print:block border-b-2 border-slate-900 pb-3 mb-4">
         <div className="flex items-baseline justify-between">
           <h2 className="text-xl font-bold text-slate-900">
-            {examMeta.shortName} {year} Mains Question Paper
+            {examMeta.shortName} {year} Mains {paper ? `${paper} ` : ""}Question Paper
           </h2>
           <span className="text-xs font-semibold text-slate-600">
             QuickSevaTool.com/pyq
@@ -263,10 +298,32 @@ export function MainsPaperClient({ examId, year }: MainsPaperClientProps) {
       </div>
 
       {/* Bottom Exam Navigation */}
-      <div className="m-card p-4 sm:p-5 space-y-3 no-print">
+      <div className="m-card p-4 sm:p-5 space-y-4 no-print">
+        {siblingPapers.length > 1 && (
+          <div className="space-y-2.5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              {examMeta.shortName} {year} Mains Papers
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              {siblingPapers.map((p) => (
+                <Link
+                  key={p}
+                  href={`/pyq/${examMeta.id}/mains/${year}/${mainsPaperToSlug(p)}/`}
+                  className={`min-h-[38px] inline-flex items-center px-3.5 py-1.5 rounded-full border text-xs font-semibold transition-colors ${
+                    p === paper
+                      ? "bg-indigo-700 text-white border-indigo-700"
+                      : "border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/50 text-slate-700 hover:text-indigo-800"
+                  }`}
+                >
+                  {p}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-            More {examMeta.shortName} Mains Papers
+            More {examMeta.shortName} Mains Years
           </h3>
           <Link
             href={`/pyq/${examMeta.id}/`}
@@ -281,7 +338,7 @@ export function MainsPaperClient({ examId, year }: MainsPaperClientProps) {
               key={yr}
               href={`/pyq/${examMeta.id}/mains/${yr}/`}
               className={`min-h-[38px] inline-flex items-center px-3.5 py-1.5 rounded-full border text-xs font-semibold transition-colors ${
-                yr === year
+                yr === year && !paper
                   ? "bg-slate-900 text-white border-slate-900"
                   : "border-slate-200 bg-white hover:border-teal-300 hover:bg-teal-50/50 text-slate-700 hover:text-teal-800"
               }`}
