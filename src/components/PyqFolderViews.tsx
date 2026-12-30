@@ -439,15 +439,12 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
             ))}
           </div>
 
-          {/* 2. Prelims Paper Filter: GS Paper-I, CSAT (Paper-II) */}
-          {stageFilter !== "mains" && (
+          {/* 2. Contextual Paper Filter (only shown when Prelims or Mains tab is active) */}
+          {stageFilter === "prelims" && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="shrink-0 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-0.5">
-                Prelims:
-              </span>
               {(
                 [
-                  { id: "all", label: "All" },
+                  { id: "all", label: "All Prelims" },
                   { id: "gs1", label: "GS Paper-I" },
                   { id: "csat", label: "CSAT (Paper-II)" },
                 ] as const
@@ -455,14 +452,11 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => {
-                    setPrelimsPaperFilter(item.id);
-                    if (item.id !== "all" && stageFilter === "all") setStageFilter("prelims");
-                  }}
-                  className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
+                  onClick={() => setPrelimsPaperFilter(item.id)}
+                  className={`shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
                     prelimsPaperFilter === item.id
                       ? "bg-teal-700 text-white border-teal-700"
-                      : "bg-white text-slate-600 border-slate-200 hover:bg-teal-50"
+                      : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-teal-50"
                   }`}
                 >
                   {item.label}
@@ -471,19 +465,15 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
             </div>
           )}
 
-          {/* 3. Mains Paper Filter: GS-I, GS-II, GS-III, GS-IV, Essay */}
-          {stageFilter !== "prelims" && availableMainsPapers.length > 1 && (
+          {stageFilter === "mains" && availableMainsPapers.length > 1 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="shrink-0 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-0.5">
-                Mains:
-              </span>
               <button
                 type="button"
                 onClick={() => setMainsPaperFilter("all")}
-                className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
+                className={`shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
                   mainsPaperFilter === "all"
                     ? "bg-indigo-700 text-white border-indigo-700"
-                    : "bg-white text-slate-600 border-slate-200 hover:bg-indigo-50"
+                    : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-indigo-50"
                 }`}
               >
                 All
@@ -492,14 +482,11 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                 <button
                   key={p}
                   type="button"
-                  onClick={() => {
-                    setMainsPaperFilter(p);
-                    if (stageFilter === "all") setStageFilter("mains");
-                  }}
-                  className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
+                  onClick={() => setMainsPaperFilter(p)}
+                  className={`shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
                     mainsPaperFilter === p
                       ? "bg-indigo-700 text-white border-indigo-700"
-                      : "bg-white text-slate-600 border-slate-200 hover:bg-indigo-50"
+                      : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-indigo-50"
                   }`}
                 >
                   {p}
@@ -508,58 +495,42 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
             </div>
           )}
 
-          {/* 4. Year Filter */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="shrink-0 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-0.5">
-              Year:
-            </span>
-            <button
-              type="button"
-              onClick={() => setYearFilter("all")}
-              className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
-                yearFilter === "all"
-                  ? "bg-slate-900 text-white border-slate-900"
-                  : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-              }`}
+          {/* 3. Search + Year Dropdown (single clean row) */}
+          <div className="flex items-center gap-2 max-w-2xl">
+            <div className="relative flex-1 min-w-0">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={`Search ${exam.shortName} (Polity, 2026)...`}
+                aria-label={`Search ${exam.shortName} papers`}
+                className="w-full min-h-[40px] pl-9 pr-8 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+            <select
+              value={yearFilter === "all" ? "all" : String(yearFilter)}
+              onChange={(e) => setYearFilter(e.target.value === "all" ? "all" : Number(e.target.value))}
+              aria-label="Filter by year"
+              className="shrink-0 min-h-[40px] px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-semibold text-slate-700 focus:bg-white focus:outline-none focus:border-teal-600 cursor-pointer"
             >
-              All
-            </button>
-            {allExamYears.map((yr) => (
-              <button
-                key={yr}
-                type="button"
-                onClick={() => setYearFilter(yr)}
-                className={`shrink-0 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
-                  yearFilter === yr
-                    ? "bg-slate-900 text-white border-slate-900"
-                    : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
-                }`}
-              >
-                {yr}
-              </button>
-            ))}
-          </div>
-
-          <div className="relative max-w-xl">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={`Search ${exam.shortName} (e.g. Polity, Essay, 2026)...`}
-              aria-label={`Search ${exam.shortName} papers`}
-              className="w-full min-h-[40px] pl-9 pr-9 py-1.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600"
-            />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label="Clear search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
+              <option value="all">All Years</option>
+              {allExamYears.map((yr) => (
+                <option key={yr} value={String(yr)}>
+                  {yr}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
       </div>
