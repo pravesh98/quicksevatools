@@ -1,3 +1,5 @@
+import officialPapersData from "./officialPapers.json";
+
 export type ExamId = "upsc" | "uppcs" | "bpsc" | "hcs" | "wbcs" | "hpas";
 
 export type PyqTopic =
@@ -52,7 +54,7 @@ export const EXAMS: ExamMeta[] = [
     commission: "Union Public Service Commission",
     officialPortal: "https://www.upsc.gov.in",
     officialPapersUrl: "https://www.upsc.gov.in/examinations/previous-question-papers",
-    latestCycle: "Updated for 2024–25 Cycle",
+    latestCycle: "Updated for 2026 Cycle",
     description:
       "Topic-wise & year-wise UPSC Civil Services Prelims Previous Year Questions (Polity, History, Economy, Environment, Geography & Science) with official answer keys and printable A4 PDF view.",
   },
@@ -63,7 +65,7 @@ export const EXAMS: ExamMeta[] = [
     commission: "Uttar Pradesh Public Service Commission",
     officialPortal: "https://uppsc.up.nic.in",
     officialPapersUrl: "https://uppsc.up.nic.in",
-    latestCycle: "Updated for 2024–25 Cycle",
+    latestCycle: "Updated for 2026 Cycle (Dec 2026)",
     description:
       "Topic-wise & year-wise UPPCS Prelims Previous Year Questions covering GS subjects and Uttar Pradesh State Special, formatted for instant online practice and A4 PDF printing.",
   },
@@ -74,7 +76,7 @@ export const EXAMS: ExamMeta[] = [
     commission: "Bihar Public Service Commission",
     officialPortal: "https://bpsc.bihar.gov.in",
     officialPapersUrl: "https://bpsc.bihar.gov.in",
-    latestCycle: "Updated for 69th–70th CCE",
+    latestCycle: "Updated for 71st CCE (2025–26)",
     description:
       "Topic-wise & year-wise BPSC Prelims Previous Year Questions covering Modern History, Polity, Bihar Special, Geography, and General Science with printable A4 mode.",
   },
@@ -85,7 +87,7 @@ export const EXAMS: ExamMeta[] = [
     commission: "Haryana Public Service Commission",
     officialPortal: "https://hpsc.gov.in",
     officialPapersUrl: "https://hpsc.gov.in",
-    latestCycle: "Updated for Latest HCS Cycle",
+    latestCycle: "Updated for HCS 2026 Cycle",
     description:
       "Topic-wise & year-wise Haryana PCS (HCS) Prelims Previous Year Questions covering GS and Haryana Special with practice & revision print modes.",
   },
@@ -96,7 +98,7 @@ export const EXAMS: ExamMeta[] = [
     commission: "West Bengal Public Service Commission",
     officialPortal: "https://psc.wb.gov.in",
     officialPapersUrl: "https://psc.wb.gov.in/",
-    latestCycle: "Updated for Latest WBCS Cycle",
+    latestCycle: "Updated for WBCS 2025–26 Cycle",
     description:
       "Topic-wise & year-wise West Bengal PCS (WBCS) Prelims Previous Year Questions covering Indian National Movement, Polity, Geography, Economy, and West Bengal Special.",
   },
@@ -107,7 +109,7 @@ export const EXAMS: ExamMeta[] = [
     commission: "Himachal Pradesh Public Service Commission",
     officialPortal: "https://hppsc.hp.gov.in",
     officialPapersUrl: "https://hppsc.hp.gov.in/",
-    latestCycle: "Updated for Latest HPAS Cycle",
+    latestCycle: "Updated for HPAS 2026 (Dec 2026)",
     description:
       "Topic-wise & year-wise Himachal Pradesh PCS (HPAS) Prelims Previous Year Questions covering GS and Himachal Pradesh History, Geography & Economy.",
   },
@@ -511,80 +513,65 @@ export interface OfficialPaperPdf {
   url: string;
 }
 
-export const OFFICIAL_PAPER_PDFS: OfficialPaperPdf[] = [
-  // UPSC Prelims Official PDFs (upsc.gov.in)
-  {
-    examId: "upsc",
-    stage: "prelims",
-    year: 2024,
-    label: "UPSC Prelims 2024 GS Paper-I (Official PDF)",
-    url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-4-1.pdf",
-  },
-  {
-    examId: "upsc",
-    stage: "prelims",
-    year: 2024,
-    label: "UPSC Prelims 2024 CSAT Paper-II (Official PDF)",
-    url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-4-1.pdf",
-  },
-  {
-    examId: "upsc",
-    stage: "prelims",
-    year: 2025,
-    label: "UPSC Prelims 2025 GS Paper-I (Official PDF)",
-    url: "https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-I-26052025.pdf",
-  },
-  {
-    examId: "upsc",
-    stage: "prelims",
-    year: 2025,
-    label: "UPSC Prelims 2025 CSAT Paper-II (Official PDF)",
-    url: "https://www.upsc.gov.in/uploads/2026/07/QP-CSP-25-GENERAL-STUDIES-PAPER-II-26052025-1.pdf",
-  },
-  // UPSC Mains Official PDFs (upsc.gov.in)
-  {
-    examId: "upsc",
-    stage: "mains",
-    year: 2024,
-    paper: "GS-I",
-    label: "GS Paper-I (Official PDF)",
-    url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-i-3-1.pdf",
-  },
-  {
-    examId: "upsc",
-    stage: "mains",
-    year: 2024,
-    paper: "GS-II",
-    label: "GS Paper-II (Official PDF)",
-    url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-ii-3-1.pdf",
-  },
-  {
-    examId: "upsc",
-    stage: "mains",
-    year: 2024,
-    paper: "GS-III",
-    label: "GS Paper-III (Official PDF)",
-    url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iii-1-1.pdf",
-  },
-  {
-    examId: "upsc",
-    stage: "mains",
-    year: 2024,
-    paper: "GS-IV",
-    label: "GS Paper-IV Ethics (Official PDF)",
-    url: "https://www.upsc.gov.in/uploads/2026/07/general-studies-paper-iv-1-1.pdf",
-  },
-  {
-    examId: "upsc",
-    stage: "mains",
-    year: 2024,
-    paper: "Essay",
-    label: "Essay Paper (Official PDF)",
-    url: "https://www.upsc.gov.in/uploads/2026/07/essay-1-1.pdf",
-  },
-];
+export const LAST_PYQ_SYNC_DATE: string = officialPapersData.lastSyncedAt;
+
+export const OFFICIAL_PAPER_PDFS: OfficialPaperPdf[] =
+  officialPapersData.upscPdfs as OfficialPaperPdf[];
 
 export const MAINS_QUESTIONS: MainsQuestion[] = [
+  // ── UPSC CSE Mains 2026 & 2025 ──────────────────────────────────────────────
+  {
+    id: "upsc-mains-2026-gs1-1",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "History & Culture",
+    question:
+      "Discuss the importance of Ashokan inscriptions for reconstructing Mauryan history.",
+    approachHint:
+      "Cover Major & Minor Rock Edicts, Pillar Edicts, Dhamma policy, provincial administration (Tosali, Takshashila, Suvarnagiri), linguistic diversity (Prakrit/Brahmi, Kharosthi, Greek/Aramaic), and Kalinga war remorse.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-2",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "History & Culture",
+    question:
+      "Examine the impact of Macaulay's Minute (1835) on colonial administration and education in India.",
+    approachHint:
+      "Discuss Downward Filtration Theory, English as medium of instruction, creation of clerical/administrative class, marginalization of vernacular/oriental learning, and unintended rise of modern nationalist intelligentsia.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-1",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "History & Culture",
+    question:
+      "Highlight the main aspects of Akbar's religious syncretism.",
+    approachHint:
+      "Cover Sulh-i-Kul (universal peace), Ibadat Khana debates at Fatehpur Sikri, Mahzar Nama, abolition of Jizya & pilgrimage tax, Din-i-Ilahi, and Rajput matrimonial/administrative alliances.",
+  },
+  {
+    id: "upsc-mains-2025-gs1-2",
+    examId: "upsc",
+    year: 2025,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "History & Culture",
+    question:
+      "\"Chandella sculptors filled the art form with resilient vigour and breadth of life.\" Discuss with reference to Khajuraho temples.",
+    approachHint:
+      "Detail Nagara-style Panchayatana layout (Kandariya Mahadeva, Lakshmana), high-relief sandstone sculptures, celestial nayikas/surasundaris, and synthesis of spiritual and secular life.",
+  },
   // ── UPSC CSE Mains 2024: GS-I (All 20 Questions) ────────────────────────────
   {
     id: "upsc-mains-2024-gs1-1",

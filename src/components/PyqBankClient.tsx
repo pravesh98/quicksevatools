@@ -398,10 +398,16 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
 
       {/* Questions List */}
       {filteredQuestions.length === 0 ? (
-        <div className="m-card p-8 text-center space-y-2 no-print">
-          <p className="text-sm font-bold text-slate-900">No matching questions found</p>
+        <div className="m-card p-6 sm:p-8 text-center space-y-2 no-print">
+          <p className="text-sm font-bold text-slate-900">
+            {isSinglePaperView && officialPrelimsPdfs.length > 0
+              ? `Official ${activeExamMeta?.shortName ?? ""} ${initialYear} Prelims PDFs Available Above`
+              : "No matching questions found"}
+          </p>
           <p className="text-xs text-slate-500">
-            Try clearing your keyword filter or switching to All Topics / All Years.
+            {isSinglePaperView && officialPrelimsPdfs.length > 0
+              ? "Click the Official GS Paper-I or CSAT Paper-II PDF buttons above to open or download the complete official question booklet."
+              : "Try clearing your keyword filter or switching to All Topics / All Years."}
           </p>
         </div>
       ) : (

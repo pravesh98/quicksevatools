@@ -4,7 +4,7 @@ import { AdSlot } from "@/components/AdSlot";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { ToolGuideSection } from "@/components/ToolGuideSection";
 import { PyqBankClient } from "@/components/PyqBankClient";
-import { EXAMS, PYQ_QUESTIONS, type ExamId } from "@/data/pyqData";
+import { EXAMS, PYQ_QUESTIONS, OFFICIAL_PAPER_PDFS, type ExamId } from "@/data/pyqData";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 interface Props {
@@ -17,6 +17,13 @@ export async function generateStaticParams() {
     const key = `${q.examId}-${q.year}`;
     if (!pairs.has(key)) {
       pairs.set(key, { exam: q.examId, year: String(q.year) });
+    }
+  }
+  for (const pdf of OFFICIAL_PAPER_PDFS) {
+    if (pdf.stage !== "prelims") continue;
+    const key = `${pdf.examId}-${pdf.year}`;
+    if (!pairs.has(key)) {
+      pairs.set(key, { exam: pdf.examId, year: String(pdf.year) });
     }
   }
   return Array.from(pairs.values());

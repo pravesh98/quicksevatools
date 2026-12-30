@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { FolderOpen, ExternalLink, Printer, PlayCircle, FileText } from "lucide-react";
-import { EXAMS, PYQ_QUESTIONS, MAINS_QUESTIONS, mainsPaperToSlug, type ExamId } from "@/data/pyqData";
+import {
+  EXAMS,
+  PYQ_QUESTIONS,
+  MAINS_QUESTIONS,
+  OFFICIAL_PAPER_PDFS,
+  LAST_PYQ_SYNC_DATE,
+  mainsPaperToSlug,
+  type ExamId,
+} from "@/data/pyqData";
 
 export function PyqExamFoldersGrid() {
   return (
@@ -14,9 +22,14 @@ export function PyqExamFoldersGrid() {
       </nav>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-2">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-teal-800">
-          UPSC &amp; State PCS Prelims + Mains
-        </span>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-teal-800">
+            UPSC &amp; State PCS Prelims + Mains
+          </span>
+          <span className="text-[11px] font-semibold text-slate-500">
+            Auto-synced: {LAST_PYQ_SYNC_DATE}
+          </span>
+        </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
           Previous Year Question Papers (PYQs)
         </h1>
@@ -29,8 +42,18 @@ export function PyqExamFoldersGrid() {
         {EXAMS.map((exam) => {
           const examQuestions = PYQ_QUESTIONS.filter((q) => q.examId === exam.id);
           const examMains = MAINS_QUESTIONS.filter((q) => q.examId === exam.id);
-          const years = Array.from(new Set(examQuestions.map((q) => q.year))).sort((a, b) => b - a);
-          const mainsYears = Array.from(new Set(examMains.map((q) => q.year))).sort((a, b) => b - a);
+          const pdfPrelimsYears = OFFICIAL_PAPER_PDFS.filter(
+            (p) => p.examId === exam.id && p.stage === "prelims"
+          ).map((p) => p.year);
+          const pdfMainsYears = OFFICIAL_PAPER_PDFS.filter(
+            (p) => p.examId === exam.id && p.stage === "mains"
+          ).map((p) => p.year);
+          const years = Array.from(
+            new Set([...examQuestions.map((q) => q.year), ...pdfPrelimsYears])
+          ).sort((a, b) => b - a);
+          const mainsYears = Array.from(
+            new Set([...examMains.map((q) => q.year), ...pdfMainsYears])
+          ).sort((a, b) => b - a);
           return (
             <Link
               key={exam.id}
@@ -83,9 +106,19 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
   if (!exam) return null;
 
   const examQuestions = PYQ_QUESTIONS.filter((q) => q.examId === exam.id);
-  const years = Array.from(new Set(examQuestions.map((q) => q.year))).sort((a, b) => b - a);
+  const pdfPrelimsYears = OFFICIAL_PAPER_PDFS.filter(
+    (p) => p.examId === exam.id && p.stage === "prelims"
+  ).map((p) => p.year);
+  const years = Array.from(
+    new Set([...examQuestions.map((q) => q.year), ...pdfPrelimsYears])
+  ).sort((a, b) => b - a);
   const examMains = MAINS_QUESTIONS.filter((q) => q.examId === exam.id);
-  const mainsYears = Array.from(new Set(examMains.map((q) => q.year))).sort((a, b) => b - a);
+  const pdfMainsYears = OFFICIAL_PAPER_PDFS.filter(
+    (p) => p.examId === exam.id && p.stage === "mains"
+  ).map((p) => p.year);
+  const mainsYears = Array.from(
+    new Set([...examMains.map((q) => q.year), ...pdfMainsYears])
+  ).sort((a, b) => b - a);
 
   return (
     <div className="space-y-6">
@@ -154,7 +187,9 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                     </Link>
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Topics: {topics.join(" • ")} ({yearQs.length} {yearQs.length === 1 ? "Question" : "Questions"})
+                    {yearQs.length > 0
+                      ? `Topics: ${topics.join(" • ")} (${yearQs.length} ${yearQs.length === 1 ? "Question" : "Questions"})`
+                      : `Official ${exam.shortName} ${yr} Prelims PDF Booklet (GS-I & CSAT)`}
                   </p>
                 </div>
 
@@ -191,7 +226,10 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
           <div className="grid gap-4 sm:grid-cols-2">
             {mainsYears.flatMap((yr) => {
               const yearMains = examMains.filter((q) => q.year === yr);
-              const papers = Array.from(new Set(yearMains.map((q) => q.paper)));
+              const pdfPapers = OFFICIAL_PAPER_PDFS.filter(
+                (p) => p.examId === exam.id && p.stage === "mains" && p.year === yr && p.paper
+              ).map((p) => p.paper!);
+              const papers = Array.from(new Set([...yearMains.map((q) => q.paper), ...pdfPapers]));
               return papers.map((paperName) => {
                 const paperQs = yearMains.filter((q) => q.paper === paperName);
                 const paperSlug = mainsPaperToSlug(paperName);

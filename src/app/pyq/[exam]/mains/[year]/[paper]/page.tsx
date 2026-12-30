@@ -7,6 +7,7 @@ import { MainsPaperClient } from "@/components/MainsPaperClient";
 import {
   EXAMS,
   MAINS_QUESTIONS,
+  OFFICIAL_PAPER_PDFS,
   mainsPaperToSlug,
   slugToMainsPaper,
   type ExamId,
@@ -24,6 +25,14 @@ export async function generateStaticParams() {
     const key = `${q.examId}-${q.year}-${paperSlug}`;
     if (!pairs.has(key)) {
       pairs.set(key, { exam: q.examId, year: String(q.year), paper: paperSlug });
+    }
+  }
+  for (const pdf of OFFICIAL_PAPER_PDFS) {
+    if (pdf.stage !== "mains" || !pdf.paper) continue;
+    const paperSlug = mainsPaperToSlug(pdf.paper);
+    const key = `${pdf.examId}-${pdf.year}-${paperSlug}`;
+    if (!pairs.has(key)) {
+      pairs.set(key, { exam: pdf.examId, year: String(pdf.year), paper: paperSlug });
     }
   }
   return Array.from(pairs.values());
