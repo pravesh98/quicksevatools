@@ -313,6 +313,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
 
   const allExamYears = Array.from(new Set([...years, ...mainsYears])).sort((a, b) => b - a);
 
+  const MAINS_ORDER: MainsPaperType[] = ["GS-I", "GS-II", "GS-III", "GS-IV", "Essay"];
   const availableMainsPapers = Array.from(
     new Set([
       ...examMains.map((q) => q.paper),
@@ -320,7 +321,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
         (p) => p.examId === exam.id && p.stage === "mains" && p.paper
       ).map((p) => p.paper!),
     ])
-  );
+  ).sort((a, b) => MAINS_ORDER.indexOf(a) - MAINS_ORDER.indexOf(b));
 
   const filteredPrelimsYears =
     stageFilter === "mains"
@@ -440,7 +441,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
 
           {/* 2. Prelims Paper Filter: GS Paper-I, CSAT (Paper-II) */}
           {stageFilter !== "mains" && (
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
+            <div className="flex flex-wrap items-center gap-1.5">
               <span className="shrink-0 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-0.5">
                 Prelims:
               </span>
@@ -472,7 +473,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
 
           {/* 3. Mains Paper Filter: GS-I, GS-II, GS-III, GS-IV, Essay */}
           {stageFilter !== "prelims" && availableMainsPapers.length > 1 && (
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
+            <div className="flex flex-wrap items-center gap-1.5">
               <span className="shrink-0 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-0.5">
                 Mains:
               </span>
@@ -508,7 +509,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
           )}
 
           {/* 4. Year Filter */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="shrink-0 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 mr-0.5">
               Year:
             </span>
