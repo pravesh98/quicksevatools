@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { ExamPhotoTool } from "./ExamPhotoTool";
@@ -50,6 +51,24 @@ export default function ExamPhotoPage() {
       />
 
       <ExamPhotoTool />
+
+      <div className="rounded-2xl border border-teal-200 bg-teal-50/60 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="space-y-0.5">
+          <div className="text-xs sm:text-sm font-extrabold text-slate-900">
+            Preparing for UPSC or State PCS Exams?
+          </div>
+          <p className="text-xs text-slate-600">
+            Explore Prelims &amp; Mains PYQ folders for UPSC CSE, UPPCS, BPSC, Haryana PCS, WBCS &amp; HPAS.
+          </p>
+        </div>
+        <Link
+          href="/pyq/"
+          className="shrink-0 min-h-[40px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors"
+        >
+          <span>Browse PYQ Papers</span>
+          <span>→</span>
+        </Link>
+      </div>
 
       <AdSlot slotId={SITE_CONFIG.adSlots.examPhotoBottom} format="horizontal" />
 

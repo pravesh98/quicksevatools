@@ -90,13 +90,13 @@ export default function HomePage() {
       <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="space-y-2.5 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-teal-800">
-            <span>Exam PYQ Folders • Topic &amp; Year Wise</span>
+            <span>Prelims + Mains • Year-Wise Folders</span>
           </div>
           <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900">
-            UPSC &amp; State PCS Previous Year Papers (Printable A4)
+            UPSC &amp; State PCS Previous Year Papers (Practice &amp; A4 PDF)
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Browse topic-wise &amp; year-wise Prelims PYQs for UPSC CSE, UPPCS, BPSC, Haryana PCS, WBCS, and HPAS — with official commission links and one-click A4 Print / Save as PDF.
+            Open clean exam folders for UPSC CSE, UPPCS, BPSC, Haryana PCS, WBCS, and HPAS — practice Prelims &amp; Mains papers online, access official commission PDFs, or save printable A4 sheets.
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             {[
@@ -121,7 +121,7 @@ export default function HomePage() {
           href="/pyq/"
           className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition-colors shadow-xs"
         >
-          <span>Open PYQ Bank</span>
+          <span>Browse Exam Folders</span>
           <span>→</span>
         </Link>
       </section>

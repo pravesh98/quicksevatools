@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AdSlot } from "@/components/AdSlot";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { ToolGuideSection } from "@/components/ToolGuideSection";
@@ -21,6 +22,23 @@ export default function UpscPhotoPage() {
         path="/upsc-photo-resizer/"
       />
       <ExamPhotoTool initialPreset="upsc" />
+      <div className="rounded-2xl border border-teal-200 bg-teal-50/60 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="space-y-0.5">
+          <div className="text-xs sm:text-sm font-extrabold text-slate-900">
+            Preparing for UPSC Civil Services?
+          </div>
+          <p className="text-xs text-slate-600">
+            Browse UPSC CSE Prelims &amp; Mains previous year papers, official PDFs, and printable A4 sheets.
+          </p>
+        </div>
+        <Link
+          href="/pyq/upsc/"
+          className="shrink-0 min-h-[40px] inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-colors"
+        >
+          <span>Open UPSC PYQ Papers</span>
+          <span>→</span>
+        </Link>
+      </div>
       <AdSlot slotId={SITE_CONFIG.adSlots.examPhotoBottom} format="horizontal" />
       <ToolGuideSection
         title="UPSC Photo Upload Guidelines"
