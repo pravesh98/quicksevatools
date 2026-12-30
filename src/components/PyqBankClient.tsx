@@ -121,7 +121,7 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
           href="/pyq/"
           className={initialExam === "all" && initialYear === "all" ? "font-bold text-slate-900" : "hover:text-teal-700 font-medium"}
         >
-          PYQ Folders
+          PYQ Papers
         </Link>
         {activeExamMeta && (
           <>
@@ -511,7 +511,7 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
                 href={`/pyq/${activeExamMeta.id}/`}
                 className="text-xs font-semibold text-teal-700 hover:underline"
               >
-                View {activeExamMeta.shortName} Folder →
+                All {activeExamMeta.shortName} Papers →
               </Link>
             </div>
             <div className="flex flex-wrap gap-2">

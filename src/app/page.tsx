@@ -90,7 +90,7 @@ export default function HomePage() {
       <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="space-y-2.5 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-teal-800">
-            <span>Prelims + Mains • Year-Wise Folders</span>
+            <span>Prelims + Mains • Year-Wise Papers</span>
           </div>
           <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900">
             UPSC &amp; State PCS Previous Year Papers (Practice &amp; A4 PDF)
@@ -121,7 +121,7 @@ export default function HomePage() {
           href="/pyq/"
           className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition-colors shadow-xs"
         >
-          <span>Browse Exam Folders</span>
+          <span>Browse PYQ Papers</span>
           <span>→</span>
         </Link>
       </section>

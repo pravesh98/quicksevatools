@@ -10,7 +10,7 @@ export function PyqExamFoldersGrid() {
           Home
         </Link>
         <span>/</span>
-        <span className="font-bold text-slate-900">PYQ Folders</span>
+        <span className="font-bold text-slate-900">PYQ Papers</span>
       </nav>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-2">
@@ -21,7 +21,7 @@ export function PyqExamFoldersGrid() {
           Previous Year Question Papers (PYQs)
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
-          Select an exam folder below to browse year-wise Prelims &amp; Mains papers, practice online, or download/print a clean A4 PDF.
+          Select an exam below to browse year-wise Prelims &amp; Mains papers, practice online, or download/print a clean A4 PDF.
         </p>
       </div>
 
@@ -95,7 +95,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
         </Link>
         <span>/</span>
         <Link href="/pyq/" className="hover:text-teal-700 font-medium">
-          PYQ Folders
+          PYQ Papers
         </Link>
         <span>/</span>
         <span className="font-bold text-slate-900">{exam.shortName}</span>

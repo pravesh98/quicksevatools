@@ -106,7 +106,7 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
         </Link>
         <span>/</span>
         <Link href="/pyq/" className="hover:text-teal-700 font-medium">
-          PYQ Folders
+          PYQ Papers
         </Link>
         <span>/</span>
         <Link href={`/pyq/${examMeta.id}/`} className="hover:text-teal-700 font-medium">
@@ -329,7 +329,7 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
             href={`/pyq/${examMeta.id}/`}
             className="text-xs font-semibold text-teal-700 hover:underline"
           >
-            View {examMeta.shortName} Folder →
+            All {examMeta.shortName} Papers →
           </Link>
         </div>
         <div className="flex flex-wrap gap-2">
