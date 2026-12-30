@@ -519,7 +519,7 @@ export const OFFICIAL_PAPER_PDFS: OfficialPaperPdf[] =
   officialPapersData.upscPdfs as OfficialPaperPdf[];
 
 export const MAINS_QUESTIONS: MainsQuestion[] = [
-  // ── UPSC CSE Mains 2026 & 2025 ──────────────────────────────────────────────
+  // ── UPSC CSE Mains 2026: GS-I (All 20 Questions) ────────────────────────────
   {
     id: "upsc-mains-2026-gs1-1",
     examId: "upsc",
@@ -529,7 +529,7 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     wordLimit: 150,
     topic: "History & Culture",
     question:
-      "Discuss the importance of Ashokan inscriptions for reconstructing Mauryan history.",
+      "Analyze the importance of Ashokan inscriptions for reconstructing Mauryan history.",
     approachHint:
       "Cover Major & Minor Rock Edicts, Pillar Edicts, Dhamma policy, provincial administration (Tosali, Takshashila, Suvarnagiri), linguistic diversity (Prakrit/Brahmi, Kharosthi, Greek/Aramaic), and Kalinga war remorse.",
   },
@@ -542,9 +542,243 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     wordLimit: 150,
     topic: "History & Culture",
     question:
-      "Examine the impact of Macaulay's Minute (1835) on colonial administration and education in India.",
+      "Discuss the impact of Macaulay's Minute on colonial administration and education in India.",
     approachHint:
       "Discuss Downward Filtration Theory, English as medium of instruction, creation of clerical/administrative class, marginalization of vernacular/oriental learning, and unintended rise of modern nationalist intelligentsia.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-3",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "History & Culture",
+    question:
+      "The significance of the Gandhian movements lay in the masses they mobilized. Elucidate.",
+    approachHint:
+      "Contrast pre-Gandhian elite politics with Champaran/Kheda/NCM/CDM/QIM participation of peasants, women, students, workers, and rural India.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-4",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography",
+    question:
+      "What is the Fujiwhara effect? Explain its impact on the movement and intensity of tropical cyclones.",
+    approachHint:
+      "Define binary interaction of two nearby cyclonic vortices orbiting a common center, causing erratic tracks, merging into a stronger storm, or weakening via shear.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-5",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography",
+    question:
+      "\"Tundra regions are ecologically fragile but economically important.\" Examine this statement critically.",
+    approachHint:
+      "Balance permafrost thaw, slow biodiversity recovery, and indigenous livelihoods against oil/gas, rare earths, and emerging Arctic shipping routes.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-6",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography",
+    question:
+      "Discuss the role of aeolian processes in desertification and land degradation.",
+    approachHint:
+      "Explain wind deflation, abrasion, sand-dune encroachment, topsoil loss in arid/semi-arid belts (Thar/Sahel), and shelterbelt mitigation.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-7",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geography",
+    question:
+      "\"Water resources are both an asset and a source of conflict in South Asia.\" Examine this statement giving examples.",
+    approachHint:
+      "Cite Indus Waters Treaty, Teesta/Ganga sharing, Brahmaputra upper-riparian dams, hydropower cooperation (Bhutan) vs transboundary water stress.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-8",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society",
+    question:
+      "Unity in diversity remains the defining feature of Indian society despite the challenges from communalism and regionalism. Comment.",
+    approachHint:
+      "Highlight constitutional federalism, syncretic culture, linguistic accommodation, economic interdependence vs identity politics and parochialism.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-9",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society",
+    question:
+      "How do you understand disability? Substantiate the need for inclusive policy framework in India in this regard.",
+    approachHint:
+      "Shift from medical to social/rights-based model (RPwD Act 2016, UNCRPD), Sugamya Bharat, assistive tech, education/employment barriers.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-10",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society",
+    question:
+      "Do you think digital technology promotes social empowerment? Explain with examples.",
+    approachHint:
+      "Cite JAM/DBT, UPI, e-Sanjeevani, Bhashini, SWAYAM, women SHG digital literacy alongside digital divide and algorithmic exclusion risks.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-11",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "History & Culture",
+    question:
+      "Vijayanagara architecture exemplifies the amalgamation of past traditions with contemporary practices. Elucidate with examples.",
+    approachHint:
+      "Show synthesis of Chola/Hoysala/Chalukya Dravidian forms with Deccani/Islamic arches & domes (Lotus Mahal, Vittala Temple musical pillars, Virupaksha gopurams, Hampi bazaars).",
+  },
+  {
+    id: "upsc-mains-2026-gs1-12",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "History & Culture",
+    question:
+      "Linguistic reorganization of Indian States was driven by popular pressure from below. Comment.",
+    approachHint:
+      "Trace Potti Sriramulu/Andhra agitation, Dhar & JVP reluctance, States Reorganisation Commission (Fazl Ali), Samyukta Maharashtra/Maha Gujarat, strengthening federalism.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-13",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "History & Economy",
+    question:
+      "The model of planned economy was adopted in India to address the regional imbalances left behind by colonial rule. Comment.",
+    approachHint:
+      "Discuss colonial port-enclave distortion, Mahalanobis/Five-Year Plans, PSU location in backward regions (Bhilai, Bokaro, Rourkela), Finance Commission transfers, and persistent gaps.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-14",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography",
+    question:
+      "Compare the Loo, Chinook and Foehn winds with respect to their regions of prevalence, their nature and climatic impacts.",
+    approachHint:
+      "Compare Loo (Indo-Gangetic plain, hot/dry summer advection, heatwaves) with Chinook (Rockies leeward, adiabatic warming 'snow-eater') and Foehn (Alps leeward, rapid snowmelt/avalanche/grape ripening).",
+  },
+  {
+    id: "upsc-mains-2026-gs1-15",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography & Agriculture",
+    question:
+      "Analyze the role of satellite-based technologies in achieving climate-smart agriculture and food security in India.",
+    approachHint:
+      "Cite ISRO RISAT/Resourcesat, FASAL crop forecasting, soil moisture/drought monitoring, precision irrigation, and PMFBY yield-loss assessment.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-16",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography",
+    question:
+      "\"The centre of global trade is gradually shifting from the Atlantic region to the Indo-Pacific region.\" Examine this statement.",
+    approachHint:
+      "Highlight East/South Asian manufacturing hubs, Malacca/Strait of Hormuz sea lanes, ASEAN/RCEP/IPEF, India's Sagarmala/IMEC, and supply-chain realignment.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-17",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Geography",
+    question:
+      "Analyze the major drivers of human-induced land-use changes in India and their geographical consequences.",
+    approachHint:
+      "Cover urbanization, agricultural expansion, mining/infrastructure, deforestation; impacts on urban heat islands, groundwater recharge, landslides, and biodiversity fragmentation.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-18",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society",
+    question:
+      "Is caste disappearing in urban India? Illustrate your answer with examples.",
+    approachHint:
+      "Contrast anonymity, secular workplaces, and inter-dining with persistent caste endogamy (matrimonials), housing segregation, gig/sanitation occupational clustering, and digital caste networks.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-19",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society",
+    question:
+      "Critically examine the challenges of demographic transition in contemporary India.",
+    approachHint:
+      "Analyze uneven regional TFR (ageing south/west vs youthful north/east), skilling/jobless growth risk, female LFPR gap, and geriatric healthcare/pension needs.",
+  },
+  {
+    id: "upsc-mains-2026-gs1-20",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society",
+    question:
+      "Evaluate the impact of globalization on Indian youths with reference to social, political, economic and cultural spheres.",
+    approachHint:
+      "Cover gig/startup economy & brain drain, digital political mobilization, nuclearization/delayed marriage, and glocalization vs cultural homogenization.",
   },
   {
     id: "upsc-mains-2025-gs1-1",
