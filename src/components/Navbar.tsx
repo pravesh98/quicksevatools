@@ -211,6 +211,11 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/pyq/" className="hover:text-purple-700 py-0.5 inline-block">
+                UPSC &amp; State PCS PYQ Papers
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -244,6 +249,13 @@ export function Footer() {
             { href: "/reels-image-resizer/", label: "Reels 9:16" },
             { href: "/linkedin-image-resizer/", label: "LinkedIn 4:5" },
             { href: "/youtube-thumbnail-resizer/", label: "YouTube Thumbnail" },
+            { href: "/pyq/", label: "PYQ Papers" },
+            { href: "/pyq/upsc/", label: "UPSC CSE PYQs" },
+            { href: "/pyq/uppcs/", label: "UPPCS PYQs" },
+            { href: "/pyq/bpsc/", label: "BPSC PYQs" },
+            { href: "/pyq/hcs/", label: "Haryana PCS PYQs" },
+            { href: "/pyq/wbcs/", label: "WBCS PYQs" },
+            { href: "/pyq/hpas/", label: "HPAS PYQs" },
           ].map((l) => (
             <Link key={l.href} href={l.href} className="hover:text-purple-700 py-0.5">
               {l.label}
