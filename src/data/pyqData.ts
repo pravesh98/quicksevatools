@@ -780,6 +780,625 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     approachHint:
       "Cover gig/startup economy & brain drain, digital political mobilization, nuclearization/delayed marriage, and glocalization vs cultural homogenization.",
   },
+  // ── UPSC CSE Mains 2026: GS-II (All 20 Questions) ───────────────────────────
+  {
+    id: "upsc-mains-2026-gs2-1",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity",
+    question:
+      "Right to privacy relating to self-identity is very dear to every human being and well protected under Article 21 of the Constitution. In this context, examine the effect of the amendment in 2026, to the Transgender Persons (Protection of Rights) Act, 2019.",
+    approachHint:
+      "Cite NALSA (2014) & Puttaswamy (2017) self-identification privacy jurisprudence, District Magistrate certificate hurdles under the 2019 Act, and how the 2026 amendment aligns identity certification, welfare, and non-discrimination.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-2",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity",
+    question:
+      "\"Women as a class neither belong to a minority group nor are they regarded as forming a backward class.\" In the light of this statement, discuss the evolution of women's reservation from local bodies to Parliament.",
+    approachHint:
+      "Trace 73rd/74th Amendments (Art 243D/243T 33% reservation) through repeated Women's Reservation Bills to the 106th Constitutional Amendment Act (Nari Shakti Vandan Adhiniyam, Art 330A/332A) and delimitation linkage.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-3",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity",
+    question:
+      "Examine whether the constitutional office of the Lok Sabha Speaker has become vulnerable to partisan politics under the current anti-defection regime. What institutional changes are required to ensure the neutrality of the Lok Sabha Speaker in managing a polarised House?",
+    approachHint:
+      "Cite Tenth Schedule adjudication powers, Kihoto Hollohan (1992), Keisham Meghachandra (2020), no-time-limit delays, and UK Speaker convention (resigning party whip, uncontested seat) or independent tribunal.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-4",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity",
+    question:
+      "Is the right to vote a fundamental right? Discuss the position of the Election Commission of India while undertaking the revision of electoral rolls. Can it also examine the question of citizenship of voters?",
+    approachHint:
+      "Distinguish statutory/constitutional right (Art 326, RPA 1951 Sec 62, PUCL/Anoop Baranwal nuances) from Fundamental Rights; explain ECI's Art 324 & RPA 1950 roll revision powers vs Citizenship Act/MHA/Foreigners Tribunal domain.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-5",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity",
+    question:
+      "Do constitutional bodies like the National Commission for Scheduled Castes (NCSC) and the National Commission for Scheduled Tribes (NCST) possess adequate enforcement powers to secure substantive social equality? Suggest measures to enhance their institutional effectiveness.",
+    approachHint:
+      "Explain Articles 338 & 338A (civil court powers for inquiry/summons, but recommendatory reports lacking binding punitive enforcement); suggest statutory follow-up timelines, dedicated prosecution cells, and parliamentary debate.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-6",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Social Justice",
+    question:
+      "Does India's tribal development policy reflect the aspirations for a socially grounded and equity-based governance? Justify your answer.",
+    approachHint:
+      "Evaluate Fifth/Sixth Schedules, PESA, FRA 2006, Van Dhan, PM-JANMAN, EMRS alongside implementation gaps in Gram Sabha consent, displacement, and forest rights.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-7",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Social Justice",
+    question:
+      "Malnutrition in India is not merely a public health concern; it is also a challenge of social equity, human development and effective welfare governance. Discuss.",
+    approachHint:
+      "Connect NFHS stunting/wasting/anemia disparities across caste/gender/region to WASH, NFSA/Poshan 2.0 convergence, and last-mile Anganwadi governance.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-8",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Governance",
+    question:
+      "Analyse the advantages and limitations of the generalist structure of the Indian Civil Services in contemporary governance.",
+    approachHint:
+      "Balance cross-sector coordination, crisis leadership, and federal integration against domain-skill deficits in AI/fintech/climate policy; cite Mission Karmayogi & lateral entry.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-9",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "International Relations",
+    question:
+      "\"IPMDA (Indo-Pacific Partnership for Maritime Domain Awareness) bridges the gap between India's SAGAR (Security and Growth for All in the Region) vision and the Quad's collective Indo-Pacific strategy.\" Make a critical assessment of the statement focusing on IPMDA.",
+    approachHint:
+      "Explain Quad's IPMDA (commercial satellite RF tracking of dark vessels, IUU fishing, HADR) linking IFC-IOR Gurugram with Pacific/SE Asian fusion centers while preserving non-military inclusivity.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-10",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "International Relations",
+    question:
+      "\"BRICS acts as a powerful counterweight in global governance, actively amplifying the voice and influence of the Global South.\" Explain the role of BRICS in projecting itself as an alternative to other groupings.",
+    approachHint:
+      "Discuss BRICS+ expansion, New Development Bank (NDB), local-currency settlement, WTO/IMF quota reform demands, and India's balancing role between Global South solidarity and Western ties.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-11",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity",
+    question:
+      "Discuss the position of the Governor in the federal polity of India. What is the nature of his power while giving assent to a bill passed by the State Legislature? Is he bound by the aid and advice of his Council of Ministers in all his functions?",
+    approachHint:
+      "Cover Articles 153–163 & 200–201, Shamsher Singh & Nabam Rebia rulings, Punjab/TN Governor assent cases ('as soon as possible'), and explicit vs situational discretionary powers.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-12",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity",
+    question:
+      "What is meant by judicial legislation? In this context, discuss the verdicts of the apex court allowing \"passive euthanasia\" and a \"living will\".",
+    approachHint:
+      "Define judicial gap-filling under Article 141/142; trace Aruna Shanbaug (2011) → Common Cause (2018) → 2023 simplification of Advance Medical Directives (living will) under Right to Die with Dignity (Art 21).",
+  },
+  {
+    id: "upsc-mains-2026-gs2-13",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity",
+    question:
+      "How far has the Indian federal framework been successful in accommodating regional and cultural diversities? Highlight the role of asymmetric federalism and suggest measures to make dispute resolution mechanisms more effective.",
+    approachHint:
+      "Cite Art 371A-J, Fifth/Sixth Schedules, linguistic states, GST Council vs Inter-State Council (Art 263) revitalization and river-water tribunal reforms.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-14",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Polity",
+    question:
+      "Examine how the separation of powers is practised in India compared to the rigid presidential model of the United States of America. In this context, compare the actual authority of the Indian Prime Minister with that of the President of the USA.",
+    approachHint:
+      "Contrast India's executive-legislature fusion (Art 75 collective responsibility, coalition constraints, judicial review) with US checks & balances (veto, Senate confirmation, fixed term).",
+  },
+  {
+    id: "upsc-mains-2026-gs2-15",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Governance",
+    question:
+      "To what extent do pressure groups, social movements and corporate lobbies deepen pluralistic democracy in India by representing excluded interests? Analyse whether the growing convergence of corporate wealth and political power poses a threat to the autonomy of formal democratic institutions.",
+    approachHint:
+      "Balance Mazdoor Kisan Shakti Sangathan (RTI)/Narmada/farmer movements with opaque electoral funding, regulatory capture, and need for lobbying/campaign-finance transparency.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-16",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Governance",
+    question:
+      "\"Transparency and accountability in governance are not about controlling corruption but about creating the trust of stakeholders in the policy process by following the Rule of Law and Participatory Governance.\" Comment.",
+    approachHint:
+      "Discuss proactive RTI Sec 4 disclosures, social audits, pre-legislative consultation, and institutional legitimacy beyond punitive vigilance.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-17",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Social Justice",
+    question:
+      "Can the constitutional mandate of rights-based welfare be effectively realised in the context of non-integrated governance and minimal public investment? Examine.",
+    approachHint:
+      "Analyze DPSP & statutory rights (RTE, NFSA, MGNREGA) constrained by siloed ministries, low health/education GDP share, and fragmented beneficiary registries.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-18",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Social Justice",
+    question:
+      "Should education be treated primarily as a welfare obligation of the state or as a strategic investment for building a globally competitive, knowledge-driven nation? Critically evaluate.",
+    approachHint:
+      "Synthesize Article 21A equity/social mobility with NEP 2020 R&D/skilling/semiconductor-AI talent competitiveness.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-19",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "International Relations",
+    question:
+      "\"India's global diaspora acts as a vibrant bridge, a crucial economic factor and a knowledge-network that translates cultural heritage into geo-political influence and strategic capability worldwide.\" Critically examine this statement.",
+    approachHint:
+      "Highlight world-leading remittances, tech/academic leadership, diaspora diplomacy (US/Gulf/UK), soft power vs host-country political sensitivities and brain-drain concerns.",
+  },
+  {
+    id: "upsc-mains-2026-gs2-20",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "International Relations",
+    question:
+      "\"China's Belt and Road Initiative (BRI) has transformed South Asia from a regional geo-space into a theater of major power competition.\" Analyse the strategic implications of the BRI on India's security and regional influence.",
+    approachHint:
+      "Examine CPEC (sovereignty over PoK), Hambantota/Gwadar dual-use ports, debt-trap diplomacy in Sri Lanka/Maldives/Nepal, and India's counter-strategy (SAGAR, IMEC, Chabahar, BIMSTEC).",
+  },
+  // ── UPSC CSE Mains 2026: GS-III (All 20 Questions) ──────────────────────────
+  {
+    id: "upsc-mains-2026-gs3-1",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Economy",
+    question:
+      "What do you mean by Digital Rupee? In this context, explain the working and progress of India's Central Bank Digital Currency (CBDC).",
+    approachHint:
+      "Define RBI e₹ (sovereign legal tender in retail e₹-R & wholesale e₹-W), two-tier bank distribution, offline/UPI interoperability pilots, and programmable subsidies.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-2",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Economy",
+    question:
+      "Examine the view that financial inclusion is an integral part of social and economic inclusion in a country like India. Also throw light on the usefulness of the RBI's Financial Inclusion Index.",
+    approachHint:
+      "Connect PMJDY/UPI/micro-credit to formalization & resilience; explain RBI FI-Index (0–100 across Access 35%, Usage 45%, Quality 20%).",
+  },
+  {
+    id: "upsc-mains-2026-gs3-3",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Agriculture",
+    question:
+      "Describe the various Technology Missions initiated in Indian agriculture and examine their role in food security.",
+    approachHint:
+      "Cover Oilseeds & Palm Oil (NMEO-OP), Pulses, Horticulture (MIDH), Cotton, Digital Agriculture Mission, and reducing import dependence & yield gaps.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-4",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Agriculture",
+    question:
+      "Explain the factors responsible for inefficiency of agri-produce marketing. How e-commerce helps to reduce inefficiency of agri-produce marketing? Explain.",
+    approachHint:
+      "Detail fragmented APMCs, multi-tier intermediaries, post-harvest losses vs e-NAM, ONDC, FPO B2B platforms enabling transparent price discovery.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-5",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Science & Tech",
+    question:
+      "Explain by giving two examples, how biotechnology has helped the Indian farmers in processing their perishable crops.",
+    approachHint:
+      "Cite enzymatic fruit-juice clarification/pectinase processing, fermentation/probiotic dairy value-addition, RNAi/delayed-ripening tomato shelf-life extension, or bio-preservation.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-6",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Science & Tech",
+    question:
+      "Distinguish between a Fast Breeder Reactor (FBR) and a thermal nuclear reactor. In the context of first indigenously developed prototype FBR at Kalpakkam, explain the term 'criticality'. What are its implications for clean energy future of our country?",
+    approachHint:
+      "Compare fast neutrons/no moderator/breeding >1 fissile fuel (PFBR Kalpakkam Stage-2) with thermal moderators; define self-sustaining chain reaction (criticality) and Thorium Stage-3 pathway.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-7",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment & Disaster Management",
+    question:
+      "Discuss how the contradiction between 'rapid infrastructure development' and 'disaster-risk reduction' in ecologically-sensitive areas of India can be managed, with suitable examples.",
+    approachHint:
+      "Balance Himalayan/Western Ghats highways & hydro projects with carrying-capacity studies, slope stabilization, Silkyara/Joshimath lessons, and strict EIA compliance.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-8",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment",
+    question:
+      "Discuss the aim and goals of Kunming-Montreal global biodiversity framework. Mention India's commitments and initiatives to achieve the goals and targets of this framework giving suitable examples.",
+    approachHint:
+      "Cite 30x30 target (2030), 4 goals/23 targets, NBSAP update, MISHTI mangroves, Amrit Dharohar wetlands, Project Tiger/Cheetah, and IBCA.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-9",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security",
+    question:
+      "Explain how fake news and disinformation pose threat to Internal Security.",
+    approachHint:
+      "Detail mob lynchings, communal riots, election manipulation, military/border psy-ops, deepfakes, and remedies via IT Rules, PIB Fact Check, and media literacy.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-10",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security",
+    question:
+      "Discuss the strategic and developmental significance of Ladakh. How do initiatives like the Border Area Development Programme (BADP) and debates surrounding the Sixth Schedule address local aspirations?",
+    approachHint:
+      "Cover LAC/Siachen tri-junction geostrategy, solar/geothermal potential, Vibrant Villages/BRO connectivity vs ecological fragility, land/job safeguards, and Sixth Schedule autonomy demands.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-11",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Economy & Energy",
+    question:
+      "Explain the key challenges for India's energy security. What measures do you suggest for ensuring energy security along with economic growth and sustainability?",
+    approachHint:
+      "Discuss >85% crude import dependence, critical mineral supply chains, DISCOM losses, intermittency vs 500 GW renewables, Green Hydrogen, battery storage, and nuclear/biofuels.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-12",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Economy",
+    question:
+      "How are startups in India promoting entrepreneurship, innovation and employment? Discuss the global and domestic challenges in their working and suggest suitable measures to overcome these challenges.",
+    approachHint:
+      "Cite Startup India, DPI/UPI ecosystem, tier-2/3 unicorns vs funding winter, angel-tax/regulatory friction, deep-tech R&D gaps, and SIDBI Fund of Funds.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-13",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Agriculture",
+    question:
+      "How has Indian agriculture been transformed from food scarcity to food surplus level? Explain the various measures taken for crop diversification to sustain this momentum.",
+    approachHint:
+      "Trace Green Revolution (HYV/MSP/irrigation) to 330+ MT output, then address water/soil stress via millets, pulses, oilseeds, horticulture, agroforestry, and MSP/market incentives.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-14",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Agriculture & Economy",
+    question:
+      "Analyze the structure of farm subsidies in India in the light of World Trade Organization (WTO) norms and agreements. What are the key domestic policy challenges India faces regarding agricultural support mechanisms?",
+    approachHint:
+      "Explain AoA Amber/Blue/Green Boxes, 10% de minimis breach on rice/wheat MSP, Bali Peace Clause, and domestic fertilizer/power distortion vs DBT income support.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-15",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Science & Security",
+    question:
+      "Discuss the strategic objectives and technological capabilities of the Mission Drishti (or equivalent contemporary earth observation/surveillance satellite missions) in bolstering India's national security and resource monitoring framework.",
+    approachHint:
+      "Cover high-resolution optical/SAR all-weather imaging, border & maritime domain awareness, disaster mapping, and private space-tech synergy under IN-SPACe.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-16",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Science & Tech",
+    question:
+      "What is Agentic AI? Discuss its transformative potential across various economic sectors along with the associated ethical and security challenges.",
+    approachHint:
+      "Define autonomous goal-directed AI agents planning/executing multi-step workflows; examine productivity in healthcare/finance/governance vs prompt-injection, accountability, and job-displacement risks.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-17",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Environment",
+    question:
+      "Solid waste management remains a critical urban challenge in India. Compare the distinct approaches adopted by cities like Indore and Delhi, and suggest a comprehensive framework for replication nationwide.",
+    approachHint:
+      "Contrast Indore's 100% source segregation, door-to-door collection, bio-CNG/zero-landfill model with Delhi's legacy dumpsites (Ghazipur/Bhalswa), and propose EPR, tipping-fee reforms, and citizen behavior change.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-18",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Disaster Management",
+    question:
+      "Community-based disaster management (CBDM) is vital for building resilience against extreme weather events. Examine its significance and the challenges in institutionalizing local participation in India.",
+    approachHint:
+      "Highlight Aapda Mitra volunteers, Panchayat disaster plans, Odisha cyclone early-warning success vs funding/training gaps and top-down bureaucracy.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-19",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security",
+    question:
+      "Discuss the socio-economic and political transformation of Jammu and Kashmir following the abrogation of Article 370. What challenges remain in its complete mainstreaming and security consolidation?",
+    approachHint:
+      "Cover DDC/Assembly elections, central welfare laws, tourism/infra investment vs hybrid militancy in Pir Panjal, drone threats, and youth employment.",
+  },
+  {
+    id: "upsc-mains-2026-gs3-20",
+    examId: "upsc",
+    year: 2026,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security",
+    question:
+      "Discuss counterfeit currency and money laundering as major sources of terror funding in India. State the actions being taken at the international level to check these menaces. Highlight the role of the Financial Action Task Force (FATF) and methods of compliance by its member states in preventing terror funding.",
+    approachHint:
+      "Link FICN, hawala, crypto/trade-based laundering to PMLA/UAPA/NIA; detail FATF 40 Recommendations, Grey/Black lists, mutual evaluations, and FIU-IND.",
+  },
+  // ── UPSC CSE Mains 2026: Essay (All 8 Topics) ───────────────────────────────
+  {
+    id: "upsc-mains-2026-essay-1",
+    examId: "upsc",
+    year: 2026,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Philosophy & Life",
+    question: "Oxymorons reflect the ironies of life.",
+    approachHint:
+      "Explore paradoxes—'deafening silence', 'cruel kindness', jobless growth, hyper-connected loneliness—and how contradictions reveal deeper human/societal truths.",
+  },
+  {
+    id: "upsc-mains-2026-essay-2",
+    examId: "upsc",
+    year: 2026,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Ethics & Mindset",
+    question: "A grateful mind is very beautiful.",
+    approachHint:
+      "Reflect on gratitude as moral humility, social cohesion, intergenerational debt to nature/society, and antidote to entitlement and burnout.",
+  },
+  {
+    id: "upsc-mains-2026-essay-3",
+    examId: "upsc",
+    year: 2026,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Transformation",
+    question: "A thorn is a changed bud.",
+    approachHint:
+      "Examine how adversity, deprivation, or rigid structures can harden potential into defensiveness—or, with nurturing conditions, transform resistance into growth.",
+  },
+  {
+    id: "upsc-mains-2026-essay-4",
+    examId: "upsc",
+    year: 2026,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Geopolitics & Society",
+    question: "When two elephants fight, it is the grass that gets trampled.",
+    approachHint:
+      "Analyze US-China/superpower rivalry hurting Global South supply chains, proxy wars harming civilians, and domestic polarization sidelining ordinary citizens.",
+  },
+  {
+    id: "upsc-mains-2026-essay-5",
+    examId: "upsc",
+    year: 2026,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Nature & Spirit",
+    question: "Nature is the symbol of the spirit.",
+    approachHint:
+      "Draw on Emerson/Tagore/Indian ecological philosophy—harmony with ecosystems mirroring inner clarity, and environmental crisis as a spiritual/ethical crisis.",
+  },
+  {
+    id: "upsc-mains-2026-essay-6",
+    examId: "upsc",
+    year: 2026,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Education & Inquiry",
+    question: "A well-educated mind will always have more questions than answers.",
+    approachHint:
+      "Contrast rote learning with Socratic inquiry, scientific temper, lifelong curiosity, and intellectual humility in an era of instant AI answers.",
+  },
+  {
+    id: "upsc-mains-2026-essay-7",
+    examId: "upsc",
+    year: 2026,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Ethics & Governance",
+    question: "Shelving hard decisions is the least ethical course.",
+    approachHint:
+      "Discuss moral courage vs bureaucratic/political procrastination in climate action, fiscal/welfare reforms, and crisis administration.",
+  },
+  {
+    id: "upsc-mains-2026-essay-8",
+    examId: "upsc",
+    year: 2026,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Leadership",
+    question: "A good leader is one who follows the followers.",
+    approachHint:
+      "Explore servant leadership, democratic listening, Gandhi's grassroots empathy, and feedback-driven governance vs authoritarianism.",
+  },
   {
     id: "upsc-mains-2025-gs1-1",
     examId: "upsc",
