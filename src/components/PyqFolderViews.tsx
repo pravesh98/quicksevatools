@@ -7,7 +7,6 @@ import {
   EXAMS,
   PYQ_QUESTIONS,
   MAINS_QUESTIONS,
-  OFFICIAL_PAPER_PDFS,
   LAST_PYQ_SYNC_DATE,
   mainsPaperToSlug,
   type ExamId,
@@ -52,12 +51,7 @@ export function PyqExamFoldersGrid() {
 
     for (const exam of EXAMS) {
       const examQs = PYQ_QUESTIONS.filter((q) => q.examId === exam.id);
-      const pdfPrelimsYears = OFFICIAL_PAPER_PDFS.filter(
-        (p) => p.examId === exam.id && p.stage === "prelims"
-      ).map((p) => p.year);
-      const prelimsYears = Array.from(
-        new Set([...examQs.map((q) => q.year), ...pdfPrelimsYears])
-      ).sort((a, b) => b - a);
+      const prelimsYears = Array.from(new Set(examQs.map((q) => q.year))).sort((a, b) => b - a);
 
       for (const yr of prelimsYears) {
         const yearQs = examQs.filter((q) => q.year === yr);
@@ -68,7 +62,7 @@ export function PyqExamFoldersGrid() {
           hits.push({
             key: `pre-${exam.id}-${yr}`,
             title,
-            subtitle: topics ? `Topics: ${topics}` : "Official Prelims PDF Booklet",
+            subtitle: `Topics: ${topics}`,
             badge: `${exam.shortName} ${yr}`,
             stage: "Prelims",
             href: `/pyq/${exam.id}/${yr}/`,
@@ -78,12 +72,8 @@ export function PyqExamFoldersGrid() {
       }
 
       const examMains = MAINS_QUESTIONS.filter((q) => q.examId === exam.id);
-      const pdfMains = OFFICIAL_PAPER_PDFS.filter(
-        (p) => p.examId === exam.id && p.stage === "mains" && p.paper
-      );
       const mainsPairs = new Map<string, { year: number; paper: (typeof examMains)[number]["paper"] }>();
       for (const q of examMains) mainsPairs.set(`${q.year}-${q.paper}`, { year: q.year, paper: q.paper });
-      for (const p of pdfMains) mainsPairs.set(`${p.year}-${p.paper!}`, { year: p.year, paper: p.paper! });
 
       for (const { year: yr, paper } of Array.from(mainsPairs.values()).sort((a, b) => b.year - a.year)) {
         const paperSlug = mainsPaperToSlug(paper);
@@ -233,18 +223,12 @@ export function PyqExamFoldersGrid() {
         {EXAMS.map((exam) => {
           const examQuestions = PYQ_QUESTIONS.filter((q) => q.examId === exam.id);
           const examMains = MAINS_QUESTIONS.filter((q) => q.examId === exam.id);
-          const pdfPrelimsYears = OFFICIAL_PAPER_PDFS.filter(
-            (p) => p.examId === exam.id && p.stage === "prelims"
-          ).map((p) => p.year);
-          const pdfMainsYears = OFFICIAL_PAPER_PDFS.filter(
-            (p) => p.examId === exam.id && p.stage === "mains"
-          ).map((p) => p.year);
-          const years = Array.from(
-            new Set([...examQuestions.map((q) => q.year), ...pdfPrelimsYears])
-          ).sort((a, b) => b - a);
-          const mainsYears = Array.from(
-            new Set([...examMains.map((q) => q.year), ...pdfMainsYears])
-          ).sort((a, b) => b - a);
+          const years = Array.from(new Set(examQuestions.map((q) => q.year))).sort(
+            (a, b) => b - a
+          );
+          const mainsYears = Array.from(new Set(examMains.map((q) => q.year))).sort(
+            (a, b) => b - a
+          );
           const allYears = Array.from(new Set([...years, ...mainsYears])).sort((a, b) => b - a);
           const latestYear = allYears[0];
           const oldestYear = allYears[allYears.length - 1];
@@ -311,31 +295,16 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
   if (!exam) return null;
 
   const examQuestions = PYQ_QUESTIONS.filter((q) => q.examId === exam.id);
-  const pdfPrelimsYears = OFFICIAL_PAPER_PDFS.filter(
-    (p) => p.examId === exam.id && p.stage === "prelims"
-  ).map((p) => p.year);
-  const years = Array.from(
-    new Set([...examQuestions.map((q) => q.year), ...pdfPrelimsYears])
-  ).sort((a, b) => b - a);
+  const years = Array.from(new Set(examQuestions.map((q) => q.year))).sort((a, b) => b - a);
   const examMains = MAINS_QUESTIONS.filter((q) => q.examId === exam.id);
-  const pdfMainsYears = OFFICIAL_PAPER_PDFS.filter(
-    (p) => p.examId === exam.id && p.stage === "mains"
-  ).map((p) => p.year);
-  const mainsYears = Array.from(
-    new Set([...examMains.map((q) => q.year), ...pdfMainsYears])
-  ).sort((a, b) => b - a);
+  const mainsYears = Array.from(new Set(examMains.map((q) => q.year))).sort((a, b) => b - a);
 
   const allExamYears = Array.from(new Set([...years, ...mainsYears])).sort((a, b) => b - a);
 
   const MAINS_ORDER: MainsPaperType[] = ["GS-I", "GS-II", "GS-III", "GS-IV", "GS-V", "GS-VI", "Essay"];
-  const availableMainsPapers = Array.from(
-    new Set([
-      ...examMains.map((q) => q.paper),
-      ...OFFICIAL_PAPER_PDFS.filter(
-        (p) => p.examId === exam.id && p.stage === "mains" && p.paper
-      ).map((p) => p.paper!),
-    ])
-  ).sort((a, b) => MAINS_ORDER.indexOf(a) - MAINS_ORDER.indexOf(b));
+  const availableMainsPapers = Array.from(new Set(examMains.map((q) => q.paper))).sort(
+    (a, b) => MAINS_ORDER.indexOf(a) - MAINS_ORDER.indexOf(b)
+  );
 
   const filteredPrelimsYears =
     stageFilter === "mains"
@@ -343,27 +312,14 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
       : years.filter((yr) => {
           if (yearFilter !== "all" && yr !== yearFilter) return false;
           const yearQs = examQuestions.filter((q) => q.year === yr);
-          const yearPdfs = OFFICIAL_PAPER_PDFS.filter(
-            (p) => p.examId === exam.id && p.stage === "prelims" && p.year === yr
-          );
+          if (yearQs.length === 0) return false;
           if (prelimsPaperFilter === "csat") {
-            const hasCsatPdf = yearPdfs.some(
-              (p) =>
-                p.label.toLowerCase().includes("paper - ii") ||
-                p.label.toLowerCase().includes("paper-ii") ||
-                p.label.toLowerCase().includes("csat")
-            );
             const hasCsatQ = yearQs.some((q) => q.paper.toLowerCase().includes("csat"));
-            if (!hasCsatPdf && !hasCsatQ) return false;
+            if (!hasCsatQ) return false;
           }
           if (prelimsPaperFilter === "gs1") {
-            const hasGs1Pdf = yearPdfs.some(
-              (p) =>
-                p.label.toLowerCase().includes("paper - i") &&
-                !p.label.toLowerCase().includes("paper - ii")
-            );
             const hasGs1Q = yearQs.some((q) => !q.paper.toLowerCase().includes("csat"));
-            if (!hasGs1Pdf && !hasGs1Q) return false;
+            if (!hasGs1Q) return false;
           }
           const topics = Array.from(new Set(yearQs.map((q) => q.topic))).join(" ");
           const paperName = yearQs[0]?.paper || "Prelims GS Paper";
@@ -379,14 +335,12 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
       : mainsYears.flatMap((yr) => {
           if (yearFilter !== "all" && yr !== yearFilter) return [];
           const yearMains = examMains.filter((q) => q.year === yr);
-          const pdfPapers = OFFICIAL_PAPER_PDFS.filter(
-            (p) => p.examId === exam.id && p.stage === "mains" && p.year === yr && p.paper
-          ).map((p) => p.paper!);
-          const papers = Array.from(new Set([...yearMains.map((q) => q.paper), ...pdfPapers]));
+          const papers = Array.from(new Set(yearMains.map((q) => q.paper)));
           return papers
             .filter((paperName) => {
               if (mainsPaperFilter !== "all" && paperName !== mainsPaperFilter) return false;
               const paperQs = yearMains.filter((q) => q.paper === paperName);
+              if (paperQs.length === 0) return false;
               const topics = Array.from(new Set(paperQs.map((q) => q.topic))).join(" ");
               return matchesSmartQuery(
                 `${exam.shortName} ${yr} mains ${paperName} ${topics}`,
