@@ -121,9 +121,14 @@ export function PyqExamFoldersGrid() {
 
       <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-teal-800">
-            {isHi ? "UPSC एवं राज्य PCS प्रारंभिक + मुख्य परीक्षा" : "UPSC & State PCS Prelims + Mains"}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-teal-800">
+              {isHi ? "UPSC एवं राज्य PCS प्रारंभिक + मुख्य परीक्षा" : "UPSC & State PCS Prelims + Mains"}
+            </span>
+            <span className="inline-flex items-center rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-slate-700">
+              English Medium Papers
+            </span>
+          </div>
           <span className="text-[11px] font-semibold text-slate-500">
             {isHi ? "अपडेट:" : "Auto-synced:"} {LAST_PYQ_SYNC_DATE}
           </span>
@@ -134,7 +139,7 @@ export function PyqExamFoldersGrid() {
         <p className="hidden sm:block text-sm text-slate-600 max-w-2xl">
           {isHi
             ? "वर्ष-वार प्रारंभिक एवं मुख्य परीक्षा के प्रश्न पत्र देखने, ऑनलाइन अभ्यास करने या A4 PDF प्रिंट करने के लिए नीचे परीक्षा चुनें।"
-            : "Select an exam below to browse year-wise Prelims & Mains papers, practice online, or download/print a clean A4 PDF."}
+            : "Select an exam below to browse year-wise English medium Prelims & Mains papers, practice online, or download/print a clean A4 PDF. Official commissions also issue separate Hindi/regional medium papers."}
         </p>
         <div className="pt-2">
           <div className="relative max-w-xl">
@@ -420,9 +425,14 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
 
       <div className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6 shadow-xs space-y-3">
         <div className="space-y-1.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-teal-800 truncate">
-            {isHi ? EXAM_HI_META[exam.id].latestCycle : exam.latestCycle}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-teal-800 truncate">
+              {isHi ? EXAM_HI_META[exam.id].latestCycle : exam.latestCycle}
+            </span>
+            <span className="inline-flex items-center rounded-full bg-slate-100 border border-slate-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold text-slate-700">
+              English Medium Papers
+            </span>
+          </div>
           <h1 className="text-lg sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
             {isHi ? EXAM_HI_META[exam.id].shortName : exam.shortName}{" "}
             {isHi ? "प्रश्न पत्र" : "Papers"}{" "}
@@ -431,7 +441,11 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
             </span>
           </h1>
           <p className="hidden sm:block text-sm text-slate-600 max-w-2xl">
-            {isHi ? EXAM_HI_META[exam.id].description : exam.description}
+            {isHi ? EXAM_HI_META[exam.id].description : exam.description}{" "}
+            <span className="text-slate-500">
+              (English medium paper set; commissions also publish separate Hindi/regional medium
+              papers.)
+            </span>
           </p>
         </div>
 

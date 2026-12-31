@@ -192,6 +192,9 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
                 ? `${activeExamMeta.shortName} Topic-Wise PYQs`
                 : "UPSC & State PCS Topic-Wise PYQs"}
             </h1>
+            <p className="text-[11px] font-semibold text-slate-500">
+              English Medium Paper • Separate Hindi/regional medium papers are issued officially by the commission
+            </p>
             {!isSinglePaperView && (
               <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
                 {medium === "hi"

@@ -136,11 +136,16 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
       {/* Header Banner */}
       <div className="m-card p-3.5 sm:p-5 no-print">
         <div className="flex items-center justify-between gap-2">
-          <h1 className="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight truncate">
-            {medium === "hi"
-              ? `${EXAM_HI_META[examId].shortName} ${year} मुख्य परीक्षा ${paper || ""}`
-              : `${examMeta.shortName} ${year} Mains ${paper || ""}`}
-          </h1>
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight truncate">
+              {medium === "hi"
+                ? `${EXAM_HI_META[examId].shortName} ${year} मुख्य परीक्षा ${paper || ""}`
+                : `${examMeta.shortName} ${year} Mains ${paper || ""}`}
+            </h1>
+            <p className="text-[11px] font-semibold text-slate-500 mt-0.5">
+              English Medium Paper • Separate Hindi/regional medium papers are issued officially by the commission
+            </p>
+          </div>
           <div className="flex items-center gap-2 shrink-0">
             {questions.length > 0 && (
               <button
