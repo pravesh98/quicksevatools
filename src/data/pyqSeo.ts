@@ -59,7 +59,7 @@ export const EXAM_SEO_MAP: Record<ExamId, ExamSeoAliases> = {
     },
   },
   hcs: {
-    primary: "Haryana PCS (HCS)",
+    primary: "HPSC (HCS)",
     aliases: [
       "HCS",
       "HPSC",
