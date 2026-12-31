@@ -131,10 +131,6 @@ export function PyqExamFoldersGrid() {
         <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
           Previous Year Question Papers
         </h1>
-        <p className="hidden sm:block text-sm text-slate-600 max-w-2xl">
-          Practice English medium Prelims &amp; Mains papers or print A4 PDFs. Commissions issue
-          Hindi/regional medium papers separately.
-        </p>
         <div className="pt-2">
           <div className="relative max-w-xl">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -428,9 +424,6 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
               (Prelims &amp; Mains)
             </span>
           </h1>
-          <p className="hidden sm:block text-sm text-slate-600 max-w-2xl">
-            {exam.description}
-          </p>
         </div>
 
         <div className="space-y-2 pt-0.5">
