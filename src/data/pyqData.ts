@@ -18177,6 +18177,1135 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     approachHint:
       "Examine semiconductors, 5G, AI, cyber warfare, space, vaccine diplomacy, and digital public infrastructure reshaping global power beyond traditional military might.",
   },
+  // ── UPSC CSE Mains 2019 (Verbatim Official Papers) ────────────────────────
+  {
+    id: "upsc-mains-2019-gs1-1",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Art & Culture",
+    question:
+      "Highlight the Central Asian and Greco-Bactrian elements in the Gandhara art.",
+    approachHint:
+      "Note Greco-Roman/Bactrian realism (wavy hair, contrapposto drapery, Apollo-like Buddha, Corinthian pillars) fused with Central Asian/Kushan motifs (halo, tunics, heavy boots, Scythian influences).",
+  },
+  {
+    id: "upsc-mains-2019-gs1-2",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Modern Indian History",
+    question:
+      "The 1857 Uprising was the culmination of the recurrent big and small local rebellions that had occurred in the preceding hundred years of British rule. Elucidate.",
+    approachHint:
+      "Cite Sanyasi-Fakir, Paika (1817), Santhal (1855), Kol, Chuar, Poligar, Vellore (1806), and Barrackpore mutinies showing cumulative agrarian, tribal, and sepoy grievances.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-3",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Modern Indian History",
+    question:
+      "Examine the linkages between the nineteenth century's 'Indian Renaissance' and the emergence of national identity.",
+    approachHint:
+      "Connect Raja Ram Mohan Roy, Vidyasagar, Phule, Dayananda, and Vivekananda's rationalism, social reform, print culture, and cultural self-confidence to pan-Indian political nationalism.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-4",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment & Oceanography",
+    question:
+      "Assess the impact of global warming on the coral life system with examples.",
+    approachHint:
+      "Explain thermal stress causing zooxanthellae expulsion (coral bleaching), ocean acidification reducing calcification, and cite Great Barrier Reef, Lakshadweep, Andaman, and Gulf of Mannar.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-5",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment & Coastal Geography",
+    question:
+      "Discuss the causes of depletion of mangroves and explain their importance in maintaining coastal ecology.",
+    approachHint:
+      "Causes: aquaculture/shrimp farming, port/urban reclamation, upstream silt/freshwater diversion, oil spills; Importance: cyclone/tsunami bio-shield, blue carbon sink, fish nursery, and shoreline stabilisation.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-6",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Economic Geography",
+    question:
+      "Can the strategy of regional resource-based manufacturing help in promoting employment in India?",
+    approachHint:
+      "Discuss local value addition (agro-processing, textiles, minerals, bamboo/handicrafts) under ODOP and MSME clusters creating non-farm rural jobs and curbing distress migration, alongside infra/skill needs.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-7",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Economic Geography",
+    question:
+      "Discuss the factors for localisation of agro-based food processing industries of North-West India.",
+    approachHint:
+      "Cite Green Revolution surplus (wheat, rice, dairy, sugarcane, kinnow/potato), dense canal/road/rail network, proximity to NCR urban market, labour availability, and state/central food park incentives.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-8",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society",
+    question:
+      "What makes the Indian society unique in sustaining its culture? Discuss.",
+    approachHint:
+      "Highlight syncretism, assimilation over annihilation, oral/literary continuity, tolerance, plural traditions, family/community transmission, and adaptability.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-9",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society • Women & Demography",
+    question:
+      "\"Empowering women is the key to control population growth.\" Discuss.",
+    approachHint:
+      "Link female literacy, age at marriage, reproductive autonomy, and labour force participation to lower TFR (NFHS trends) rather than coercive population policies.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-10",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society • Secularism",
+    question:
+      "What are the challenges to our cultural practices in the name of secularism?",
+    approachHint:
+      "Examine tensions between constitutional equality/reform (temple entry, personal laws) and religious autonomy, vote-bank politics, and Western vs Indian sarva-dharma-sambhava secularism.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-11",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Modern Indian History",
+    question:
+      "Many voices had strengthened and enriched the nationalist movement during the Gandhian phase. Elaborate.",
+    approachHint:
+      "Discuss diverse streams: Swarajists, Socialists/Communists (Nehru, Bose, CSP), Revolutionaries (Bhagat Singh), Ambedkar/Dalit assertion, women leaders, peasant/tribal sabhas, and regional movements.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-12",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Modern Indian History",
+    question:
+      "Assess the role of British imperial power in complicating the process of transfer of power during the 1940s.",
+    approachHint:
+      "Cover August Offer, Cripps Mission, Wavell Plan, Cabinet Mission ambiguities, 'divide and rule' communal parity, Princely States lapse of paramountcy, and hasty Mountbatten/Radcliffe Partition.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-13",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "World History",
+    question:
+      "Explain how the foundations of the modern world were laid by the American and French Revolutions.",
+    approachHint:
+      "Highlight constitutionalism, federalism, written Bill of Rights (American), and popular sovereignty, Liberty-Equality-Fraternity, secular state, and nationalism (French) inspiring global anti-colonial movements.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-14",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Geography • Water Stress",
+    question:
+      "What is water stress? How and why does it differ regionally in India?",
+    approachHint:
+      "Define Falkenmark threshold (<1700 m3/capita/year); contrast NW India (over-extraction for paddy/wheat), Peninsular/Deccan rain-shadow (hard-rock aquifers), coastal salinity, and Himalayan/NE seasonal scarcity.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-15",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Mountain Ecology & Geography",
+    question:
+      "How can the mountain ecosystem be restored from the negative impact of development initiatives and tourism?",
+    approachHint:
+      "Suggest carrying-capacity assessments, green cess/eco-tourism, strict building/slope-cutting codes, sustainable waste management, community-led homestays, and disaster-resilient roads.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-16",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Urban Geography & Transport",
+    question:
+      "How is efficient and affordable urban mass transport key to the rapid economic development of India?",
+    approachHint:
+      "Link metro/BRTS/electric buses to labour mobility, reduced congestion/fuel import bills, lower air pollution, agglomeration productivity, and women's workforce participation.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-17",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Oceanography",
+    question:
+      "How do ocean currents and water masses differ in their impacts on marine life and coastal environment? Give suitable examples.",
+    approachHint:
+      "Contrast horizontal currents (Gulf Stream warming NW Europe, Peru/Humboldt upwelling fisheries, Kuril-Kuroshio mixing) with 3D temperature-salinity water masses (NADW, AABW) driving thermohaline circulation and nutrient cycling.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-18",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society • Diversity",
+    question:
+      "Do we have cultural pockets of small India all over the nation? Elaborate with examples.",
+    approachHint:
+      "Illustrate metropolitan 'mini-Indias' (Delhi, Mumbai, Bengaluru), port/pilgrimage towns (Kochi, Varanasi, Amritsar), and North-East/Andaman diversity preserving multi-regional cuisines, languages, and festivals.",
+  },
+  {
+    id: "upsc-mains-2019-gs1-19",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society • Women",
+    question:
+      "What are the continued challenges for women in India against time and space?",
+    approachHint:
+      "Discuss 'time' (double burden of unpaid care, career breaks, life-cycle nutrition/bias) and 'space' (unsafe public/digital spaces, restricted mobility, lack of land/property ownership).",
+  },
+  {
+    id: "upsc-mains-2019-gs1-20",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Globalisation & Identity",
+    question:
+      "Are we losing our local identity for the global identity? Discuss.",
+    approachHint:
+      "Weigh Westernisation of dress, language, and fast-food consumption against glocalisation, cultural revivalism, GI tags, and digital promotion of regional heritage.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-1",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Constitution • Separation of Powers",
+    question:
+      "Do you think that Constitution of India does not accept principle of strict separation of powers rather it is based on the principle of 'checks and balance'? Explain.",
+    approachHint:
+      "Cite Article 50, parliamentary fusion of legislature-executive, judicial review (Art 13/32/226), impeachment, ordinances, and Kesavananda Bharati / Indira Nehru Gandhi rulings.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-2",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Tribunals & Judiciary",
+    question:
+      "\"The Central Administrative Tribunal which was established for redressal of grievances and complaints by or against central government employees, nowadays is exercising its powers as an independent judicial authority.\" Explain.",
+    approachHint:
+      "Refer to Article 323A, Administrative Tribunals Act 1985, L. Chandra Kumar (1997) ruling subjecting CAT orders to HC writ jurisdiction, contempt powers, and tribunal independence debates.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-3",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Governance • Pressure Groups",
+    question:
+      "What are the methods used by the farmers' organisations to influence the policy-makers in India and how effective are these methods?",
+    approachHint:
+      "Cover peaceful marches/dharnas, chakka jams, petitions, electoral mobilisation, and alliances (BKU, AIKSCC); evaluate success on MSP/loan waivers/farm laws vs structural reform delays.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-4",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Federalism & Judicial Doctrines",
+    question:
+      "From the resolution of contentious issues regarding distribution of legislative powers by the courts, 'Principle of Federal Supremacy' and 'Harmonious Construction' have emerged. Explain.",
+    approachHint:
+      "Explain Articles 246 & 254 (Union List precedence over Concurrent/State Lists) alongside Pith and Substance and Harmonious Construction (Prafulla Kumar, Hoechst Pharmaceuticals) to preserve state autonomy.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-5",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Comparison of Constitutions • Secularism",
+    question:
+      "What can France learn from the Indian Constitution's approach to secularism?",
+    approachHint:
+      "Contrast French 'laicite' (strict public-sphere exclusion of religious symbols) with India's principled distance, accommodation of minority cultural rights (Art 25–30), and social-reformist balance.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-6",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Social Justice • Human Development",
+    question:
+      "Despite consistent experience of high growth, India still goes with the lowest indicators of human development. Examine the issues that make balanced and inclusive development elusive.",
+    approachHint:
+      "Cite low public spending on health/education, informal employment, malnutrition/stunting, regional/gender disparities, and governance leakages.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-7",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Social Justice • Poverty & Hunger",
+    question:
+      "There is a growing divergence in the relationship between poverty and hunger in India. The shrinking of social expenditure by the government is forcing the poor to spend more on non-food essential items squeezing their food-budget. - Elucidate.",
+    approachHint:
+      "Explain 'calorie-income paradox': rising out-of-pocket costs for private healthcare, schooling, transport, and fuel crowd out nutritious food expenditure despite nominal income gains.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-8",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "e-Governance",
+    question:
+      "Implementation of Information and Communication Technology (ICT) based Projects/Programmes usually suffers in terms of certain vital factors. Identify these factors, and suggest measures for their effective implementation.",
+    approachHint:
+      "Identify bandwidth/power gaps, legacy silos, staff resistance, vernacular lack, and cybersecurity risks; suggest BPR (Business Process Re-engineering), local language UI, capacity building, and offline fallbacks.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-9",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "International Relations • India-Japan",
+    question:
+      "\"The time has come for India and Japan to build a strong contemporary relationship, one involving global and strategic partnership that will have a great significance for Asia and the world as a whole.\" Comment.",
+    approachHint:
+      "Highlight Special Strategic & Global Partnership, Quad, Act East/FOIP, infra (Mumbai-Ahmedabad HSR, AAGC), defence (2+2, ACSA), and semiconductor/supply-chain resilience.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-10",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "International Organisations • UNESCO",
+    question:
+      "\"Too little cash, too much politics, leaves UNESCO fighting for life.\" Discuss the statement in the light of US' withdrawal and its accusation of the cultural body as being 'anti-Israel bias'.",
+    approachHint:
+      "Explain US/Israel withdrawal (2017/2019) following Palestine's admission, loss of ~22% budget, politicisation of multilateral agencies, and need for depoliticised funding reform.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-11",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Electoral Laws • RPA 1951",
+    question:
+      "On what grounds a people's representative can be disqualified under the Representation of Peoples Act, 1951? Also mention the remedies available to such person against his disqualification.",
+    approachHint:
+      "Detail Sections 8 (convictions, 2+ yrs jail - Lily Thomas), 8A (corrupt practices), 9 (dismissal for corruption/disloyalty), 9A (govt contracts), 10/10A (election expenses); remedies: ECI review (Sec 11), judicial appeal/stay of conviction, election petition.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-12",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Constitutional Amendments • Basic Structure",
+    question:
+      "\"Parliament's power to amend the Constitution is a limited power and it cannot be enlarged into absolute power.\" In the light of this statement explain whether Parliament under Article 368 of the Constitution can destroy the Basic Structure of the Constitution by expanding its amending power?",
+    approachHint:
+      "Trace Golaknath -> 24th Amendment -> Kesavananda Bharati (1973) -> 42nd Amendment (Art 368(4),(5)) -> Minerva Mills (1980) establishing that 'amend' does not mean 'destroy' and limited amending power is itself a Basic Structure.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-13",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Local Governance • Women Empowerment",
+    question:
+      "\"The reservation of seats for women in the institutions of local self-government has had a limited impact on the patriarchal character of the Indian Political Process.\" Comment.",
+    approachHint:
+      "Acknowledge 14+ lakh elected women in PRIs/ULBs while critiquing 'Sarpanch Pati' proxy politics, two-child norms, lack of party tickets at MLA/MP levels, and suggest capacity building & legislative quota.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-14",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Constitutional Offices",
+    question:
+      "\"The Attorney-General is the chief legal adviser and lawyer of the Government of India.\" Discuss.",
+    approachHint:
+      "Cover Article 76 appointment, qualifications, right of audience in all courts, right to speak in Parliament without voting (Art 88), duties, and restrictions against advising/appearing against GoI.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-15",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Parliamentary Functioning",
+    question:
+      "Individual Parliamentarian's role as the national law maker is on a decline, which in turn, has adversely impacted the quality of debates and their outcome. Discuss.",
+    approachHint:
+      "Cite Tenth Schedule anti-defection whip constraints, paucity of Private Members' Bills passed, disruptions, declining committee referrals, and suggest reforming whip rules to apply only to confidence/money motions.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-16",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Development Planning & Governance",
+    question:
+      "\"In the context of neo-liberal paradigm of development planning, multi-level planning is expected to make operations cost-effective and remove many implementation blockages.\" - Discuss.",
+    approachHint:
+      "Discuss decentralisation (NITI Aayog, District Planning Committees, Aspirational Districts, Gram Panchayat Development Plans) improving local targeting and efficiency, alongside capacity/fiscal gaps.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-17",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Governance • Inter-Sectoral Convergence",
+    question:
+      "The need for cooperation among various service sectors has been an inherent component of development discourse. Partnership bridges the gap among the sectors. It also sets in motion a culture of 'collaboration' and 'team spirit'. In the light of statements above examine India's development process.",
+    approachHint:
+      "Cite convergence models: POSHAN Abhiyaan (health, WCD, WASH), Aspirational Districts, Swachh Bharat, PM Gati Shakti, and PPP/civil-society collaboration overcoming departmental silos.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-18",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Welfare Schemes & Participatory Governance",
+    question:
+      "Performance of welfare schemes that are implemented for vulnerable sections is not so effective due to absence of their awareness and active involvement at all stages of policy process. - Discuss.",
+    approachHint:
+      "Cover top-down design, complex documentation, information asymmetry, and exclusion errors; advocate Gram Sabha participation, social audits, IEC campaigns, and beneficiary feedback loops.",
+  },
+  {
+    id: "upsc-mains-2019-gs2-19",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Foreign Policy",
+    question:
+      "\"The long-sustained image of India as a leader of the oppressed and marginalised nations has disappeared on account of its new found role in the emerging global order.\" Elaborate.",
+    approachHint:
+      "Examine shift from NAM/Third World solidarity to pragmatic multi-alignment (Quad, G20, UNSC bid, strategic ties with US/Israel), while noting India still champions Global South priorities (vaccine equity, climate justice, ISA).",
+  },
+  {
+    id: "upsc-mains-2019-gs2-20",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "International Relations • India-US",
+    question:
+      "\"What introduces friction into the ties between India and the United States is that Washington is still unable to find for India a position in its global strategy, which would satisfy India's national self-esteem and ambitions.\" Explain with suitable examples.",
+    approachHint:
+      "Cite CAATSA/S-400 friction, Iran oil sanctions, GSP trade withdrawal, H-1B/tariff disputes, and hyphenation with Pakistan vs India's insistence on strategic autonomy and equal partnership.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-1",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Economy • GST",
+    question:
+      "Enumerate the indirect taxes which have been subsumed in the Goods and Services Tax (GST) in India. Also, comment on the revenue implications of the GST introduced in India since July 2017.",
+    approachHint:
+      "List Central (Excise, Service Tax, CVD/SAD) and State (VAT, CST, Entry/Octroi, Luxury, Entertainment) taxes subsumed; discuss initial revenue buoyancy lag, inverted duty structure, compliance formalisation, and compensation cess.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-2",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Economy • Macroeconomics",
+    question:
+      "Do you agree with the view that steady GDP growth and low inflation have left the Indian economy in good shape? Give reasons in support of your arguments.",
+    approachHint:
+      "Balance macro stability (low CPI, forex reserves, FDI) against structural concerns in 2018–19: slowing private consumption/investment, NBFC/twin-balance-sheet stress, rural wage stagnation, and unemployment.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-3",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Agriculture • Farming Systems",
+    question:
+      "How far is Integrated Farming System (IFS) helpful in sustaining agricultural production?",
+    approachHint:
+      "Explain crop-livestock-fishery-agroforestry synergy: nutrient recycling, year-round income, lower input costs, climate resilience, and soil health restoration for smallholders.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-4",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Agriculture • Watershed Management",
+    question:
+      "Elaborate the impact of National Watershed Project in increasing agricultural production from water-stressed areas.",
+    approachHint:
+      "Discuss WDC-PMKSY/NWDPRA: soil-moisture conservation, groundwater recharge, reduced runoff, expanded cropping intensity/horticulture in rainfed areas, and community watershed committees.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-5",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Science & Tech • Indian Pioneers",
+    question:
+      "How was India benefitted from the contributions of Sir M. Visvesvaraya and Dr. M. S. Swaminathan in the fields of water engineering and agricultural science respectively?",
+    approachHint:
+      "Visvesvaraya: Krishna Raja Sagara dam, automatic floodgates, flood protection, planned irrigation; Swaminathan: Green Revolution wheat/rice HYVs, food self-sufficiency, evergreen revolution, and Farmers' Commission.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-6",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Science & Tech • Space",
+    question:
+      "What is India's plan to have its own space station and how will it benefit our space programme?",
+    approachHint:
+      "Detail ISRO's Bharatiya Antariksh Station (~20-tonne modular LEO station post-Gaganyaan): microgravity R&D, long-duration human spaceflight, docking/life-support tech, and global space-economy leadership.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-7",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment • Coastal Ecology",
+    question:
+      "Coastal sand mining, whether legal or illegal, poses one of the biggest threats to our environment. Analyze the impact of sand mining along the Indian coasts, citing specific examples.",
+    approachHint:
+      "Discuss beach erosion, saltwater intrusion, habitat loss (Olive Ridley nesting in Odisha, Kerala/Tamil Nadu monazite/ilmenite belts, Goa/Maharashtra coasts), and weakened storm surge buffers.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-8",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Disaster Management",
+    question:
+      "Vulnerability is an essential element for defining disaster impacts and its threat to people. How and in what ways can vulnerability to disasters be characterized? Discuss different types of vulnerability with reference to disasters.",
+    approachHint:
+      "Recall Risk = Hazard x Vulnerability / Capacity; detail physical (kuccha housing, seismic zones), socio-economic (poverty, caste, gender, age), environmental (degraded mangroves/slopes), and attitudinal vulnerabilities.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-9",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security • Insurgency",
+    question:
+      "The banning of 'Jamaat-e-Islami' in Jammu and Kashmir brought into focus the role of over-ground workers (OGWs) in assisting terrorist organizations. Examine the role played by OGWs in assisting terrorist organizations in insurgency affected areas. Discuss measures to neutralize influence of OGWs.",
+    approachHint:
+      "Explain OGWs' role in logistics, shelter, financing, intelligence, and radicalisation; suggest UAPA/PMLA financial choking, community outreach, youth employment, and intelligence-based policing.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-10",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security • Cyber Security",
+    question:
+      "What is CyberDome Project? Explain how it can be useful in controlling internet crimes in India.",
+    approachHint:
+      "Describe Kerala Police's PPP cyber-policing centre of excellence: dark-web monitoring, child-abuse/ransomware tracking, threat intelligence sharing, ethical hacker collaboration, and digital forensics.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-11",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Economy • Inclusive Growth",
+    question:
+      "It is argued that the strategy of inclusive growth is intended to meet the objectives of inclusiveness and sustainability together. Comment on this statement.",
+    approachHint:
+      "Show synergy between equitable access (health, education, financial inclusion, MGNREGA) and environmental/fiscal sustainability (green jobs, clean energy, sustainable agriculture) aligned with SDGs.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-12",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Economy • Public Finance",
+    question:
+      "The public expenditure management is a challenge to the Government of India in the context of budget making during the post-liberalization period. Clarify it.",
+    approachHint:
+      "Discuss committed expenditure (interest, salaries, pensions, subsidies), off-budget borrowings, FRBM discipline, revenue-capex skew, outcome budgeting, and PFMS/DBT rationalisation.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-13",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Agriculture • Food Distribution",
+    question:
+      "What are the reformative steps taken by the Government to make food grain distribution system more effective?",
+    approachHint:
+      "Cover NFSA 2013, end-to-end PDS computerisation, Aadhaar-ePOS biometric authentication, One Nation One Ration Card (ONORC), DBT pilot, FCI Depot Online System, and Shanta Kumar Committee reforms.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-14",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Agriculture • Food Processing",
+    question:
+      "Elaborate the policy taken by the Government of India to meet the challenges of the food processing sector.",
+    approachHint:
+      "Detail PM Kisan SAMPADA Yojana, Mega Food Parks, Cold Chain schemes, 100% FDI in food retail (India-manufactured), Operation Greens, NABARD Food Processing Fund, and FSSAI standards.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-15",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Science & Tech • IPR & Traditional Knowledge",
+    question:
+      "How is the Government of India protecting traditional knowledge of medicine from patenting by pharmaceutical companies?",
+    approachHint:
+      "Highlight Traditional Knowledge Digital Library (TKDL) multilingual prior-art database, access agreements with international patent offices (EPO, USPTO), Patents Act Sec 3(p), and Biological Diversity Act 2002.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-16",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Science & Tech • Biotechnology in Agriculture",
+    question:
+      "How can biotechnology help to improve the living standards of farmers?",
+    approachHint:
+      "Discuss pest/drought/salinity-resistant crops, bio-fortification, tissue culture, bio-fertilisers/bio-pesticides, genomic livestock breeding, and reduced input/crop-loss risk, alongside biosafety regulation.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-17",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Environment • Carrying Capacity",
+    question:
+      "Define the concept of carrying capacity of an ecosystem as relevant to an environment. Explain how understanding this concept is vital while planning for sustainable development of a region.",
+    approachHint:
+      "Define maximum population/activity an ecosystem can sustain without irreversible degradation; apply to Himalayan towns (Shimla/Joshimath), coastal zones, urban water/air, and EIA.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-18",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Disaster Management",
+    question:
+      "Disaster preparedness is the first step in any disaster management process. Explain how hazard zonation mapping will help disaster mitigation in the case of landslides.",
+    approachHint:
+      "Explain Landslide Hazard Zonation (LHZ) mapping using GIS, slope/lithology/rainfall data to restrict unsafe construction, guide road alignment, set early warning thresholds, and plan retrofitting.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-19",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security • Anti-Terror Laws",
+    question:
+      "Indian Government has recently strengthened the anti-terrorism laws by amending the Unlawful Activities (Prevention) Act (UAPA), 1967 and the NIA Act. Analyze the changes in the context of prevailing security environment while discussing the scope and reasons for opposing the UAPA by human rights organizations.",
+    approachHint:
+      "Detail 2019 amendments (designating individuals as terrorists, NIA extra-territorial jurisdiction, scheduled offences); weigh faster terror prosecution against due-process, bail stringency (Sec 43D(5)), and potential misuse concerns.",
+  },
+  {
+    id: "upsc-mains-2019-gs3-20",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security • North-East Borders",
+    question:
+      "Cross-border movement of insurgents is only one of the several security challenges facing the policing of the border in North-East India. Examine the various challenges currently emanating across the India-Myanmar border. Also, discuss the steps to counter the challenges.",
+    approachHint:
+      "Cover porous hilly terrain, Free Movement Regime (FMR) misuse, Golden Triangle narcotics, arms/jade smuggling, ethnic spillover; discuss fencing/smart surveillance, Assam Rifles, Kaladan/Act East integration, and Myanmar coordination.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-1a",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Principles of Public Life",
+    question:
+      "What are the basic principles of public life? Illustrate any three of these with suitable examples.",
+    approachHint:
+      "Cite Nolan Committee's Seven Principles (Selflessness, Integrity, Objectivity, Accountability, Openness, Honesty, Leadership) and illustrate three with real administrative examples.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-1b",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Public Service",
+    question:
+      "What do you understand by the term 'public servant'? Reflect on the expected role of public servant.",
+    approachHint:
+      "Define public servant as trustee of public power/funds (Gandhi's talisman, constitutional values) expected to be impartial, empathetic, accountable, innovative, and citizen-centric.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-2a",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Public Funds",
+    question:
+      "Effective utilization of public funds is crucial to meet development goals. Critically examine the reasons for under-utilization and mis-utilization of public funds and their implications.",
+    approachHint:
+      "Cite March-rush, bureaucratic red tape, capacity gaps, and corruption/leakages leading to stalled welfare, fiscal waste, and erosion of public trust.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-2b",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Probity & Corruption",
+    question:
+      "\"Non-performance of duty by a public servant is a form of corruption\". Do you agree with this view? Justify your answer.",
+    approachHint:
+      "Explain how wilful inaction, file-sitting, and dereliction deny citizens' entitlements, waste public salaries, and constitute moral/institutional corruption.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-3a",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Constitutional Morality",
+    question:
+      "What is meant by the term 'constitutional morality'? How does one uphold constitutional morality?",
+    approachHint:
+      "Define adherence to core constitutional norms (liberty, equality, fraternity, rule of law, due process) over majoritarian/social prejudice; upheld via fearless enforcement and institutional restraint.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-3b",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Conscience",
+    question:
+      "What is meant by 'crisis of conscience'? How does it manifest itself in the public domain?",
+    approachHint:
+      "Define conflict between inner moral compass and external orders/law; manifests in whistleblowing, dissent notes, refusal to sign unlawful orders, or resignations.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-4a",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Citizen's Charter",
+    question:
+      "Explain the basic principles of citizens charter movement and bring out its importance.",
+    approachHint:
+      "Cover quality standards, choice/consultation, value for money, accountability, and grievance redressal (Sevottam model) transforming citizens from subjects to right-holders.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-4b",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Transparency & RTI",
+    question:
+      "There is a view that the Official Secrets Act is an obstacle to the implementation of Right to Information Act. Do you agree with the view? Discuss.",
+    approachHint:
+      "Note RTI Section 22 overrides OSA in case of conflict and 2nd ARC recommended repealing OSA 1923, while balancing genuine national security exemptions under RTI Section 8.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-5a",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Probity in Governance",
+    question:
+      "What do you understand by probity in governance? Based on your understanding of the term, suggest measures for ensuring probity in government.",
+    approachHint:
+      "Define probity as active uprightness, transparency, and procedural integrity beyond mere absence of bribery; suggest RTI, e-procurement, Lokpal, asset disclosures, and social audits.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-5b",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Emotional Intelligence",
+    question:
+      "\"Emotional Intelligence is the ability to make your emotions work for you instead of against you\". Do you agree with this view? Discuss.",
+    approachHint:
+      "Explain channelling anger, stress, and empathy into calm conflict resolution, persuasion, and resilience rather than impulsive bias or burnout.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-6a",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers (Quote)",
+    question:
+      "What do each of the following quotations mean to you?\n(a) \"An unexamined life is not worth living\". - Socrates",
+    approachHint:
+      "Discuss critical self-reflection, questioning unexamined biases, moral accountability, and continuous ethical growth.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-6b",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers (Quote)",
+    question:
+      "What do each of the following quotations mean to you?\n(b) \"A man is but a product of his thoughts. What he thinks he becomes.\" - M. K. Gandhi",
+    approachHint:
+      "Connect purity of intention and attitude to habits, character, and ethical conduct in public life.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-6c",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers (Quote)",
+    question:
+      "What do each of the following quotations mean to you?\n(c) \"Where there is righteousness in the heart, there is beauty in the character. When there is beauty in the character, there is harmony in the home. When there is harmony in the home, there is order in the nation. When there is order in the nation, there is peace in the world.\" - A. P. J. Abdul Kalam",
+    approachHint:
+      "Trace the concentric ripples of personal integrity from individual character to family, good governance, and global peace.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-7",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Disaster Rescue & Leadership)",
+    question:
+      "You are heading the rescue operations in an area affected by severe natural calamity. Thousands of people are rendered homeless and deprived of food, drinking water and other basic amenities. Rescue work has been disrupted by heavy rainfall and damage to supply routes. The local people are seething with anger against the delayed limited rescue operations. When your team reaches the affected area, the people there heckle and even assault some of the team members. One of your team members is even severely injured. Faced with this crisis, some team members plead with you to call off the operations fearing threats to their life.\nIn such trying circumstances, what will be your response? Examine the qualities of a public servant which will be required to manage the situation.",
+    approachHint:
+      "Evacuate the injured colleague first, engage local community leaders empathetically to de-escalate, explain constraints transparently, ensure police/security escort without abandoning stranded victims, and demonstrate courage, emotional intelligence, and leadership.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-8",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Decision-Making & Policy Paralysis)",
+    question:
+      "Honesty and uprightness are the hallmarks of a civil servant. Civil servants possessing these qualities are considered as the backbone of any strong organization. In line of duty, they take various decisions, at times some become bonafide mistakes. As long as such decisions are not taken intentionally and do not benefit personally, the officer cannot be said to be guilty. Though such decisions may, at times, lead to unforeseen adverse consequences in the long-term.\nIn the recent past, a few instances have surfaced wherein civil servants have been implicated for bonafide mistakes. They have often been prosecuted and even imprisoned. These instances have greatly rattled the moral fibre of the civil servants.\nHow does this trend affect the functioning of the civil services? What measures can be taken to ensure that honest civil servants are not implicated for bonafide mistakes on their part? Justify your answer.",
+    approachHint:
+      "Explain 'policy paralysis', risk aversion, and demoralisation; suggest Section 17A PC Act safeguards, distinguishing mens rea/malafide from commercial judgement errors, clear SOPs, and time-bound preliminary scrutiny.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-9",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Workplace Harassment & Integrity)",
+    question:
+      "An apparel manufacturing company having large number of women employees was losing sales due to various factors. The company hired a reputed marketing executive, who increased the volume of sales within a short span of time. However, some unconfirmed reports came up regarding his indulgence in sexual harassment at the work place.\nAfter sometime, a woman employee lodged a formal complaint to the management against the marketing executive about sexually harassing her. Faced with the company's indifference in not taking cognizance of her grievance, she lodged an FIR with the Police.\nRealizing the sensitivity and gravity of the situation, the company called the woman employee to negotiate. In that she was offered a hefty sum of money to withdraw the complaint and the FIR and also give in writing that the marketing executive is not involved in the case.\nIdentify the ethical issues involved in this case. What options are available to the woman employee?",
+    approachHint:
+      "Identify profit-over-dignity, POSH Act 2013 violation (missing ICC action), coercion/hush-money, and workplace safety for other women; recommend refusing the bribe, pursuing FIR/ICC/NCW/Labour Commissioner remedies, and seeking legal/peer support.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-10",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Politicisation of Bureaucracy)",
+    question:
+      "In a modern democratic polity, there is the concept of political executive and permanent executive. Elected people's representatives form the political executive and bureaucracy forms the permanent executive. Ministers frame policy decisions and bureaucrats execute these.\nIn the initial decades after independence, relationship between the permanent executive and the political executive were characterized by mutual understanding, respect and co-operation, without encroaching upon each others domain. However, in the subsequent decades, the situation has changed. There are instances of the political executive insisting upon the permanent executive to follow its agenda. Respect for and appreciation of upright bureaucrats has declined. There is an increasing tendency among the political executive to get involved in routine administrative matters such as transfers, postings etc. Under this scenario, there is a definitive trend towards 'politicization of bureaucracy'. The rising materialism and acquisitiveness in social life has also adversely impacted upon the ethical values of both the permanent executive and the political executive.\nWhat are the consequences of this 'politicization of bureaucracy'? Discuss.",
+    approachHint:
+      "Discuss erosion of neutrality and rule of law, frequent arbitrary transfers, sycophancy/cronyism, policy instability, collapse of institutional memory, and declining public trust.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-11",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Narcotics Nexus & Law Enforcement)",
+    question:
+      "In one of the districts of a frontier state, narcotics menace has been rampant. This has resulted in money laundering, mushrooming of poppy farming, arms smuggling and near stalling of education. The system is on the verge of collapse. The situation has been further worsened by unconfirmed reports that local politicians as well as some senior police officers are providing surreptitious patronage to the drug mafia.\nAt that point of time a woman police officer, known for her skills in handling such situations is appointed as Superintendent of Police to bring the situation to normalcy.\nIf you are the same police officer, identify the various dimensions of the crisis. Based on your understanding, suggest measures to deal with the crisis.",
+    approachHint:
+      "Map security, economic, social/educational, and institutional-corruption dimensions; build a vetted integrity team, launch NDPS/PMLA crackdowns and satellite-guided poppy destruction, coordinate with BSF/NCB, and partner with schools/de-addiction centres/community elders.",
+  },
+  {
+    id: "upsc-mains-2019-gs4-12",
+    examId: "upsc",
+    year: 2019,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Ethics Infrastructure)",
+    question:
+      "In recent times, there has been an increasing concern in India to develop effective civil service ethics, codes of conduct, transparency measures, ethics and integrity systems and anti-corruption agencies. In view of this, there is a need being felt to focus on three specific areas, which are directly relevant to the problems of internalizing integrity and ethics in the civil services. These are as follows:\n1. Anticipating specific threats to ethical standards and integrity in the civil services,\n2. Strengthening the ethical competence of civil servants and\n3. Developing administrative processes and practices which promote ethical values and integrity in civil services.\nSuggest institutional measures to address the above three issues.",
+    approachHint:
+      "Propose risk-mapping & conflict-of-interest/cooling-off rules (1), continuous dilemma-based training & ethical mentorship (2), and e-governance, Citizen's Charters, Sevottam, social audits, and statutory Code of Ethics (3).",
+  },
+  {
+    id: "upsc-mains-2019-essay-1",
+    examId: "upsc",
+    year: 2019,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Philosophy & Knowledge",
+    question: "Wisdom finds truth.",
+    approachHint:
+      "Distinguish raw information and cleverness from wisdom (prudence, empathy, holistic insight) in science, governance, and ethical living.",
+  },
+  {
+    id: "upsc-mains-2019-essay-2",
+    examId: "upsc",
+    year: 2019,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Ethics & Idealism",
+    question: "Values are not what humanity is, but what humanity ought to be.",
+    approachHint:
+      "Explore moral aspiration (equality, compassion, justice) driving human progress beyond biological selfishness and historical injustices.",
+  },
+  {
+    id: "upsc-mains-2019-essay-3",
+    examId: "upsc",
+    year: 2019,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Individual vs Society",
+    question:
+      "Best for an individual is not necessarily best for the society.",
+    approachHint:
+      "Examine tragedy of the commons, tax/environmental free-riding, vaccine hesitancy, and how constitutional ethics harmonise individual liberty with common good.",
+  },
+  {
+    id: "upsc-mains-2019-essay-4",
+    examId: "upsc",
+    year: 2019,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Character & Excellence",
+    question:
+      "Courage to accept and dedication to improve are two keys to success.",
+    approachHint:
+      "Discuss intellectual humility, owning mistakes, kaizen/continuous learning, and institutional reform across personal, corporate, and national journeys.",
+  },
+  {
+    id: "upsc-mains-2019-essay-5",
+    examId: "upsc",
+    year: 2019,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • South Asia & Pluralism",
+    question:
+      "South Asian societies are woven not around the state, but around their plural cultures and plural identities.",
+    approachHint:
+      "Trace shared civilisational threads (languages, syncretism, festivals, rivers) across South Asia versus artificial borders and majoritarian strains.",
+  },
+  {
+    id: "upsc-mains-2019-essay-6",
+    examId: "upsc",
+    year: 2019,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Human Capital & Development",
+    question:
+      "Neglect of primary health care and education in India are reasons for its backwardness.",
+    approachHint:
+      "Compare East Asian human-capital-first growth with India's tertiary-heavy skew; link ASER/stunting gaps to productivity and suggest structural investment.",
+  },
+  {
+    id: "upsc-mains-2019-essay-7",
+    examId: "upsc",
+    year: 2019,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Media & Democracy",
+    question: "Biased media is a real threat to Indian democracy.",
+    approachHint:
+      "Analyse Fourth Estate accountability vs TRP sensationalism, paid news, corporate/political ownership, and digital misinformation; propose self-regulation and media literacy.",
+  },
+  {
+    id: "upsc-mains-2019-essay-8",
+    examId: "upsc",
+    year: 2019,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • AI & Future of Work",
+    question:
+      "Rise of Artificial Intelligence: the threat of jobless future or better job opportunities through reskilling and upskilling.",
+    approachHint:
+      "Balance automation displacement fears with historical tech-transition evidence, India's Skill India/STEM advantage, and policies for lifelong learning and social safety nets.",
+  },
 
   // ── UPPCS Mains ─────────────────────────────────────────────────────────────
   {
