@@ -109,3 +109,80 @@ export function PyqQuestionsJsonLd({
     />
   );
 }
+
+export function ExamDirectoryJsonLd({
+  name,
+  description,
+  path,
+  lastUpdated,
+  breadcrumbs,
+  faqs,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  lastUpdated?: string;
+  breadcrumbs: Array<{ name: string; path: string }>;
+  faqs?: Array<{ q: string; a: string }>;
+}) {
+  const url = `${SITE_CONFIG.domain}${path}`;
+  const webPageLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name,
+    url,
+    description,
+    ...(lastUpdated ? { dateModified: lastUpdated } : {}),
+    isPartOf: {
+      "@type": "WebSite",
+      name: SITE_CONFIG.name,
+      url: SITE_CONFIG.domain,
+    },
+  };
+
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: `${SITE_CONFIG.domain}${crumb.path}`,
+    })),
+  };
+
+  const faqLd =
+    faqs && faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: item.a,
+            },
+          })),
+        }
+      : null;
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      {faqLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+        />
+      )}
+    </>
+  );
+}

@@ -26,6 +26,7 @@ const EXTRA_LINKS_BY_GROUP: Record<ToolGroup, { href: string; label: string }[]>
     { href: "/upsc-photo-resizer/", label: "UPSC Photo (550×550)" },
     { href: "/ssc-photo-resizer/", label: "SSC Photo & Signature" },
     { href: "/pyq/", label: "UPSC & State PCS PYQs" },
+    { href: "/civil-services-exams/", label: "Exam Pattern & Syllabus" },
     { href: "/passport-photo-resizer/", label: "Passport Photo (35×45 mm)" },
     { href: "/reels-image-resizer/", label: "Instagram Reels (9:16)" },
     { href: "/linkedin-image-resizer/", label: "LinkedIn Portrait (4:5)" },

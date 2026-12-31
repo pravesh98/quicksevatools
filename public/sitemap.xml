@@ -2,6 +2,43 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://quicksevatool.com/</loc><priority>1.0</priority></url>
   <url><loc>https://quicksevatool.com/about/</loc><priority>0.9</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/</loc><lastmod>2026-12-31</lastmod><priority>0.9</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/bpsc-cce/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/bpsc-cce/interview/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/bpsc-cce/mains/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/bpsc-cce/prelims/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/common-syllabus/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/compare/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/compare/upsc-vs-bpsc/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/compare/upsc-vs-hcs/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/compare/upsc-vs-jpsc/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/compare/upsc-vs-ras/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/compare/upsc-vs-uppcs/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/compare/upsc-vs-wbcs/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/haryana-hcs/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/haryana-hcs/interview/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/haryana-hcs/mains/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/haryana-hcs/prelims/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/jharkhand-jpsc/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/jharkhand-jpsc/interview/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/jharkhand-jpsc/mains/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/jharkhand-jpsc/prelims/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/rajasthan-ras/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/rajasthan-ras/interview/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/rajasthan-ras/mains/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/rajasthan-ras/prelims/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/uppsc-pcs/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/uppsc-pcs/interview/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/uppsc-pcs/mains/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/uppsc-pcs/prelims/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/upsc-cse/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/upsc-cse/interview/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/upsc-cse/mains/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/upsc-cse/prelims/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/wbcs/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/wbcs/interview/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/wbcs/mains/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
+  <url><loc>https://quicksevatool.com/civil-services-exams/wbcs/prelims/</loc><lastmod>2026-12-31</lastmod><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/compress-pdf/</loc><priority>0.9</priority></url>
   <url><loc>https://quicksevatool.com/contact/</loc><priority>0.9</priority></url>
   <url><loc>https://quicksevatool.com/emi-calculator/</loc><priority>0.9</priority></url>
@@ -15,7 +52,7 @@
   <url><loc>https://quicksevatool.com/pdf-tools/</loc><priority>0.9</priority></url>
   <url><loc>https://quicksevatool.com/privacy-policy/</loc><priority>0.9</priority></url>
   <url><loc>https://quicksevatool.com/pyq/</loc><priority>0.9</priority></url>
-  <url><loc>https://quicksevatool.com/pyq/bpsc/</loc><priority>0.9</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/bpsc/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/bpsc/2022/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/bpsc/2023/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/bpsc/2024/</loc><priority>0.85</priority></url>
@@ -28,17 +65,17 @@
   <url><loc>https://quicksevatool.com/pyq/bpsc/mains/2025/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/bpsc/mains/2025/gs-1/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/bpsc/mains/2025/gs-2/</loc><priority>0.85</priority></url>
-  <url><loc>https://quicksevatool.com/pyq/hcs/</loc><priority>0.9</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/hcs/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/hcs/2021/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/hcs/2023/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/hcs/mains/2023/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/hcs/mains/2023/gs-1/</loc><priority>0.85</priority></url>
-  <url><loc>https://quicksevatool.com/pyq/hpas/</loc><priority>0.9</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/hpas/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/hpas/2022/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/hpas/2023/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/hpas/mains/2023/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/hpas/mains/2023/gs-1/</loc><priority>0.85</priority></url>
-  <url><loc>https://quicksevatool.com/pyq/uppcs/</loc><priority>0.9</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/uppcs/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/uppcs/2022/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/uppcs/2023/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/uppcs/2026/</loc><priority>0.85</priority></url>
@@ -53,7 +90,7 @@
   <url><loc>https://quicksevatool.com/pyq/uppcs/mains/2024/gs-4/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/uppcs/mains/2024/gs-5/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/uppcs/mains/2024/gs-6/</loc><priority>0.85</priority></url>
-  <url><loc>https://quicksevatool.com/pyq/upsc/</loc><priority>0.9</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/upsc/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/upsc/2016/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/upsc/2018/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/upsc/2019/</loc><priority>0.85</priority></url>
@@ -130,7 +167,7 @@
   <url><loc>https://quicksevatool.com/pyq/upsc/mains/2026/gs-2/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/upsc/mains/2026/gs-3/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/upsc/mains/2026/gs-4/</loc><priority>0.85</priority></url>
-  <url><loc>https://quicksevatool.com/pyq/wbcs/</loc><priority>0.9</priority></url>
+  <url><loc>https://quicksevatool.com/pyq/wbcs/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/wbcs/2022/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/wbcs/2023/</loc><priority>0.85</priority></url>
   <url><loc>https://quicksevatool.com/pyq/wbcs/mains/2023/</loc><priority>0.85</priority></url>
