@@ -32,10 +32,14 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
   const [selectedExam, setSelectedExam] = useState<ExamId | "all">(initialExam);
   const [selectedTopic, setSelectedTopic] = useState<PyqTopic | "all">("all");
   const [selectedYear, setSelectedYear] = useState<number | "all">(initialYear);
+  const [selectedPaper, setSelectedPaper] = useState<"all" | "gs1" | "csat">("all");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
+    const p = params.get("paper");
+    if (p === "csat") setSelectedPaper("csat");
+    else if (p === "gs1") setSelectedPaper("gs1");
     if (params.get("print") === "1") {
       const timer = setTimeout(() => {
         window.print();
@@ -85,19 +89,38 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
     return counts;
   }, [selectedExam, selectedYear]);
 
+  const paperSplitCounts = useMemo(() => {
+    let gs1 = 0;
+    let csat = 0;
+    for (const q of PYQ_QUESTIONS) {
+      if (selectedExam !== "all" && q.examId !== selectedExam) continue;
+      if (selectedYear !== "all" && q.year !== selectedYear) continue;
+      if (q.paper.toLowerCase().includes("csat")) csat++;
+      else gs1++;
+    }
+    return { gs1, csat };
+  }, [selectedExam, selectedYear]);
+
+  const effectivePaper =
+    isSinglePaperView && paperSplitCounts.gs1 > 0 && paperSplitCounts.csat > 0 && selectedPaper === "all"
+      ? "gs1"
+      : selectedPaper;
+
   const filteredQuestions = useMemo(() => {
     const kw = searchText.trim().toLowerCase();
     return PYQ_QUESTIONS.filter((q) => {
       if (selectedExam !== "all" && q.examId !== selectedExam) return false;
       if (selectedTopic !== "all" && q.topic !== selectedTopic) return false;
       if (selectedYear !== "all" && q.year !== selectedYear) return false;
+      if (effectivePaper === "csat" && !q.paper.toLowerCase().includes("csat")) return false;
+      if (effectivePaper === "gs1" && q.paper.toLowerCase().includes("csat")) return false;
       if (kw) {
         const hay = `${q.question} ${q.options.join(" ")} ${q.topic} ${q.explanation}`.toLowerCase();
         if (!hay.includes(kw)) return false;
       }
       return true;
     }).sort((a, b) => b.year - a.year);
-  }, [selectedExam, selectedTopic, selectedYear, searchText]);
+  }, [selectedExam, selectedTopic, selectedYear, effectivePaper, searchText]);
 
   const handlePrint = () => {
     trackEvent("pyq_print", {
@@ -179,29 +202,58 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
         </div>
 
         {filteredQuestions.length > 0 && (
-          <div className="grid grid-cols-2 sm:inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-semibold w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={() => setPrintWithAnswers(false)}
-              className={`min-h-[34px] px-3 py-1 rounded-lg transition-colors cursor-pointer ${
-                !printWithAnswers
-                  ? "bg-slate-900 text-white shadow-2xs"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              Practice
-            </button>
-            <button
-              type="button"
-              onClick={() => setPrintWithAnswers(true)}
-              className={`min-h-[34px] px-3 py-1 rounded-lg transition-colors cursor-pointer ${
-                printWithAnswers
-                  ? "bg-teal-700 text-white shadow-2xs"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              With Answers
-            </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {isSinglePaperView && paperSplitCounts.gs1 > 0 && paperSplitCounts.csat > 0 && (
+              <div className="grid grid-cols-2 sm:inline-flex rounded-xl border border-teal-200 bg-teal-50/70 p-1 text-[11px] font-bold w-full sm:w-auto">
+                <button
+                  type="button"
+                  onClick={() => setSelectedPaper("gs1")}
+                  className={`min-h-[34px] px-3 py-1 rounded-lg transition-colors cursor-pointer ${
+                    effectivePaper === "gs1"
+                      ? "bg-teal-700 text-white shadow-2xs"
+                      : "text-teal-900 hover:bg-teal-100/70"
+                  }`}
+                >
+                  GS Paper-I ({paperSplitCounts.gs1})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedPaper("csat")}
+                  className={`min-h-[34px] px-3 py-1 rounded-lg transition-colors cursor-pointer ${
+                    effectivePaper === "csat"
+                      ? "bg-teal-700 text-white shadow-2xs"
+                      : "text-teal-900 hover:bg-teal-100/70"
+                  }`}
+                >
+                  CSAT Paper-II ({paperSplitCounts.csat})
+                </button>
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 sm:inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-semibold w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={() => setPrintWithAnswers(false)}
+                className={`min-h-[34px] px-3 py-1 rounded-lg transition-colors cursor-pointer ${
+                  !printWithAnswers
+                    ? "bg-slate-900 text-white shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                Practice
+              </button>
+              <button
+                type="button"
+                onClick={() => setPrintWithAnswers(true)}
+                className={`min-h-[34px] px-3 py-1 rounded-lg transition-colors cursor-pointer ${
+                  printWithAnswers
+                    ? "bg-teal-700 text-white shadow-2xs"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                With Answers
+              </button>
+            </div>
           </div>
         )}
 

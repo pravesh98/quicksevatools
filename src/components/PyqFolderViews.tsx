@@ -544,8 +544,21 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
         <div className="grid gap-4 sm:grid-cols-2">
           {filteredPrelimsYears.map((yr) => {
             const yearQs = examQuestions.filter((q) => q.year === yr);
-            const topics = Array.from(new Set(yearQs.map((q) => q.topic)));
-            const paperName = yearQs[0]?.paper || "Prelims GS Paper";
+            const csatQs = yearQs.filter((q) => q.paper.toLowerCase().includes("csat"));
+            const gs1Qs = yearQs.filter((q) => !q.paper.toLowerCase().includes("csat"));
+            const activeQs =
+              prelimsPaperFilter === "csat" ? csatQs : prelimsPaperFilter === "gs1" ? gs1Qs : yearQs;
+            const topics = Array.from(new Set(activeQs.map((q) => q.topic)));
+            const paperName =
+              prelimsPaperFilter === "csat"
+                ? "CSAT (Paper-II)"
+                : gs1Qs[0]?.paper || yearQs[0]?.paper || "Prelims GS Paper";
+            const targetHref =
+              prelimsPaperFilter === "csat" ? `/pyq/${exam.id}/${yr}/?paper=csat` : `/pyq/${exam.id}/${yr}/`;
+            const printHref =
+              prelimsPaperFilter === "csat"
+                ? `/pyq/${exam.id}/${yr}/?paper=csat&print=1`
+                : `/pyq/${exam.id}/${yr}/?print=1`;
 
             return (
               <div
@@ -561,23 +574,23 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                   </div>
                   <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-teal-700 transition-colors">
                     <Link
-                      href={`/pyq/${exam.id}/${yr}/`}
+                      href={targetHref}
                       className="after:absolute after:inset-0 focus:outline-none"
                     >
-                      {exam.shortName} {yr} Prelims Question Paper
+                      {exam.shortName} {yr} {prelimsPaperFilter === "csat" ? "CSAT (Paper-II)" : "Prelims"} Question Paper
                     </Link>
                   </h3>
                   <p className="text-xs text-slate-500">
-                    {yearQs.length > 0
-                      ? `Topics: ${topics.join(" • ")} (${yearQs.length} ${yearQs.length === 1 ? "Question" : "Questions"})`
-                      : `Official ${exam.shortName} ${yr} Prelims PDF Booklet (GS-I & CSAT)`}
+                    {activeQs.length > 0
+                      ? `Topics: ${topics.join(" • ")} (${activeQs.length} ${activeQs.length === 1 ? "Question" : "Questions"})`
+                      : `Official ${exam.shortName} ${yr} ${prelimsPaperFilter === "csat" ? "CSAT Paper-II" : "Prelims"} PDF Booklet`}
                   </p>
                 </div>
 
                 {/* 2 Action Buttons: Download PDF & Practice Exam */}
                 <div className="relative z-10 grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
                   <Link
-                    href={`/pyq/${exam.id}/${yr}/?print=1`}
+                    href={printHref}
                     rel="nofollow"
                     className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold transition-colors"
                   >
@@ -585,7 +598,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                     <span>Download PDF</span>
                   </Link>
                   <Link
-                    href={`/pyq/${exam.id}/${yr}/`}
+                    href={targetHref}
                     className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-colors"
                   >
                     <PlayCircle className="w-4 h-4 text-teal-400 shrink-0" />
