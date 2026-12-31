@@ -3,6 +3,7 @@ import upsc2025Csat from "./pyq/upsc_2025_csat.json";
 import upsc2024Csat from "./pyq/upsc_2024_csat.json";
 import upsc2023Csat from "./pyq/upsc_2023_csat.json";
 import upsc2022Csat from "./pyq/upsc_2022_csat.json";
+import upsc2021Csat from "./pyq/upsc_2021_csat.json";
 import upsc2020Csat from "./pyq/upsc_2020_csat.json";
 import upsc2019Csat from "./pyq/upsc_2019_csat.json";
 import uppcs2024Mains from "./pyq/uppcs_2024_mains.json";
@@ -10288,6 +10289,7 @@ export const PYQ_QUESTIONS: PyqQuestion[] = [
   ...(upsc2024Csat as unknown as PyqQuestion[]),
   ...(upsc2023Csat as unknown as PyqQuestion[]),
   ...(upsc2022Csat as unknown as PyqQuestion[]),
+  ...(upsc2021Csat as unknown as PyqQuestion[]),
   ...(upsc2020Csat as unknown as PyqQuestion[]),
   ...(upsc2019Csat as unknown as PyqQuestion[]),
 ];
