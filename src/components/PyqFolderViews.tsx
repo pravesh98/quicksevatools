@@ -21,6 +21,12 @@ function matchesSmartQuery(haystack: string, query: string): boolean {
   if (tokens.length === 0) return true;
   const normalized = haystack
     .toLowerCase()
+    .replace(/\bupsc\s*cse\b/g, "upsc cse ias civil services")
+    .replace(/\buppcs\b/g, "uppcs uppsc up pcs")
+    .replace(/\bbpsc\b/g, "bpsc bihar pcs 71st 70th 69th")
+    .replace(/\bharyana\s*pcs\b/g, "haryana pcs hcs hpsc")
+    .replace(/\bwbcs\b/g, "wbcs wbpsc west bengal")
+    .replace(/\bhpas\b/g, "hpas hppsc himachal pcs")
     .replace(/\bgs-?i\b/g, "gs-i gs1 gs-1")
     .replace(/\bgs-?ii\b/g, "gs-ii gs2 gs-2")
     .replace(/\bgs-?iii\b/g, "gs-iii gs3 gs-3")

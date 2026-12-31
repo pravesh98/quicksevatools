@@ -5,6 +5,7 @@ import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { ToolGuideSection } from "@/components/ToolGuideSection";
 import { ExamYearsFolderView } from "@/components/PyqFolderViews";
 import { EXAMS, type ExamId } from "@/data/pyqData";
+import { buildExamHubSeo } from "@/data/pyqSeo";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 interface Props {
@@ -19,27 +20,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { exam } = await params;
   const meta = EXAMS.find((e) => e.id === exam);
   if (!meta) return {};
+  const seo = buildExamHubSeo(meta.id, meta.shortName, meta.commission);
 
   return {
-    title: `${meta.shortName} Topic-Wise PYQs — Prelims Questions & Printable A4 PDF`,
-    description: meta.description,
-    keywords: [
-      `${meta.shortName.toLowerCase()} pyq`,
-      `${meta.shortName.toLowerCase()} topic wise previous year questions`,
-      `${meta.shortName.toLowerCase()} prelims paper pdf`,
-      `${meta.commission.toLowerCase()} pyq`,
-    ],
+    title: seo.title,
+    description: seo.description,
+    keywords: seo.keywords,
     alternates: { canonical: `${SITE_CONFIG.domain}/pyq/${meta.id}/` },
     openGraph: {
-      title: `${meta.shortName} Topic-Wise PYQs — Prelims Questions & Printable A4 PDF`,
-      description: meta.description,
+      title: seo.title,
+      description: seo.description,
       url: `${SITE_CONFIG.domain}/pyq/${meta.id}/`,
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${meta.shortName} Topic-Wise PYQs & Printable A4 PDF`,
-      description: meta.description,
+      title: seo.title,
+      description: seo.description,
     },
   };
 }

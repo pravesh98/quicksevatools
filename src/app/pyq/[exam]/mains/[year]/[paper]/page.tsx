@@ -12,6 +12,7 @@ import {
   slugToMainsPaper,
   type ExamId,
 } from "@/data/pyqData";
+import { buildMainsPaperSeo } from "@/data/pyqSeo";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 interface Props {
@@ -48,28 +49,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const paperQs = MAINS_QUESTIONS.filter(
     (q) => q.examId === meta.id && q.year === yearNum && q.paper === paperType
   );
-  const countLabel = paperQs.length > 0 ? ` (${paperQs.length} Questions)` : "";
+  const seo = buildMainsPaperSeo(
+    meta.id,
+    meta.shortName,
+    meta.commission,
+    yearNum,
+    paperType,
+    paperQs.length
+  );
 
   return {
-    title: `${meta.shortName} ${yearNum} Mains ${paperType} Question Paper${countLabel} — A4 PDF`,
-    description: `Read all ${paperQs.length > 0 ? `${paperQs.length} verbatim ` : ""}${meta.shortName} ${yearNum} Mains ${paperType} questions with marks, word limits, answer-writing approach hints, and free A4 PDF print.`,
-    keywords: [
-      `${meta.shortName.toLowerCase()} ${yearNum} mains ${paperType.toLowerCase()} question paper`,
-      `${meta.shortName.toLowerCase()} ${yearNum} ${paperType.toLowerCase()} verbatim questions`,
-      `${meta.shortName.toLowerCase()} mains ${paperType.toLowerCase()} ${yearNum} pdf`,
-      `${meta.commission.toLowerCase()} ${yearNum} ${paperType.toLowerCase()}`,
-    ],
+    title: seo.title,
+    description: seo.description,
+    keywords: seo.keywords,
     alternates: { canonical: `${SITE_CONFIG.domain}/pyq/${meta.id}/mains/${yearNum}/${paper}/` },
     openGraph: {
-      title: `${meta.shortName} ${yearNum} Mains ${paperType} Question Paper (A4 PDF)`,
-      description: `Complete ${meta.shortName} ${yearNum} Mains ${paperType} questions with marks, word limits, approach hints, and printable A4 PDF.`,
+      title: seo.title,
+      description: seo.description,
       url: `${SITE_CONFIG.domain}/pyq/${meta.id}/mains/${yearNum}/${paper}/`,
       type: "article",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${meta.shortName} ${yearNum} Mains ${paperType} Question Paper`,
-      description: `Practice ${meta.shortName} ${yearNum} Mains ${paperType} questions with marks, word limits, and printable A4 PDF.`,
+      title: seo.title,
+      description: seo.description,
     },
   };
 }
@@ -83,6 +86,14 @@ export default async function ExamMainsIndividualPaperPage({ params }: Props) {
 
   const paperQs = MAINS_QUESTIONS.filter(
     (q) => q.examId === meta.id && q.year === yearNum && q.paper === paperType
+  );
+  const seo = buildMainsPaperSeo(
+    meta.id,
+    meta.shortName,
+    meta.commission,
+    yearNum,
+    paperType,
+    paperQs.length
   );
 
   return (
@@ -117,6 +128,10 @@ export default async function ExamMainsIndividualPaperPage({ params }: Props) {
           title={`${meta.shortName} ${yearNum} Mains ${paperType} Guide`}
           intro={`Official Mains question papers are published by ${meta.commission} (${meta.officialPapersUrl}).`}
           points={[
+            {
+              heading: "Common Search Terms Covered",
+              text: `Also searched as: ${seo.alsoSearchedAs}.`,
+            },
             {
               heading: "Timed Answer Writing Mode",
               text: "Switch to 'Practice (Questions)' and print the A4 sheet without approach hints for timed 150/250-word practice.",

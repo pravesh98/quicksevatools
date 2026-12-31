@@ -6,31 +6,42 @@ import { PyqExamFoldersGrid } from "@/components/PyqFolderViews";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
-  title: "UPSC, UPPCS, BPSC, Haryana, WBCS & HPAS Topic-Wise PYQs (Free Printable PDF)",
+  title:
+    "UPSC, IAS / CSE Prelims & Mains PYQs + State PCS (UPPCS, BPSC, HCS, WBCS, HPAS) — Free A4 PDF",
   description:
-    "Practice topic-wise Previous Year Questions (PYQs) for UPSC CSE, UPPCS, BPSC, Haryana PCS (HCS), WBCS, and HPAS Prelims with official answer keys and A4 Print / Save as PDF.",
+    "Practice UPSC Prelims & Mains PYQs (IAS / CSE Pre GS Paper-I, CSAT Paper-II, GS 1-4, Essay) and State PCS papers (UPPCS / UPPSC, 70th & 71st BPSC, HPSC HCS, WBCS, HPAS) with official answer keys and free A4 PDF print.",
   keywords: [
-    "upsc topic wise pyq",
-    "uppcs previous year question paper topic wise",
+    "upsc prelims pyq",
+    "prelims upsc pyq",
+    "ias prelims 2026",
+    "cse prelims 2026",
+    "upsc prelims 2026",
+    "upsc pyq 2026",
+    "upsc csat previous year question paper",
+    "upsc mains previous year question paper",
+    "uppcs previous year question paper",
+    "uppsc pcs prelims pyq",
+    "71st bpsc prelims 2025",
+    "70th bpsc prelims 2024",
     "bpsc pyq prelims",
-    "haryana pcs hcs pyq",
-    "wbcs previous year question",
-    "hpas himachal pcs pyq",
+    "haryana pcs hcs hpsc pyq",
+    "wbcs wbpsc previous year question",
+    "hpas hppsc himachal pcs pyq",
     "printable upsc pyq pdf",
   ],
   alternates: { canonical: `${SITE_CONFIG.domain}/pyq/` },
   openGraph: {
-    title: "UPSC, UPPCS, BPSC, Haryana, WBCS & HPAS Topic-Wise PYQs (Free Printable PDF)",
+    title: "UPSC (IAS / CSE) & State PCS PYQs — Prelims, CSAT & Mains (Free A4 PDF)",
     description:
-      "Practice topic-wise Previous Year Questions (PYQs) for UPSC CSE, UPPCS, BPSC, Haryana PCS (HCS), WBCS, and HPAS Prelims with official answer keys and A4 Print / Save as PDF.",
+      "Practice UPSC IAS/CSE Prelims, CSAT & Mains PYQs plus UPPCS, BPSC, HPSC HCS, WBCS, and HPAS papers with official answer keys and free A4 Print / Save as PDF.",
     url: `${SITE_CONFIG.domain}/pyq/`,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "UPSC & State PCS Topic-Wise PYQs (Free Printable PDF)",
+    title: "UPSC (IAS / CSE) & State PCS PYQs — Prelims & Mains PDF",
     description:
-      "Practice UPSC CSE, UPPCS, BPSC, HCS, WBCS & HPAS Prelims PYQs topic-wise or save clean A4 PDFs.",
+      "Practice UPSC IAS/CSE, UPPCS, BPSC, HCS, WBCS & HPAS Prelims & Mains PYQs or save clean A4 PDFs.",
   },
 };
 

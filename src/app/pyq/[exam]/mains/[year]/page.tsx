@@ -5,6 +5,7 @@ import { SeoJsonLd, PyqQuestionsJsonLd } from "@/components/SeoJsonLd";
 import { ToolGuideSection } from "@/components/ToolGuideSection";
 import { MainsPaperClient } from "@/components/MainsPaperClient";
 import { EXAMS, MAINS_QUESTIONS, OFFICIAL_PAPER_PDFS, type ExamId } from "@/data/pyqData";
+import { buildMainsYearSeo } from "@/data/pyqSeo";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 interface Props {
@@ -34,27 +35,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const meta = EXAMS.find((e) => e.id === exam);
   const yearNum = Number(year);
   if (!meta || !Number.isFinite(yearNum)) return {};
+  const yearMainsQs = MAINS_QUESTIONS.filter((q) => q.examId === meta.id && q.year === yearNum);
+  const seo = buildMainsYearSeo(meta.id, meta.shortName, meta.commission, yearNum, yearMainsQs.length);
 
   return {
-    title: `${meta.shortName} ${yearNum} Mains Question Paper (GS & Essay) — Free A4 PDF`,
-    description: `Practice ${meta.shortName} ${yearNum} Mains descriptive questions with marks, word limits, answer-writing approach hints, and printable A4 PDF.`,
-    keywords: [
-      `${meta.shortName.toLowerCase()} ${yearNum} mains question paper`,
-      `${meta.shortName.toLowerCase()} mains pyq ${yearNum}`,
-      `${meta.shortName.toLowerCase()} mains gs paper pdf`,
-      `${meta.commission.toLowerCase()} mains ${yearNum}`,
-    ],
+    title: seo.title,
+    description: seo.description,
+    keywords: seo.keywords,
     alternates: { canonical: `${SITE_CONFIG.domain}/pyq/${meta.id}/mains/${yearNum}/` },
     openGraph: {
-      title: `${meta.shortName} ${yearNum} Mains Question Paper — Free A4 PDF`,
-      description: `Practice ${meta.shortName} ${yearNum} Mains descriptive questions with marks, word limits, approach hints, and printable A4 PDF.`,
+      title: seo.title,
+      description: seo.description,
       url: `${SITE_CONFIG.domain}/pyq/${meta.id}/mains/${yearNum}/`,
       type: "article",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${meta.shortName} ${yearNum} Mains Question Paper (A4 PDF)`,
-      description: `Practice ${meta.shortName} ${yearNum} Mains descriptive questions with marks, word limits, and printable A4 PDF.`,
+      title: seo.title,
+      description: seo.description,
     },
   };
 }
