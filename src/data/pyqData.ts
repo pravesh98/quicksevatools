@@ -1,4 +1,5 @@
 import officialPapersData from "./officialPapers.json";
+import upsc2026Csat from "./pyq/upsc_2026_csat.json";
 import upsc2025Csat from "./pyq/upsc_2025_csat.json";
 import upsc2024Csat from "./pyq/upsc_2024_csat.json";
 import upsc2023Csat from "./pyq/upsc_2023_csat.json";
@@ -48,7 +49,7 @@ export interface PyqQuestion {
   topic: PyqTopic;
   question: string;
   options: [string, string, string, string];
-  answerIndex: 0 | 1 | 2 | 3;
+  answerIndex: 0 | 1 | 2 | 3 | null;
   explanation: string;
 }
 
@@ -839,7 +840,7 @@ const CORE_PRELIMS_QUESTIONS: PyqQuestion[] = [
     topic: "Science & Tech",
     question: "Which of the following international conventions have not been ratified by India? 1. Employment Policy Convention 2. Abolition of Forced Labour Convention 3. International \u2022Convention on the Protection of the Rights of All Migrant Workers and Members of Their Families 4. Geneva Convention Relative to the Protection of Civilian Persons in Time of War 5. Convention on Reduction of Statelessness Select the answer using the code given below :",
     options: ["2 and 4", "1 and 2", "3 and 4 only", "3, 4 and 5"],
-    answerIndex: 0,
+    answerIndex: null,
     explanation: "Official UPSC CSE Prelims 2026 GS Paper-I (Set A, Q64): Officially dropped from evaluation by UPSC.",
   },
   {
@@ -2557,7 +2558,7 @@ const CORE_PRELIMS_QUESTIONS: PyqQuestion[] = [
     topic: "Environment & Ecology",
     question: "Consider the following statements : Statement-I: The Indian Flying Fox is placed under the \"vermin\" category in the Wild Life (Protection) Act, 1972. Statement-II: The Indian Flying Fox feeds on the blood of other animals. Which one of the following is correct in respect of the above statements?",
     options: ["Both Statement-I and Statement-II are correct and Statement-II explains Statement-I", "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I", "Statement-I is correct, but Statement-II is incorrect", "Statement-I is incorrect, but Statement-II is correct"],
-    answerIndex: 0,
+    answerIndex: null,
     explanation: "Official UPSC CSE Prelims 2024 GS Paper-I (Set A, Q20): Officially dropped from evaluation by UPSC.",
   },
   {
@@ -2909,7 +2910,7 @@ const CORE_PRELIMS_QUESTIONS: PyqQuestion[] = [
     topic: "Current Affairs",
     question: "Consider the following statements : Statement-I: Syndicated lending spreads the risk of borrower default across multiple lenders. Statement-II: The syndicated loan can be a fixed amount/lump sum of funds, but cannot be a credit line. Which one of the following is correct in respect of the above statements?",
     options: ["Both Statement-I and Statement-II are correct and Statement-II explains Statement-I", "Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I", "Statement-I is correct, but Statement-II is incorrect", "Statement-I is incorrect, but Statement-II is correct KSPC-P-GSPO (23 - A)"],
-    answerIndex: 0,
+    answerIndex: null,
     explanation: "Official UPSC CSE Prelims 2024 GS Paper-I (Set A, Q52): Officially dropped from evaluation by UPSC.",
   },
   {
@@ -2964,7 +2965,7 @@ const CORE_PRELIMS_QUESTIONS: PyqQuestion[] = [
     topic: "Economy",
     question: "With reference to revenue collection by Cornwallis, consider the following statements: 1. Under the Ryotwari Settlement of revenue collection, the peasants were exempted from revenue payment in case of bad harvests or natural calamities. 2. Under the Permanent Settlement in Bengal, if the Zamindar failed to pay his revenues to the state, on or before the fixed date, he would be removed from his Zamindari. Which of the statements given above is/are correct?",
     options: ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"],
-    answerIndex: 0,
+    answerIndex: null,
     explanation: "Official UPSC CSE Prelims 2024 GS Paper-I (Set A, Q57): Officially dropped from evaluation by UPSC.",
   },
   {
@@ -3812,7 +3813,7 @@ const CORE_PRELIMS_QUESTIONS: PyqQuestion[] = [
     topic: "Indian Polity",
     question: "In India, which one of the following Constitutional Amendments was widely believed to be enacted to overcome the judicial interpretations of the Fundamental Rights?",
     options: ["Ist Amendment", "42nd Amendment", "44th Amendment", "86th Amendment"],
-    answerIndex: 0,
+    answerIndex: null,
     explanation: "Official UPSC CSE Prelims 2023 GS Paper-I (Set A, Q34): Officially dropped from evaluation by UPSC.",
   },
   {
@@ -5210,7 +5211,7 @@ const CORE_PRELIMS_QUESTIONS: PyqQuestion[] = [
     topic: "Science & Tech",
     question: "Consider the following statements: 1. Tight monetary policy of US Federal Reserve could lead to capital flight. 2. Capital flight may increase the interest cost of firms with existing External Commercial Borrowings (ECBs). 3. Devaluation of domestic currency decreases the currency risk associated with ECBs. Which of the statements given above are correct?",
     options: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
-    answerIndex: 0,
+    answerIndex: null,
     explanation: "Official UPSC CSE Prelims 2022 GS Paper-I (Set A, Q61): Officially dropped from evaluation by UPSC.",
   },
   {
@@ -6520,7 +6521,7 @@ const CORE_PRELIMS_QUESTIONS: PyqQuestion[] = [
     topic: "Indian Polity",
     question: "Consider the following statements 1. In India, there is no law restricting the candidates from contesting in one Lok Sabha election from three constituencies. 2. In 1991 Lok Sabha Election, Shri Devi Lal contested from three Lok Sabha constituencies. 3. As per the existing rules, if a candidate contests in one Lok Sabha election from many constituencies, his/her party should bear the cost of beelections to the constituencies vacated by him/her in the event of him/her winning in all the constituencies. Which of the statements given above is /are correct?",
     options: ["1 only", "2 only", "1 and 3", "2 and 3 35 [ P.T.O."],
-    answerIndex: 0,
+    answerIndex: null,
     explanation: "Official UPSC CSE Prelims 2021 GS Paper-I (Set A, Q80): Officially dropped from evaluation by UPSC.",
   },
   {
@@ -7038,7 +7039,7 @@ const CORE_PRELIMS_QUESTIONS: PyqQuestion[] = [
     topic: "Indian Polity",
     question: "The Gandhi-Irwin Pact included which of the following ? 1. Invitation to Congress to participate in the Round Table Conference 2. Withdrawal of Ordinances promulgated 30. in connection with the Civil Disobedience Movement 3. Acceptance of Gandhiji's suggestion for enquiry into police excesses 4. Release of only those prisoners who were not charged with violence Select the correct answer using the code given below",
     options: ["1 only", "1, 2 and 4 only", "3 only", "2, 3 and 4 only"],
-    answerIndex: 0,
+    answerIndex: null,
     explanation: "Official UPSC CSE Prelims 2020 GS Paper-I (Set A, Q27): Officially dropped from evaluation by UPSC.",
   },
   {
@@ -7313,7 +7314,7 @@ const CORE_PRELIMS_QUESTIONS: PyqQuestion[] = [
     topic: "Economy",
     question: "With reference to the international trade of India at present, which of the following statements is/are correct? 1. India's merchandise exports are less than its merchandise imports. 2. India's imports of iron and steel, chemicals, fertilisers and machinery have decreased in recent years. 3. India's exports of services are more than its imports of services. 4. India suffers from overall trade/current account deficit. Select the correct answer using the code given below:",
     options: ["1 and 2 only", "2 and 4 only", "3 only", "1, 3 and 4 only"],
-    answerIndex: 0,
+    answerIndex: null,
     explanation: "Official UPSC CSE Prelims 2020 GS Paper-I (Set A, Q52): Officially dropped from evaluation by UPSC.",
   },
   {
@@ -10258,6 +10259,8 @@ const CORE_PRELIMS_QUESTIONS: PyqQuestion[] = [
 
 export const PYQ_QUESTIONS: PyqQuestion[] = [
   ...CORE_PRELIMS_QUESTIONS,
+  // ── UPSC CSE CSAT (Paper-II) 2018-2026 ────────────────────────────────────
+  ...(upsc2026Csat as unknown as PyqQuestion[]),
   ...(upsc2025Csat as unknown as PyqQuestion[]),
   ...(upsc2024Csat as unknown as PyqQuestion[]),
   ...(upsc2023Csat as unknown as PyqQuestion[]),

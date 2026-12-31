@@ -472,13 +472,16 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
                 <div className="grid gap-2 sm:grid-cols-2">
                   {loc.options.map((opt, optIdx) => {
                     const letter = String.fromCharCode(65 + optIdx);
-                    const isCorrect = optIdx === q.answerIndex;
+                    const hasOfficialKey = q.answerIndex !== null && q.answerIndex !== undefined;
+                    const isCorrect = hasOfficialKey && optIdx === q.answerIndex;
                     const isPicked = picked === optIdx;
 
                     let optionStyle =
                       "border-slate-200 bg-slate-50/60 hover:bg-white text-slate-800";
                     if (isPicked) {
-                      optionStyle = isCorrect
+                      optionStyle = !hasOfficialKey
+                        ? "border-teal-500 bg-teal-50 text-teal-900 font-semibold"
+                        : isCorrect
                         ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold"
                         : "border-rose-400 bg-rose-50 text-rose-900";
                     } else if (isRevealed && isCorrect) {
@@ -529,8 +532,16 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
                   <div className="font-bold text-emerald-900 flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>
-                      {medium === "hi" ? "सही उत्तर:" : "Answer:"} ({String.fromCharCode(65 + q.answerIndex)}){" "}
-                      {loc.options[q.answerIndex]}
+                      {q.answerIndex !== null && q.answerIndex !== undefined ? (
+                        <>
+                          {medium === "hi" ? "सही उत्तर:" : "Answer:"} ({String.fromCharCode(65 + q.answerIndex)}){" "}
+                          {loc.options[q.answerIndex]}
+                        </>
+                      ) : medium === "hi" ? (
+                        "आधिकारिक उत्तर कुंजी उपलब्ध नहीं / प्रश्न हटाया गया — चिह्नित नहीं"
+                      ) : (
+                        "Official Answer Key Pending / Question Dropped — Not marked"
+                      )}
                     </span>
                   </div>
                   <p className="leading-relaxed text-slate-600">{loc.explanation}</p>

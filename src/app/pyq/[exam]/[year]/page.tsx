@@ -90,7 +90,10 @@ export default async function ExamYearPyqPage({ params }: Props) {
         path={`/pyq/${meta.id}/${yearNum}/`}
         questions={yearQs.map((q) => ({
           question: q.question,
-          answerText: `${q.options[q.answerIndex]} — ${q.explanation}`,
+          answerText:
+            q.answerIndex !== null && q.answerIndex !== undefined
+              ? `${q.options[q.answerIndex]} — ${q.explanation}`
+              : q.explanation,
         }))}
       />
       <PyqBankClient initialExam={meta.id} initialYear={yearNum} />
