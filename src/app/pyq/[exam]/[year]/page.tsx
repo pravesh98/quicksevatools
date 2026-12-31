@@ -35,11 +35,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const yearNum = Number(year);
   if (!meta || !Number.isFinite(yearNum)) return {};
 
+  const yearQs = PYQ_QUESTIONS.filter((q) => q.examId === meta.id && q.year === yearNum);
+  const countLabel = yearQs.length > 0 ? ` (${yearQs.length} Questions & Official Key)` : "";
+
   return {
-    title: `${meta.shortName} ${yearNum} Prelims Question Paper & Topic-Wise PYQs (A4 PDF)`,
-    description: `Practice ${meta.shortName} ${yearNum} Prelims Previous Year Questions topic-wise with official answer keys and free A4 Print / Save as PDF.`,
+    title: `${meta.shortName} ${yearNum} Prelims Question Paper${countLabel} — Practice & A4 PDF`,
+    description: `Read and practice all ${yearQs.length > 0 ? `${yearQs.length} verbatim ` : ""}${meta.shortName} ${yearNum} Prelims GS Paper-I Previous Year Questions with official answer keys, explanations, and free A4 Print / Save as PDF.`,
     keywords: [
       `${meta.shortName.toLowerCase()} ${yearNum} question paper`,
+      `${meta.shortName.toLowerCase()} ${yearNum} prelims gs paper 1 questions with answers`,
       `${meta.shortName.toLowerCase()} ${yearNum} prelims pyq`,
       `${meta.shortName.toLowerCase()} ${yearNum} answer key pdf`,
       `${meta.commission.toLowerCase()} ${yearNum} paper`,

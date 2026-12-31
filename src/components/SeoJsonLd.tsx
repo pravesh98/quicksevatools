@@ -94,6 +94,7 @@ export function PyqQuestionsJsonLd({
     hasPart: questions.map((q) => ({
       "@type": "Question",
       name: q.question,
+      text: q.question,
       acceptedAnswer: {
         "@type": "Answer",
         text: q.answerText,

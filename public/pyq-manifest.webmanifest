@@ -1,0 +1,25 @@
+{
+  "name": "QuickSeva PYQ Bank — UPSC & State PCS",
+  "short_name": "QuickSeva PYQ",
+  "description": "Practice UPSC CSE, UPPCS, BPSC, HCS, WBCS & HPAS Prelims and Mains Previous Year Questions with official answer keys and A4 PDF print.",
+  "id": "/pyq/",
+  "start_url": "/pyq/",
+  "scope": "/pyq/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "/pyq-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pyq-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

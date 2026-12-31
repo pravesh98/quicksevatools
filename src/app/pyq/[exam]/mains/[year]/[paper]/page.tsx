@@ -45,11 +45,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const paperType = slugToMainsPaper(paper);
   if (!meta || !Number.isFinite(yearNum) || !paperType) return {};
 
+  const paperQs = MAINS_QUESTIONS.filter(
+    (q) => q.examId === meta.id && q.year === yearNum && q.paper === paperType
+  );
+  const countLabel = paperQs.length > 0 ? ` (${paperQs.length} Questions)` : "";
+
   return {
-    title: `${meta.shortName} ${yearNum} Mains ${paperType} Question Paper (A4 PDF)`,
-    description: `Practice ${meta.shortName} ${yearNum} Mains ${paperType} questions with marks, word limits, answer-writing approach hints, and free A4 PDF print.`,
+    title: `${meta.shortName} ${yearNum} Mains ${paperType} Question Paper${countLabel} — A4 PDF`,
+    description: `Read all ${paperQs.length > 0 ? `${paperQs.length} verbatim ` : ""}${meta.shortName} ${yearNum} Mains ${paperType} questions with marks, word limits, answer-writing approach hints, and free A4 PDF print.`,
     keywords: [
       `${meta.shortName.toLowerCase()} ${yearNum} mains ${paperType.toLowerCase()} question paper`,
+      `${meta.shortName.toLowerCase()} ${yearNum} ${paperType.toLowerCase()} verbatim questions`,
       `${meta.shortName.toLowerCase()} mains ${paperType.toLowerCase()} ${yearNum} pdf`,
       `${meta.commission.toLowerCase()} ${yearNum} ${paperType.toLowerCase()}`,
     ],
