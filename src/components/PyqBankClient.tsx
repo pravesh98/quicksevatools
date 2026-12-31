@@ -22,7 +22,6 @@ import {
   type PyqTopic,
 } from "@/data/pyqData";
 import { trackEvent } from "@/lib/analytics";
-import { PyqMediumToggle } from "@/components/PyqMediumToggle";
 import {
   usePyqMedium,
   EXAM_HI_META,
@@ -207,7 +206,6 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <PyqMediumToggle medium={medium} onChange={setMedium} />
             {filteredQuestions.length > 0 && (
               <button
                 type="button"

@@ -20,7 +20,6 @@ import {
   type MainsPaperType,
 } from "@/data/pyqData";
 import { trackEvent } from "@/lib/analytics";
-import { PyqMediumToggle } from "@/components/PyqMediumToggle";
 import {
   usePyqMedium,
   EXAM_HI_META,
@@ -143,7 +142,6 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
               : `${examMeta.shortName} ${year} Mains ${paper || ""}`}
           </h1>
           <div className="flex items-center gap-2 shrink-0">
-            <PyqMediumToggle medium={medium} onChange={setMedium} />
             {questions.length > 0 && (
               <button
                 type="button"

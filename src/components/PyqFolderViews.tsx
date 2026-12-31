@@ -14,7 +14,6 @@ import {
   type MainsPaperType,
 } from "@/data/pyqData";
 import { usePyqMedium, EXAM_HI_META } from "@/data/pyqI18n";
-import { PyqMediumToggle } from "@/components/PyqMediumToggle";
 
 function matchesSmartQuery(haystack: string, query: string): boolean {
   const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -118,7 +117,6 @@ export function PyqExamFoldersGrid() {
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>{isHi ? "होम पर वापस" : "Back to Home"}</span>
         </Link>
-        <PyqMediumToggle medium={medium} onChange={setMedium} />
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs space-y-3">
@@ -418,7 +416,6 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>{isHi ? "सभी परीक्षाओं पर वापस" : "Back to PYQ Papers"}</span>
         </Link>
-        <PyqMediumToggle medium={medium} onChange={setMedium} />
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6 shadow-xs space-y-3">

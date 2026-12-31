@@ -108,64 +108,103 @@ export function Navbar() {
           )}
         </Link>
 
-        {/* Clean Category Desktop Dropdowns */}
+        {/* Clean Category Desktop Dropdowns (or focused links on Exam/PYQ portal) */}
         <nav className="hidden lg:flex items-center gap-2 text-sm font-semibold text-slate-700">
-          {NAV_GROUPS.map((group) => {
-            const isOpen = openGroup === group;
-            const items = EXTRA_LINKS_BY_GROUP[group];
-            const hasActive = items.some((i) => pathname?.startsWith(i.href.replace(/\/$/, "")));
-            return (
-              <div key={group} className="relative">
-                <button
-                  type="button"
-                  onClick={() => setOpenGroup(isOpen ? null : group)}
-                  className={`inline-flex items-center gap-1 rounded-lg px-3.5 py-2 transition-colors cursor-pointer ${
-                    isOpen || hasActive
-                      ? "bg-purple-50 text-purple-700"
-                      : "hover:bg-slate-100 hover:text-slate-900"
-                  }`}
-                >
-                  <span>{group}</span>
-                  <ChevronDown
-                    className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`}
-                  />
-                </button>
+          {isExamPortal ? (
+            <>
+              <Link
+                href="/pyq/"
+                className={`rounded-lg px-3.5 py-2 transition-colors ${
+                  isPyqPortal
+                    ? "bg-teal-50 text-teal-800"
+                    : "hover:bg-slate-100 hover:text-slate-900"
+                }`}
+              >
+                PYQs
+              </Link>
+              <Link
+                href="/civil-services-exams/"
+                className={`rounded-lg px-3.5 py-2 transition-colors ${
+                  isExamDirPortal
+                    ? "bg-teal-50 text-teal-800"
+                    : "hover:bg-slate-100 hover:text-slate-900"
+                }`}
+              >
+                Exam Patterns
+              </Link>
+              <Link
+                href="/upsc-photo-resizer/"
+                className="rounded-lg px-3.5 py-2 transition-colors hover:bg-slate-100 hover:text-slate-900"
+              >
+                Photo Resizer
+              </Link>
+              <Link
+                href="/"
+                className="rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+              >
+                QuickSevaTool ↗
+              </Link>
+            </>
+          ) : (
+            <>
+              {NAV_GROUPS.map((group) => {
+                const isOpen = openGroup === group;
+                const items = EXTRA_LINKS_BY_GROUP[group];
+                const hasActive = items.some((i) => pathname?.startsWith(i.href.replace(/\/$/, "")));
+                return (
+                  <div key={group} className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setOpenGroup(isOpen ? null : group)}
+                      className={`inline-flex items-center gap-1 rounded-lg px-3.5 py-2 transition-colors cursor-pointer ${
+                        isOpen || hasActive
+                          ? "bg-purple-50 text-purple-700"
+                          : "hover:bg-slate-100 hover:text-slate-900"
+                      }`}
+                    >
+                      <span>{group}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`}
+                      />
+                    </button>
 
-                {isOpen && (
-                  <div className="absolute right-0 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg z-50">
-                    {items.map((item) => {
-                      const active = pathname === item.href;
-                      return (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          onClick={() => setOpenGroup(null)}
-                          className={`block rounded-lg px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
-                            active
-                              ? "bg-purple-50 text-purple-700 font-semibold"
-                              : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
-                          }`}
-                        >
-                          {item.label}
-                        </Link>
-                      );
-                    })}
+                    {isOpen && (
+                      <div className="absolute right-0 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg z-50">
+                        {items.map((item) => {
+                          const active = pathname === item.href;
+                          return (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              onClick={() => setOpenGroup(null)}
+                              className={`block rounded-lg px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
+                                active
+                                  ? "bg-purple-50 text-purple-700 font-semibold"
+                                  : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                              }`}
+                            >
+                              {item.label}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-            );
-          })}
+                );
+              })}
 
-          <Link
-            href="/contact/"
-            className={`rounded-lg px-3.5 py-2 transition-colors ${
-              pathname === "/contact/"
-                ? "bg-purple-50 text-purple-700"
-                : "hover:bg-slate-100 hover:text-slate-900"
-            }`}
-          >
-            Contact
-          </Link>
+              <Link
+                href="/contact/"
+                className={`rounded-lg px-3.5 py-2 transition-colors ${
+                  pathname === "/contact/"
+                    ? "bg-purple-50 text-purple-700"
+                    : "hover:bg-slate-100 hover:text-slate-900"
+                }`}
+              >
+                Contact
+              </Link>
+            </>
+          )}
         </nav>
 
         <button
@@ -181,32 +220,71 @@ export function Navbar() {
       {/* Grouped Mobile Drawer */}
       {mobileOpen && (
         <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-4 shadow-lg max-h-[80vh] overflow-y-auto">
-          {NAV_GROUPS.map((group) => (
-            <div key={group} className="space-y-1.5">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2">
-                {group}
-              </div>
-              <div className="grid gap-1">
-                {EXTRA_LINKS_BY_GROUP[group].map((item) => {
-                  const active = pathname === item.href;
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className={`block rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
-                        active
-                          ? "bg-purple-50 text-purple-800 border border-purple-200"
-                          : "text-slate-700 hover:bg-slate-50"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </div>
+          {isExamPortal ? (
+            <div className="grid gap-1.5">
+              <Link
+                href="/pyq/"
+                onClick={() => setMobileOpen(false)}
+                className={`block rounded-xl px-3 py-2.5 text-sm font-semibold ${
+                  isPyqPortal ? "bg-teal-50 text-teal-800 border border-teal-200" : "text-slate-700"
+                }`}
+              >
+                PYQs
+              </Link>
+              <Link
+                href="/civil-services-exams/"
+                onClick={() => setMobileOpen(false)}
+                className={`block rounded-xl px-3 py-2.5 text-sm font-semibold ${
+                  isExamDirPortal
+                    ? "bg-teal-50 text-teal-800 border border-teal-200"
+                    : "text-slate-700"
+                }`}
+              >
+                Exam Patterns &amp; Syllabus
+              </Link>
+              <Link
+                href="/upsc-photo-resizer/"
+                onClick={() => setMobileOpen(false)}
+                className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                Photo Resizer (UPSC / Exam)
+              </Link>
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className="block rounded-xl px-3 py-2.5 text-sm font-bold text-slate-800 bg-slate-50 border border-slate-200"
+              >
+                QuickSevaTool Home ↗
+              </Link>
             </div>
-          ))}
+          ) : (
+            NAV_GROUPS.map((group) => (
+              <div key={group} className="space-y-1.5">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2">
+                  {group}
+                </div>
+                <div className="grid gap-1">
+                  {EXTRA_LINKS_BY_GROUP[group].map((item) => {
+                    const active = pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className={`block rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
+                          active
+                            ? "bg-purple-50 text-purple-800 border border-purple-200"
+                            : "text-slate-700 hover:bg-slate-50"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            ))
+          )}
           <div className="pt-2.5 border-t border-slate-100 flex flex-wrap gap-5 px-2 text-xs font-medium text-slate-500">
             <Link href="/about/" onClick={() => setMobileOpen(false)} className="py-1">About</Link>
             <Link href="/privacy-policy/" onClick={() => setMobileOpen(false)} className="py-1">Privacy</Link>
