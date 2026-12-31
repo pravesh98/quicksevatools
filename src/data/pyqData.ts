@@ -17051,6 +17051,1132 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     approachHint:
       "Critique blind replication of 'best practices'; advocate context-sensitive innovation, local adaptation, continuous iteration, and learning from failure.",
   },
+  // ── UPSC CSE Mains 2020 (Verbatim Official Papers) ────────────────────────
+  {
+    id: "upsc-mains-2020-gs1-1",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Art & Culture",
+    question:
+      "The rock-cut architecture represents one of the most important sources of our knowledge of early Indian art and history. Discuss.",
+    approachHint:
+      "Cite Barabar caves, Ajanta, Ellora, Karle, Bhaja, Elephanta, and Mahabalipuram; discuss religious patronage, social life, guild economy, and sculptural evolution.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-2",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Art & Culture",
+    question:
+      "Pala period is the most significant phase in the history of Buddhism in India. Enumerate.",
+    approachHint:
+      "Cover Nalanda, Vikramashila, Odantapuri, Somapura mahaviharas; Vajrayana/Tantric Buddhism; Pala bronze sculptures, palm-leaf manuscripts; and spread to Tibet/SE Asia (Atisha).",
+  },
+  {
+    id: "upsc-mains-2020-gs1-3",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Modern Indian History",
+    question:
+      "Evaluate the policies of Lord Curzon and their long term implications on the national movement.",
+    approachHint:
+      "Cover Partition of Bengal (1905), Indian Universities Act, Calcutta Corporation Act, Ancient Monuments Act, and how reactionary policies sparked Swadeshi, Extremism, and revolutionary nationalism.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-4",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geophysical Phenomena",
+    question: "Discuss the geophysical characteristics of Circum-Pacific Zone.",
+    approachHint:
+      "Explain the 'Ring of Fire': convergent/subduction plate boundaries, oceanic trenches, island arcs, active stratovolcanoes, and ~90% of global earthquakes.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-5",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Physical Geography & Environment",
+    question:
+      "The process of desertification does not have climatic boundaries. Justify with examples.",
+    approachHint:
+      "Show land degradation across humid, sub-humid, and cold regions (Ladakh, Punjab-Haryana over-irrigation/salinisation, Western Ghats deforestation, Amazon, Sahel) driven by human activity.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-6",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Geography • Water Resources",
+    question:
+      "How will the melting of Himalayan glaciers have a far-reaching impact on the water resources of India?",
+    approachHint:
+      "Discuss short-term GLOFs and flash floods in Ganga/Brahmaputra/Indus basins followed by long-term lean-season river flow decline, hydropower risk, and agrarian stress.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-7",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Economic Geography",
+    question:
+      "Account for the present location of iron and steel industries away from the source of raw material, by giving examples.",
+    approachHint:
+      "Explain shift from Weber's weight-losing raw-material sites to coastal/port-based (Visakhapatnam, Paradip, Japan) and market/scrap-based electric arc plants due to coking coal imports and transport efficiency.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-8",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society",
+    question:
+      "Has caste lost its relevance in understanding the multi-cultural Indian Society? Elaborate your answer with illustrations.",
+    approachHint:
+      "Balance weakening ritual commensality in urban spaces with enduring endogamy, caste-based political mobilisation, residential segregation, and digital matrimonials.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-9",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society • Inequality",
+    question:
+      "COVID-19 pandemic accelerated class inequalities and poverty in India. Comment.",
+    approachHint:
+      "Discuss informal sector job losses, reverse migration, digital divide in schooling, out-of-pocket health shocks, and K-shaped wealth divergence.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-10",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society • Regionalism",
+    question:
+      "Do you agree that regionalism in India appears to be a consequence of rising cultural assertiveness? Argue.",
+    approachHint:
+      "Examine linguistic/cultural identity movements alongside economic disparities, sons-of-the-soil job anxieties, and federal resource grievances.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-11",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Art & Culture",
+    question:
+      "Indian philosophy and tradition played a significant role in conceiving and shaping the monuments and their art in India. Discuss.",
+    approachHint:
+      "Link Buddhist stupa/chaitya symbolism, Hindu temple Vastupurushamandala (Nagara/Dravida), Jain Tirthankara iconography, and Sufi-Islamic synthesis to philosophical concepts.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-12",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Medieval Indian History",
+    question:
+      "Persian literary sources of medieval India reflect the spirit of the age. Comment.",
+    approachHint:
+      "Cite Amir Khusrau, Ziauddin Barani, Abul Fazl (Akbarnama/Ain-i-Akbari), Baburnama/Tuzuk-i-Jahangiri, and Dara Shikoh's translations reflecting court politics, syncretism, and administration.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-13",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Modern Indian History",
+    question:
+      "Since the decade of the 1920s, the national movement acquired various ideological strands and thereby expanded its social base. Discuss.",
+    approachHint:
+      "Cover Gandhian mass satyagraha, Socialist/Communist labour-peasant movements (AITUC, AIKS), Revolutionary youth (HSRA), Ambedkarite Dalit mobilisation, and women's participation.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-14",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Geography • Water Resources",
+    question:
+      "The interlinking of rivers can provide viable solutions to the multi-dimensional inter-related problems of droughts, floods and interrupted navigation. Critically examine.",
+    approachHint:
+      "Assess Ken-Betwa and Himalayan/Peninsular links: irrigation/flood moderation vs ecological disruption, submergence, sediment trapping, inter-state disputes, and high energy/capital costs.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-15",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Urban Geography • Disasters",
+    question:
+      "Account for the huge flooding of million cities in India including the smart ones like Hyderabad and Pune. Suggest lasting remedial measures.",
+    approachHint:
+      "Cite encroachment on lakes/nallahs, concretisation, outdated stormwater drains, extreme rainfall events; suggest sponge-city planning, wetland restoration, and GIS drainage mapping.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-16",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Resources & Energy Geography",
+    question:
+      "India has immense potential of solar energy though there are regional variations in its development. Elaborate.",
+    approachHint:
+      "Note ~5000 trillion kWh/year potential and high insolation in Rajasthan/Gujarat/Ladakh vs uneven grid infra, DISCOM health, land acquisition, and cloudy/coastal limitations.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-17",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Forests & Climate Change",
+    question:
+      "Examine the status of forest resources of India and its resultant impact on climate change.",
+    approachHint:
+      "Refer to India State of Forest Report (total cover vs dense forest loss, monoculture plantations), carbon sink NDC target, forest fires, and micro-climate/monsoon impacts.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-18",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Globalisation & Society",
+    question:
+      "Is diversity and pluralism in India under threat due to globalisation? Justify your answer.",
+    approachHint:
+      "Examine cultural homogenisation, English/consumer dominance, and endangered dialects vs glocalisation, digital revival of regional art/cuisine, and global diaspora visibility.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-19",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society",
+    question:
+      "Customs and traditions suppress reason leading to obscurantism. Do you agree?",
+    approachHint:
+      "Distinguish regressive practices (witch-hunting, dowry, caste atrocities) from benign/rational traditions (ecological conservation, yoga, community sharing); cite Article 51A(h) scientific temper.",
+  },
+  {
+    id: "upsc-mains-2020-gs1-20",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society • Education",
+    question:
+      "How have digital initiatives in India contributed to the functioning of the education system in the country? Elaborate your answer.",
+    approachHint:
+      "Cover DIKSHA, SWAYAM, PM eVIDYA, NISHTHA, National Digital Library; continuity during COVID-19 vs digital divide, teacher readiness, and screen-fatigue challenges.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-1",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Electoral Reforms",
+    question:
+      "\"There is a need for simplification of procedure for disqualification of persons found guilty of corrupt practices under the Representation of Peoples Act\". Comment.",
+    approachHint:
+      "Cite Section 8A/123 of RPA 1951, delays in Presidential reference to ECI, judicial pendency, and Law Commission/ECI proposals for time-bound disqualification.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-2",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Transparency & RTI",
+    question:
+      "\"Recent amendments to the Right to Information Act will have profound impact on the autonomy and independence of the Information Commission\". Discuss.",
+    approachHint:
+      "Examine RTI (Amendment) Act, 2019 empowering the Central Government to fix tenure, salaries, and service conditions of CIC/SICs vs earlier parity with Election Commissioners.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-3",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Federalism",
+    question:
+      "How far do you think cooperation, competition and confrontation have shaped the nature of federation in India? Cite some recent examples to validate your answer.",
+    approachHint:
+      "Give examples: Cooperation (GST Council, COVID-19 coordination), Competition (NITI Aayog Aspirational Districts/Ease of Doing Business rankings), Confrontation (GST compensation, CBI consent, Governor role).",
+  },
+  {
+    id: "upsc-mains-2020-gs2-4",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Comparison of Constitutions & Judiciary",
+    question:
+      "The judicial systems in India and UK seem to be converging as well as diverging in recent times. Highlight the key points of convergence and divergence between the two nations in terms of their judicial practices.",
+    approachHint:
+      "Divergence: Parliamentary sovereignty (UK) vs Judicial Review/Basic Structure (India), NJAC vs JAC; Convergence: common law roots, human rights jurisprudence, live-streaming/transparency.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-5",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Parliament",
+    question:
+      "\"Once a Speaker, Always a Speaker\"! Do you think this practice should be adopted to impart objectivity to the office of the Speaker of Lok Sabha? What could be its implications for the robust functioning of parliamentary business in India?",
+    approachHint:
+      "Compare UK convention (resigning party membership, uncontested seat) with Indian partisan controversies under Tenth Schedule; discuss neutrality, fair debate, and committee credibility.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-6",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Social Justice • Health",
+    question:
+      "In order to enhance the prospects of social development, sound and adequate health care policies are needed particularly in the fields of geriatric and maternal health care. Discuss.",
+    approachHint:
+      "Link ageing population (NPHCE, palliative care, pensions) and maternal/child outcomes (SUMAN, LaQshya, JSY, anaemia reduction) to human capital and demographic resilience.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-7",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Governance • Civil Services",
+    question:
+      "\"Institutional quality is a crucial driver of economic performance\". In this context suggest reforms in Civil Service for strengthening democracy.",
+    approachHint:
+      "Discuss Mission Karmayogi, lateral entry, domain specialisation, fixed tenures, objective 360-degree appraisals, and protection from political interference.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-8",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "e-Governance",
+    question:
+      "\"The emergence of Fourth Industrial Revolution (Digital Revolution) has initiated e-Governance as an integral part of government\". Discuss.",
+    approachHint:
+      "Cite India Stack (Aadhaar, UPI, DigiLocker), GeM, UMANG, AI/blockchain in land records and grievance redressal, while noting cybersecurity and digital inclusion needs.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-9",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "International Organisations",
+    question:
+      "Critically examine the role of WHO in providing global health security during the Covid-19 pandemic.",
+    approachHint:
+      "Balance COVAX, technical guidance, and genomic tracking with criticisms over delayed PHEIC declaration, China-centricity allegations, lack of enforcement powers, and funding dependence.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-10",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Diaspora",
+    question:
+      "\"Indian diaspora has a decisive role to play in the politics and economy of America and European Countries\". Comment with examples.",
+    approachHint:
+      "Cite political representation (Kamala Harris, Rishi Sunak, Leo Varadkar), tech/corporate leadership, remittances, soft power, and advocacy on bilateral ties (Indo-US nuclear deal, trade).",
+  },
+  {
+    id: "upsc-mains-2020-gs2-11",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Constitution • Federalism",
+    question:
+      "Indian Constitution exhibits centralising tendencies to maintain unity and integrity of the nation. Elucidate in the perspective of the Epidemic Diseases Act, 1897; The Disaster Management Act, 2005 and recently passed Farm Acts.",
+    approachHint:
+      "Analyse Seventh Schedule entries, overriding central directions under DMA 2005 during COVID-19 lockdown, use of Entry 33 Concurrent List for Farm Acts, and cooperative federalism balance.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-12",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Judiciary • Separation of Powers",
+    question:
+      "Judicial Legislation is antithetical to the doctrine of separation of powers as envisaged in the Indian Constitution. In this context justify the filing of large number of public interest petitions praying for issuing guidelines to executive authorities.",
+    approachHint:
+      "Cite Vishaka guidelines, Vineet Narain, Prakash Singh, and Article 142: vacuum-filling for fundamental rights when legislature/executive fail, while cautioning against judicial overreach.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-13",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Local Governance",
+    question:
+      "The strength and sustenance of local institutions in India has shifted from their formative phase of 'Functions, Functionaries and Funds' to the contemporary stage of 'Functionality'. Highlight the critical challenges faced by local institutions in terms of their functionality in recent times.",
+    approachHint:
+      "Discuss bureaucratic overlap/parastatals, tied grants, delayed SFCs, lack of own-source revenue, capacity deficits, and proxy leadership ('Sarpanch Pati').",
+  },
+  {
+    id: "upsc-mains-2020-gs2-14",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Parliament • Rajya Sabha",
+    question:
+      "Rajya Sabha has been transformed from a 'useless stepney tyre' to the most useful supporting organ in past few decades. Highlight the factors as well as the areas in which this transformation could be visible.",
+    approachHint:
+      "Explain coalition era federalism, mature legislative scrutiny (GST, IBC, Triple Talaq debates), committee work, and non-partisan expertise vs Money Bill bypass concerns.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-15",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Constitutional & Statutory Bodies",
+    question:
+      "Which steps are required for constitutionalization of a Commission? Do you think imparting constitutionality to the National Commission for Women would ensure greater gender justice and empowerment in India? Give reasons.",
+    approachHint:
+      "Explain Article 368 constitutional amendment (like 102nd Amendment for NCBC); evaluate NCW's current recommendatory limits vs whether constitutional status alone changes enforcement without resources and political will.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-16",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Social Justice • Poverty",
+    question:
+      "\"The incidence and intensity of poverty are more important in determining poverty based on income alone\". In this context analyse the latest United Nations Multidimensional Poverty Index Report.",
+    approachHint:
+      "Explain UNDP/OPHI MPI (10 indicators across Health, Education, Standard of Living), headcount ratio (H) x intensity (A), India's progress lifting millions out of MPI poverty, and rural/tribal pockets.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-17",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Welfare & Micro-Finance",
+    question:
+      "\"Micro-Finance as an anti-poverty vaccine, is aimed at asset creation and income security of the rural poor in India\". Evaluate the role of the Self Help Groups in achieving the twin objectives along with empowering women in rural India.",
+    approachHint:
+      "Discuss SHG-Bank Linkage, DAY-NRLM, Lakhpati Didi/enterprise shift, social empowerment, and challenges like high interest rates of some MFIs, regional skew, and graduation to MSMEs.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-18",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Social Justice • Education",
+    question:
+      "National Education Policy 2020 is in conformity with the Sustainable Development Goal-4 (2030). It intends to restructure and reorient education system in India. Critically examine the statement.",
+    approachHint:
+      "Align 5+3+3+4 ECCE, FLN, GER targets, multidisciplinary higher education, and vocationalisation with SDG 4; critique implementation gaps (6% GDP funding, teacher vacancies, federal coordination).",
+  },
+  {
+    id: "upsc-mains-2020-gs2-19",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "International Relations • Quad",
+    question:
+      "\"Quadrilateral Security Dialogue (Quad)\" is transforming itself into a trade bloc from a military alliance, in present times - Discuss.",
+    approachHint:
+      "Clarify Quad was never a formal NATO-style military alliance; highlight expansion into Supply Chain Resilience Initiative (SCRI), vaccines, critical tech, climate, and maritime domain awareness.",
+  },
+  {
+    id: "upsc-mains-2020-gs2-20",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "International Relations • Defence Diplomacy",
+    question:
+      "What is the significance of Indo-US defence deals over Indo-Russian defence deals? Discuss with reference to stability in the Indo-Pacific region.",
+    approachHint:
+      "Compare US foundational agreements (LEMOA, COMCASA, BECA), maritime surveillance (P-8I, MQ-9), and Quad interoperability with Russia's legacy platforms (S-400, Su-30, BrahMos) and India's strategic autonomy.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-1",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Economy • Inclusive Growth",
+    question:
+      "Explain intra-generational and inter-generational issues of equity from the perspective of inclusive growth and sustainable development.",
+    approachHint:
+      "Define intra-generational equity (reducing current poverty, regional/gender/caste disparities) and inter-generational equity (Brundtland principle: conserving natural capital and fiscal sustainability for future generations).",
+  },
+  {
+    id: "upsc-mains-2020-gs3-2",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Economy • Growth",
+    question:
+      "Define potential GDP and explain its determinants. What are the factors that have been inhibiting India from realizing its potential GDP?",
+    approachHint:
+      "Define maximum sustainable output without inflation; determinants: labour force/skills, capital stock, TFP/innovation; inhibitors: NPAs, infra bottlenecks, skill mismatch, regulatory friction, low R&D.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-3",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Agriculture • Marketing",
+    question:
+      "What are the main constraints in transport and marketing of agricultural produce in India?",
+    approachHint:
+      "Cover APMC fragmentation, middlemen commissions, poor rural roads, lack of cold chains/reefer vans, high post-harvest losses, and low e-NAM integration.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-4",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Agriculture • Food Processing",
+    question:
+      "What are the challenges and opportunities of food processing sector in the country? How can income of the farmers be substantially increased by encouraging food processing?",
+    approachHint:
+      "Note low processing levels (<10%), fragmented supply chains, and Mega Food Parks/PLISFPI opportunities; link value addition, reduced wastage, and contract farming to farmer income.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-5",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Science & Tech • Nanotechnology",
+    question:
+      "What do you understand by nanotechnology and how is it helping in health sector?",
+    approachHint:
+      "Define manipulation at 1–100 nm scale; explain targeted drug delivery (nanocarriers in oncology), rapid biosensors/diagnostics, tissue engineering, and antimicrobial coatings.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-6",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Science & Tech • Agriculture",
+    question:
+      "How is science interwoven deeply with our lives? What are the striking changes in agriculture triggered off by the science-based technologies?",
+    approachHint:
+      "Connect everyday life (health, ICT, energy) and detail agricultural shifts: HYV/GM seeds, drip irrigation, Soil Health Cards, drones, satellite advisories, and precision farming.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-7",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment • EIA",
+    question:
+      "How does the draft Environment Impact Assessment (EIA) Notification, 2020 differ from the existing EIA Notification, 2006?",
+    approachHint:
+      "Compare ex-post facto clearances, shortened public consultation notice (30 to 20 days), expanded list of exempted/strategic projects, and reduced compliance reporting frequency.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-8",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment & Water Conservation",
+    question:
+      "What are the salient features of the Jal Shakti Abhiyan launched by the Government of India for water conservation and water security?",
+    approachHint:
+      "Detail focus on water-stressed districts, 5 intervention pillars (rainwater harvesting, traditional water body renovation, reuse/borewell recharge, watershed development, intensive afforestation), and Jan Andolan.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-9",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security • Cyber Crime",
+    question:
+      "Discuss different types of cyber crimes and measures required to be taken to fight the menace.",
+    approachHint:
+      "Cover phishing, ransomware, identity theft, financial fraud, cyber-stalking, critical infra attacks; cite I4C, cybercrime.gov.in, CERT-In, IT Act, and Budapest Convention debate.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-10",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security • Border Management",
+    question:
+      "For effective border area management, discuss the steps required to be taken to deny local support to militants and also suggest ways to manage favourable perception among locals.",
+    approachHint:
+      "Combine BADP infrastructure, livelihood/education outreach, Sadbhavana-style civic action, and respectful community policing with intelligence-led surgical counter-insurgency.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-11",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Economy • Investment & PPP",
+    question:
+      "Explain the meaning of investment in an economy in terms of capital formation. Discuss the factors to be considered while designing a concession agreement between a public entity and a private entity.",
+    approachHint:
+      "Define Gross Fixed Capital Formation; detail Kelkar Committee PPP principles: equitable risk allocation, termination payments, renegotiation clauses, dispute resolution, and service-level KPIs.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-12",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Economy • GST & Fiscal Federalism",
+    question:
+      "Explain the rationale behind the Goods and Services Tax (Compensation to States) Act of 2017. How has COVID-19 impacted the GST compensation fund and created new federal tensions?",
+    approachHint:
+      "Explain 14% annual revenue growth guarantee for 5 years to persuade states to join GST; discuss pandemic cess shortfall, Centre vs State borrowing options, and GST Council consensus strain.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-13",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Agriculture • Cropping Pattern",
+    question:
+      "What are the major factors responsible for making rice-wheat system a success? In spite of this success how has this system become bane in India?",
+    approachHint:
+      "Success: Green Revolution HYVs, assured MSP/FCI procurement, subsidised power/fertiliser; Bane: groundwater depletion in Punjab-Haryana, stubble burning, soil degradation, and nutritional imbalance.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-14",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Agriculture • Water Management",
+    question:
+      "Suggest measures to improve water storage and irrigation system to make its judicious use under depleting scenario.",
+    approachHint:
+      "Recommend aquifer mapping (Atal Bhujal), micro-irrigation (PMKSY), check dams/desilting tanks, rationalising free electricity, crop alignment with agro-climatic zones, and Participatory Irrigation Management.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-15",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Science & Tech • Pandemic Management",
+    question:
+      "COVID-19 pandemic has caused unprecedented devastation worldwide. However, technological advancements are being availed readily to win over the crisis. Give an account of how technology was sought to aid management of the pandemic.",
+    approachHint:
+      "Cover Aarogya Setu/CoWIN, RT-PCR/genomic surveillance (INSACOG), mRNA/vector vaccine platforms, telemedicine (eSanjeevani), drones/robots, and remote work/edtech.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-16",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Environment & Energy",
+    question:
+      "Describe the benefits of deriving electric energy from sunlight in contrast to the conventional energy generation. What are the initiatives offered by our Government for this purpose?",
+    approachHint:
+      "Compare zero-emission, modular scalability, and falling LCOE vs coal pollution and import dependence; cite National Solar Mission, PM-KUSUM, rooftop solar, solar parks, PLI, and ISA.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-17",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Environment • Air Pollution",
+    question:
+      "What are the key features of the National Clean Air Programme (NCAP) initiated by the Government of India?",
+    approachHint:
+      "Detail 20–30% (later 40%) PM2.5/PM10 reduction target across 122+ non-attainment cities, city-specific action plans, PRANA portal, source apportionment, and multi-ministry convergence.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-18",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Disaster Management",
+    question:
+      "Discuss the recent measures initiated in disaster management by the Government of India departing from the earlier reactive approach.",
+    approachHint:
+      "Highlight Sendai Framework alignment, NDMP 2016/2019, early warning systems (IMD/INCOIS), CDRI, Aapda Mitra, NDRF/SDRF pre-positioning, and heatwave/cyclone zero-casualty planning.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-19",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security • LWE",
+    question:
+      "What are the determinants of left-wing extremism in Eastern part of India? What strategy should Government of India, civil administration and security forces adopt to counter the threat in the affected areas?",
+    approachHint:
+      "Determinants: forest/tribal alienation, PESA/FRA implementation gaps, mining displacement, governance vacuum; Strategy: SAMADHAN doctrine, Aspirational Districts, road/mobile connectivity, and surrender-rehab.",
+  },
+  {
+    id: "upsc-mains-2020-gs3-20",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security • Border Security",
+    question:
+      "Analyze internal security threats and transborder crimes along Myanmar, Bangladesh and Pakistan borders including Line of Control (LoC). Also discuss the role played by various security forces in this regard.",
+    approachHint:
+      "Map threats: LoC/IB (cross-border terror, drones, narco-arms), Bangladesh (cattle smuggling, FICN, illegal migration), Myanmar (insurgent sanctuaries, arms/drugs); detail BSF, Assam Rifles, Army, and CIBMS.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-1a",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Ethics & National Power",
+    question:
+      "Discuss the role of ethics and values in enhancing the following three major components of Comprehensive National Power (CNP) viz. human capital, soft power (culture and policies) and social harmony.",
+    approachHint:
+      "Link integrity/merit to human capital trust, Vasudhaiva Kutumbakam/democratic values to soft power, and tolerance/empathy to social cohesion.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-1b",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Education & Values",
+    question:
+      "\"Education is not an injunction, it is an effective and pervasive tool for all round development of an individual and social transformation\". Examine the New Education Policy, 2020 (NEP, 2020) in light of the above statement.",
+    approachHint:
+      "Highlight holistic multidisciplinary learning, critical thinking, constitutional/ethical values, mother-tongue inclusion, and equity over rote memorisation.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-2a",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Conscience & Social Harmony",
+    question:
+      "'Hatred is destructive of a person's wisdom and conscience that can poison a nation's spirit.' Do you agree with this view? Justify your answer.",
+    approachHint:
+      "Show how prejudice clouds rational judgement, erodes empathy, fuels communal/sectarian conflict, and undermines constitutional fraternity.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-2b",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Emotional Intelligence",
+    question:
+      "What are the main components of emotional intelligence (EI)? Can they be learned? Discuss.",
+    approachHint:
+      "Detail Goleman's 5 components (self-awareness, self-regulation, motivation, empathy, social skills) and explain neuroplasticity, training, mindfulness, and feedback-driven learning.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-3a",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers",
+    question:
+      "What teachings of Buddha are most relevant today and why? Discuss.",
+    approachHint:
+      "Apply Middle Path, Ahimsa, Karuna (compassion), Pratityasamutpada (interdependence), and craving-reduction to climate change, mental health, conflict, and consumerism.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-3b",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • International Ethics",
+    question:
+      "\"The will to power exists, but it can be tamed and be guided by rationality and principles of moral duty\". Examine this statement in the context of international relations.",
+    approachHint:
+      "Balance realist power politics with Kantian/international law norms, UN Charter, humanitarian law, nuclear restraint, and climate justice.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-4a",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Laws, Rules & Ethics",
+    question:
+      "Distinguish between laws and rules. Discuss the role of ethics in formulating them.",
+    approachHint:
+      "Contrast statutory laws (legislature, binding, broad justice) with administrative rules (executive, procedural); show how ethics ensures fairness, proportionality, and non-arbitrariness.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-4b",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Attitude",
+    question:
+      "A positive attitude is considered to be an essential characteristic of a civil servant who is often required to function under extreme stress. What contributes to a positive attitude in a person?",
+    approachHint:
+      "Cite emotional intelligence, sense of public purpose, family/peer support, physical/mental resilience, growth mindset, and ethical clarity.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-5a",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Social Ethics & Reformers",
+    question:
+      "What are the main factors responsible for gender inequality in India? Discuss the contribution of Savitribai Phule in this regard.",
+    approachHint:
+      "Cite patriarchy, son preference, unpaid care burden, and safety/literacy gaps; highlight Savitribai Phule's girls' school (1848), Satyashodhak Samaj, Balhatya Pratibandhak Griha, and anti-caste feminism.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-5b",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Values & Technology",
+    question:
+      "\"The current internet expansion has instilled a different set of cultural values which are often in conflict with traditional values.\" Discuss.",
+    approachHint:
+      "Compare hyper-individualism, instant gratification, and global pop culture with traditional respect for elders, community solidarity, and delayed gratification.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-6a",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers (Quote)",
+    question:
+      "What does each of the following quotations mean to you?\n(a) \"Condemn none: if you can stretch out a helping hand, do so. If not, fold your hands, bless your brothers, and let them go their own way.\" - Swami Vivekananda",
+    approachHint:
+      "Reflect on non-judgemental compassion, constructive help over cynicism, and tolerance in public service.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-6b",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers (Quote)",
+    question:
+      "What does each of the following quotations mean to you?\n(b) \"The best way to find yourself is to lose yourself in the service of others.\" - Mahatma Gandhi",
+    approachHint:
+      "Discuss Nishkama Karma, Antyodaya, and how selfless public service dissolves ego and reveals deeper purpose.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-6c",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers (Quote)",
+    question:
+      "What does each of the following quotations mean to you?\n(c) \"A system of morality which is based on relative emotional values is a mere illusion, a thoroughly vulgar conception which has nothing sound in it and nothing true.\" - Socrates",
+    approachHint:
+      "Examine objective moral truth and reason (universal justice, human dignity) versus fleeting subjective emotions or populism.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-7",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Public Finance & Welfare)",
+    question:
+      "Rajesh Kumar is a senior public servant, with a reputation of honesty and forthrightness, currently posted in the Finance Ministry as Head of the Budget Division. His department is presently busy in organising the budgetary support to the states, four of which are due to go to the polls within the financial year.\nThis year's annual budget had allotted Rs. 8300 crores for National Housing Scheme (NHS), a centrally sponsored social housing scheme for the weaker sections of society. Rs. 775 crores have been drawn for NHS till June.\nThe Ministry of Commerce had long been pursuing a case for setting up a Special Economic Zone (SEZ) in a southern state to boost exports. After two years of detailed discussions between the centre and state, the Union Cabinet approved the project in August. Process was initiated to acquire the necessary land.\nEighteen months ago a leading Public Sector Unit (PSU) had projected the need for setting up a large natural gas processing plant in a northern state for the regional gas grid. The required land is already in possession of the PSU. The gas grid is an essential component of the national energy security strategy. After three rounds of global bidding the project was allotted to an MNC, M/s XYZ Hydrocarbons. The first tranche of payment to the MNC is scheduled to be made in December.\nFinance Ministry was asked for a timely allocation of an additional Rs. 6000 crores for these two developmental projects. It was decided to recommend re-appropriation of this entire amount from the NHS allocation. The file was forwarded to Budget Department for their comments and further processing. On studying the case file, Rajesh Kumar realized that this re-appropriation may cause inordinate delay in the execution of NHS, a project much publicized in the rallies of senior politicians. Correspondingly, non-availability of finances would cause financial loss in the SEZ and national embarrassment due to delayed payment in an international project.\nRajesh Kumar discussed the matter with his seniors. He was conveyed that this politically sensitive situation needs to be processed immediately. Rajesh Kumar realized that diversion of funds from NHS could raise difficult questions for the government in the Parliament.\nDiscuss the following with reference to this case:\n(a) Ethical issues involved in re-appropriation of funds from a welfare project to the developmental projects.\n(b) Given the need for proper utilization of public funds, discuss the options available to Rajesh Kumar. Is resigning a worthy option?",
+    approachHint:
+      "Analyse Parliamentary budgetary sanctity, welfare equity vs sovereign contract honouring; recommend supplementary demands for grants/contingency or phased drawdowns rather than wiping out NHS, and explain why resignation is an extreme last resort not warranted here.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-8",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Defence Exports & International Ethics)",
+    question:
+      "The Chairman of Bharat Missiles Ltd (BML) was watching a program on TV wherein the Prime Minister was addressing the nation on the necessity of developing a self-reliant India. He subconsciously nodded in agreement and smiled to himself as he mentally reviewed BML's journey in the past two decades. BML had admirably progressed from producing first generation anti-tank guided missiles (ATMs) to designing and producing state of the art ATGM weapon systems that would be the envy of any army. He sighed in reconciliation with his assumptions that the government would probably not alter the status quo of a ban on export of military weaponry.\nTo his surprise, the very next day he got a telephone call from the Director General, Ministry of Defence, asking him to discuss the modalities of increasing BML production of ATGMs as there is a possibility of exporting the same to a friendly foreign country. The Director General wanted the Chairman to discuss the details with his staff at Delhi next week.\nTwo days later, at a press conference, the Defence Minister stated that he aims to double the current weapons export levels within five years. This would give an impetus to financing the development and manufacture of indigenous weapons in the country. He also stated that all indigenous arms manufacturing nations have a very good record of international arms trade.\nAs Chairman of BML, what are your views on the following points?\n(a) As an arms exporter of a responsible nation like India, what are the ethical issues involved in arms trade?\n(b) List five ethical factors that would influence the decision to sell arms to foreign governments.",
+    approachHint:
+      "Address Vasudhaiva Kutumbakam vs strategic deterrence/self-reliance, end-user diversion risks, human rights record of buyer, regional stability, and non-proliferation.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-9",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Child Labour & Tribal Development)",
+    question:
+      "Rampura, a remote district inhabited by a tribal population, is marked by extreme backwardness and abject poverty. Agriculture is the mainstay of the local population, though it is primarily subsistence due to the very small land holdings. There is insignificant industrial or mining activity. Even the targeted welfare programs have inadequately benefited the tribal population. In this restrictive scenario, the youth has begun to migrate to other states to supplement the family income. Plight of minor girls is that their parents are persuaded by labour contractors to send them to work in the Bt Cotton farms of a nearby state. The soft fingers of the minor girls are well suited for plucking the cotton. The inadequate living and working conditions in these farms have caused serious health issues for the minor girls. NGOs in the districts of domicile and the cotton farms appear to be compromised and have not effectively espoused the twin issues of child labour and development of the area.\nYou are appointed as the District Collector of Rampura. Identify the ethical issues involved. Which specific steps will you initiate to ameliorate the conditions of minor girls of your district and to improve the over-all economic scenario in the district?",
+    approachHint:
+      "Coordinate inter-state rescue/rehabilitation under Child Labour Act & JJ Act, audit/black-list compromised NGOs, strengthen KGBV residential schooling & MGNREGA/MFP livelihoods, and enforce contractor licensing.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-10",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Corruption, Intimidation & Rule of Law)",
+    question:
+      "You are a municipal commissioner of a large city, having the reputation of a very honest and upright officer. A huge multipurpose mall is under construction in your city in which a large number of daily wage earners are employed. One night, during monsoons, a big chunk of the roof collapsed causing instant death of four labourers including two minors. Many more were seriously injured requiring immediate medical attention. The mishap resulted in a big hue and cry, forcing the government to institute an enquiry.\nYour preliminary enquiry has revealed a series of anomalies. The material used for the construction was of poor quality. Despite the approved building plans permitting only one basement, an additional basement has been constructed. This was overlooked during the periodic inspections by the building inspector of the municipal corporation. In your enquiry, you noticed that the construction of the mall was given the green signal despite encroaching on areas earmarked for a green belt and a slip road in the Zonal Master Plan of the city. The permission to construct the mall was accorded by the previous Municipal Commissioner who is not only your senior and well known to you professionally, but also a good friend.\nPrima facie, the case appears to be of a widespread nexus between officials of the Municipal Corporation and the builders. Your colleagues are putting pressure on you to go slow in the enquiry. The builder, who is rich and influential, happens to be a close relative of a powerful minister in the state cabinet. The builder is persuading you to hush up the matter, promising you a fortune to do so. He also hinted that if this matter is not resolved at the earliest in his favour there is somebody in his office who is waiting to file a case against you under the POSH Act.\nDiscuss the ethical issues involved in the case. What are the options available to you in this situation? Explain your selected course of action.",
+    approachHint:
+      "Put victims' medical care/compensation and child-labour/safety FIR first, submit an impartial evidence-backed report regardless of friendship or minister's relative, document the extortion/blackmail threat with seniors/police, and seal unsafe structures.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-11",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Corporate Social Responsibility)",
+    question:
+      "Parmal is a small but underdeveloped district. It has rocky terrain that is not suitable for agriculture, though some subsistence agriculture is being done on small plots of land. The area receives adequate rainfall and has an irrigation canal flowing through it. Amria, its administrative centre, is a medium sized town. It houses a large district hospital, an Industrial Training Institute and some privately owned skill training centres. It has all the facilities of a district headquarters. A trunk railway line passes approximately 50 kilometres from Amria. Its poor connectivity is a major reason for the absence of any major industry therein. The state government offers a 10 years tax holiday as an incentive to new industry.\nIn 2010 Anil, an industrialist, decided to take benefits to set up Amria Plastic Works (APW) in Noora village, about 20 km from Amria. While the factory was being built, Anil hired the required key labour and got them trained at the skill training centres at Amria. This act of his made the key personnel very loyal to APW.\nAPW started production in 2011 with the labour drawn fully from Noora village. The villagers were very happy to get employment near their homes and were motivated by the key personnel to meet the production targets with high quality. APW started making large profits, a sizeable portion of which was used to improve the quality of life in Noora. By 2016, Noora could boast of a greener village and a renovated village temple. Anil liaised with the local MLA to increase the frequency of the bus services to Amria. The government also opened a primary health care centre and primary school at Noora in buildings constructed by APW. APW used its CSR funds to set up women's self-help groups, subsidize primary education to the village children and procure an ambulance for use by its employees and the needy.\nIn 2019, there was a minor fire in APW. It was quickly extinguished as fire safety protocols were in place in the factory. Investigations revealed that the factory had been using electricity in excess of its authorized capacity. This was soon rectified. The next year, due to a nationwide lockdown, the requirement of production fell for four months. Anil decided that all employees would be paid regularly. He employed them to plant trees and improve the village habitat.\nAPW had developed a reputation of high quality production and a motivated workforce.\nCritically analyse the story of APW and state the ethical issues involved. Do you consider APW as a role model for development of backward areas? Give reasons.",
+    approachHint:
+      "Praise shared-value capitalism, local skilling, CSR, and lockdown worker empathy, while critically noting the regulatory lapse (excess electricity draw) and plastic environmental footprint that must also be responsibly managed.",
+  },
+  {
+    id: "upsc-mains-2020-gs4-12",
+    examId: "upsc",
+    year: 2020,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Migrant Crisis & Caregiving State)",
+    question:
+      "Migrant workers have always remained at the socio-economic margins of our society, silently serving as the instrumental labour force of urban economies. The pandemic has brought them into national focus.\nOn announcement of a countrywide lockdown, a very large number of migrant workers decided to move back from their places of employment to their native villages. The non-availability of transport created its own problems. Added to this was the fear of starvation and inconvenience to their families. This caused the migrant workers to demand wages and transport facilities for returning to their villages. Their mental agony was accentuated by multiple factors such as a sudden loss of livelihood, possibility of lack of food and inability to assist in harvesting their rabi crop due to not being able to reach home in time. Reports of inadequate response of some districts in providing the essential boarding and lodging arrangements along the way multiplied their fears.\nYou have learnt many lessons from this situation when you were tasked to oversee the functioning of the District Disaster Relief Force in your district. In your opinion what ethical issues arose in the current migrant crisis? What do you understand by an ethical care giving state? What assistance can the civil society render to mitigate the sufferings of migrants in similar situations?",
+    approachHint:
+      "Discuss invisibility of informal labour, dignity/constitutional right to livelihood and movement, empathetic welfare state ('caregiving state'), and civil society's role in community kitchens, legal aid, and last-mile transport.",
+  },
+  {
+    id: "upsc-mains-2020-essay-1",
+    examId: "upsc",
+    year: 2020,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Philosophy & Ethics",
+    question: "Life is long journey between human being and being humane.",
+    approachHint:
+      "Trace moral evolution from biological existence to empathy, compassion, justice, and service across individual, societal, and global dimensions.",
+  },
+  {
+    id: "upsc-mains-2020-essay-2",
+    examId: "upsc",
+    year: 2020,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Mindfulness & Self",
+    question: "Mindful manifesto is the catalyst to a tranquil self.",
+    approachHint:
+      "Explore mindfulness, conscious living over reactive distraction, emotional regulation, and ethical clarity in an era of information overload.",
+  },
+  {
+    id: "upsc-mains-2020-essay-3",
+    examId: "upsc",
+    year: 2020,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Resilience & Stoicism",
+    question:
+      "Ships do not sink because of water around them, ships sink because of water that gets into them.",
+    approachHint:
+      "Reflect on internal resilience vs external adversity across personal psychology, institutional integrity, and national unity.",
+  },
+  {
+    id: "upsc-mains-2020-essay-4",
+    examId: "upsc",
+    year: 2020,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Philosophy & Design",
+    question: "Simplicity is the ultimate sophistication.",
+    approachHint:
+      "Discuss Da Vinci's maxim in governance (ease of living), science/tech design, communication, sustainable minimalism, and Gandhi's life philosophy.",
+  },
+  {
+    id: "upsc-mains-2020-essay-5",
+    examId: "upsc",
+    year: 2020,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Culture & Civilisation",
+    question: "Culture is what we are, civilization is what we have.",
+    approachHint:
+      "Contrast MacIver's distinction: material/technological progress (civilisation) versus values, art, empathy, and ethos (culture), and why imbalance harms humanity.",
+  },
+  {
+    id: "upsc-mains-2020-essay-6",
+    examId: "upsc",
+    year: 2020,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Economy & Social Justice",
+    question:
+      "There can be no social justice without economic prosperity but economic prosperity without social justice is meaningless.",
+    approachHint:
+      "Synthesise growth and redistribution: wealth creation funds welfare, while equitable healthcare, education, and dignity make growth sustainable and humane.",
+  },
+  {
+    id: "upsc-mains-2020-essay-7",
+    examId: "upsc",
+    year: 2020,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Society & Gender",
+    question:
+      "Patriarchy is the least noticed yet the most significant structure of social inequality.",
+    approachHint:
+      "Uncover normalised gender roles in family, language, labour, and politics, and chart legal, economic, and cultural pathways to substantive equality.",
+  },
+  {
+    id: "upsc-mains-2020-essay-8",
+    examId: "upsc",
+    year: 2020,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Technology & Geopolitics",
+    question: "Technology as the silent factor in international relations.",
+    approachHint:
+      "Examine semiconductors, 5G, AI, cyber warfare, space, vaccine diplomacy, and digital public infrastructure reshaping global power beyond traditional military might.",
+  },
 
   // ── UPPCS Mains ─────────────────────────────────────────────────────────────
   {
