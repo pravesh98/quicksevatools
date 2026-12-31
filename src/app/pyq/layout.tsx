@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   manifest: "/pyq-manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "QuickSeva PYQ",
+    title: "SevaPYQ",
     statusBarStyle: "default",
   },
   icons: {

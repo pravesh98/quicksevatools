@@ -84,21 +84,21 @@ export function PyqInstallPrompt() {
 
   return (
     <div className="no-print mx-auto max-w-5xl px-3 sm:px-4 pt-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50/90 px-3 py-2 text-xs sm:text-sm text-teal-950">
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50/90 px-3 py-2 text-xs sm:text-sm text-teal-950">
         <div className="flex items-center gap-2 min-w-0">
           <Smartphone className="w-4 h-4 text-teal-700 shrink-0" />
           <span className="font-medium truncate">
-            Install <strong>QuickSeva PYQ</strong> as an app for one-tap offline-ready practice
+            <strong>SevaPYQ</strong> — Practice &amp; print PYQs offline
           </span>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={handleInstall}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold px-3 py-1.5 text-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold px-2.5 py-1.5 text-xs whitespace-nowrap transition-colors cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5" />
-            Install PYQ App
+            <Download className="w-3.5 h-3.5 shrink-0" />
+            <span>Install App</span>
           </button>
           <button
             type="button"
