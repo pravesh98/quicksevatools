@@ -1,4 +1,5 @@
 import officialPapersData from "./officialPapers.json";
+import upsc2025Csat from "./pyq/upsc_2025_csat.json";
 import upsc2024Csat from "./pyq/upsc_2024_csat.json";
 import upsc2022Csat from "./pyq/upsc_2022_csat.json";
 import upsc2020Csat from "./pyq/upsc_2020_csat.json";
@@ -10277,6 +10278,7 @@ const CORE_PRELIMS_QUESTIONS: PyqQuestion[] = [
 
 export const PYQ_QUESTIONS: PyqQuestion[] = [
   ...CORE_PRELIMS_QUESTIONS,
+  ...(upsc2025Csat as unknown as PyqQuestion[]),
   ...(upsc2024Csat as unknown as PyqQuestion[]),
   ...(upsc2022Csat as unknown as PyqQuestion[]),
   ...(upsc2020Csat as unknown as PyqQuestion[]),
