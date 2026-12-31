@@ -20,6 +20,12 @@ import {
   type MainsPaperType,
 } from "@/data/pyqData";
 import { trackEvent } from "@/lib/analytics";
+import { PyqMediumToggle } from "@/components/PyqMediumToggle";
+import {
+  usePyqMedium,
+  EXAM_HI_META,
+  getLocalizedMainsQuestion,
+} from "@/data/pyqI18n";
 
 interface MainsPaperClientProps {
   examId: ExamId;
@@ -29,6 +35,7 @@ interface MainsPaperClientProps {
 
 export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps) {
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
+  const [medium, setMedium] = usePyqMedium();
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -131,19 +138,24 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
       <div className="m-card p-3.5 sm:p-5 no-print">
         <div className="flex items-center justify-between gap-2">
           <h1 className="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight truncate">
-            {examMeta.shortName} {year} Mains {paper || ""}
+            {medium === "hi"
+              ? `${EXAM_HI_META[examId].shortName} ${year} मुख्य परीक्षा ${paper || ""}`
+              : `${examMeta.shortName} ${year} Mains ${paper || ""}`}
           </h1>
-          {questions.length > 0 && (
-            <button
-              type="button"
-              onClick={handlePrint}
-              aria-label="Print / Save A4 PDF"
-              title="Print / Save A4 PDF"
-              className="shrink-0 h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white hover:border-slate-900 text-slate-700 inline-flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <Printer className="w-4 h-4" />
-            </button>
-          )}
+          <div className="flex items-center gap-2 shrink-0">
+            <PyqMediumToggle medium={medium} onChange={setMedium} />
+            {questions.length > 0 && (
+              <button
+                type="button"
+                onClick={handlePrint}
+                aria-label="Print / Save A4 PDF"
+                title="Print / Save A4 PDF"
+                className="shrink-0 h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white hover:border-slate-900 text-slate-700 inline-flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <Printer className="w-4 h-4" />
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -167,6 +179,7 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
       <div className="space-y-4">
         {questions.map((q, idx) => {
           const isRevealed = Boolean(revealedIds[q.id]);
+          const loc = getLocalizedMainsQuestion(q, medium);
 
           return (
             <article
@@ -176,7 +189,7 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="px-2 py-0.5 rounded-full bg-slate-900 text-white font-bold">
-                    Q{idx + 1}
+                    {medium === "hi" ? `प्र.${idx + 1}` : `Q${idx + 1}`}
                   </span>
                   <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold">
                     {q.paper}
@@ -184,14 +197,21 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
                   <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">
                     {q.topic}
                   </span>
+                  {medium === "hi" && !loc.hasHindiText && (
+                    <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-semibold">
+                      हिन्दी PDF में उपलब्ध
+                    </span>
+                  )}
                 </div>
                 <span className="px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-900 font-bold">
-                  {q.marks} Marks • {q.wordLimit} Words
+                  {medium === "hi"
+                    ? `${q.marks} अंक • ${q.wordLimit} शब्द`
+                    : `${q.marks} Marks • ${q.wordLimit} Words`}
                 </span>
               </div>
 
-              <h2 className="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
-                {q.question}
+              <h2 className="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed whitespace-pre-line">
+                {loc.question}
               </h2>
 
               <div className="pt-1 flex items-center justify-between gap-2 no-print">
@@ -201,7 +221,15 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
                   className="min-h-[38px] inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:text-teal-900 cursor-pointer"
                 >
                   {isRevealed ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  <span>{isRevealed ? "Hide Approach Hint" : "Show Answer-Writing Approach"}</span>
+                  <span>
+                    {medium === "hi"
+                      ? isRevealed
+                        ? "उत्तर संकेत छिपाएं"
+                        : "उत्तर-लेखन संकेत देखें"
+                      : isRevealed
+                      ? "Hide Approach Hint"
+                      : "Show Answer-Writing Approach"}
+                  </span>
                 </button>
               </div>
 
@@ -212,9 +240,9 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
               >
                 <div className="font-bold text-indigo-950 flex items-center gap-1.5 text-xs">
                   <Lightbulb className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                  <span>Key Points & Structure</span>
+                  <span>{medium === "hi" ? "मुख्य बिंदु एवं संरचना" : "Key Points & Structure"}</span>
                 </div>
-                <p className="leading-relaxed text-slate-700">{q.approachHint}</p>
+                <p className="leading-relaxed text-slate-700">{loc.approachHint}</p>
               </div>
             </article>
           );

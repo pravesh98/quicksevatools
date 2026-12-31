@@ -22,6 +22,13 @@ import {
   type PyqTopic,
 } from "@/data/pyqData";
 import { trackEvent } from "@/lib/analytics";
+import { PyqMediumToggle } from "@/components/PyqMediumToggle";
+import {
+  usePyqMedium,
+  EXAM_HI_META,
+  TOPIC_HI_LABELS,
+  getLocalizedPrelimsQuestion,
+} from "@/data/pyqI18n";
 
 interface PyqBankClientProps {
   initialExam?: ExamId | "all";
@@ -29,6 +36,7 @@ interface PyqBankClientProps {
 }
 
 export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqBankClientProps) {
+  const [medium, setMedium] = usePyqMedium();
   const [selectedExam, setSelectedExam] = useState<ExamId | "all">(initialExam);
   const [selectedTopic, setSelectedTopic] = useState<PyqTopic | "all">("all");
   const [selectedYear, setSelectedYear] = useState<number | "all">(initialYear);
@@ -173,7 +181,13 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
         <div className="flex items-center justify-between gap-2">
           <div className="space-y-1 min-w-0">
             <h1 className="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight truncate">
-              {isSinglePaperView && activeExamMeta
+              {medium === "hi"
+                ? isSinglePaperView && activeExamMeta
+                  ? `${EXAM_HI_META[activeExamMeta.id].shortName} ${initialYear} प्रारंभिक परीक्षा`
+                  : activeExamMeta
+                  ? `${EXAM_HI_META[activeExamMeta.id].shortName} विषय-वार PYQs`
+                  : "UPSC एवं State PCS विषय-वार PYQs"
+                : isSinglePaperView && activeExamMeta
                 ? `${activeExamMeta.shortName} ${initialYear} Prelims`
                 : activeExamMeta
                 ? `${activeExamMeta.shortName} Topic-Wise PYQs`
@@ -181,24 +195,31 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
             </h1>
             {!isSinglePaperView && (
               <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
-                {activeExamMeta
+                {medium === "hi"
+                  ? activeExamMeta
+                    ? EXAM_HI_META[activeExamMeta.id].description
+                    : "UPSC CSE, UPPCS, BPSC, Haryana PCS (HCS), WBCS और HPAS के विषय-वार प्रश्न पत्रों का ऑनलाइन अभ्यास करें या साफ A4 PDF प्रिंट करें।"
+                  : activeExamMeta
                   ? activeExamMeta.description
                   : "Practice topic-wise Previous Year Questions for UPSC CSE, UPPCS, BPSC, Haryana PCS (HCS), WBCS, and HPAS — or save any filtered set as a clean A4 PDF."}
               </p>
             )}
           </div>
 
-          {filteredQuestions.length > 0 && (
-            <button
-              type="button"
-              onClick={handlePrint}
-              aria-label="Print / Save A4 PDF"
-              title="Print / Save A4 PDF"
-              className="shrink-0 h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white hover:border-slate-900 text-slate-700 inline-flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <Printer className="w-4 h-4" />
-            </button>
-          )}
+          <div className="flex items-center gap-2 shrink-0">
+            <PyqMediumToggle medium={medium} onChange={setMedium} />
+            {filteredQuestions.length > 0 && (
+              <button
+                type="button"
+                onClick={handlePrint}
+                aria-label="Print / Save A4 PDF"
+                title="Print / Save A4 PDF"
+                className="shrink-0 h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white hover:border-slate-900 text-slate-700 inline-flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <Printer className="w-4 h-4" />
+              </button>
+            )}
+          </div>
         </div>
 
         {filteredQuestions.length > 0 && (
@@ -240,7 +261,7 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                Practice
+                {medium === "hi" ? "अभ्यास मोड" : "Practice"}
               </button>
               <button
                 type="button"
@@ -251,7 +272,7 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
                     : "text-slate-600 hover:text-slate-900"
                 }`}
               >
-                With Answers
+                {medium === "hi" ? "उत्तर सहित" : "With Answers"}
               </button>
             </div>
           </div>
@@ -417,6 +438,7 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
             const picked = selectedAnswers[q.id];
             const isRevealed = Boolean(revealedIds[q.id]) || picked !== undefined;
             const showAnswerInPrint = printWithAnswers ? "print:block" : "print:hidden";
+            const loc = getLocalizedPrelimsQuestion(q, medium);
 
             return (
               <article
@@ -426,24 +448,29 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="px-2 py-0.5 rounded-full bg-slate-900 text-white font-bold">
-                      Q{idx + 1}
+                      {medium === "hi" ? `प्र.${idx + 1}` : `Q${idx + 1}`}
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 font-bold">
                       {examLabel} {q.year}
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-semibold">
-                      {q.topic}
+                      {loc.topicLabel}
                     </span>
+                    {medium === "hi" && !loc.hasHindiText && (
+                      <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-semibold">
+                        हिन्दी PDF में उपलब्ध
+                      </span>
+                    )}
                   </div>
                   <span className="text-slate-400 font-medium">{q.paper}</span>
                 </div>
 
-                <h2 className="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
-                  {q.question}
+                <h2 className="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed whitespace-pre-line">
+                  {loc.question}
                 </h2>
 
                 <div className="grid gap-2 sm:grid-cols-2">
-                  {q.options.map((opt, optIdx) => {
+                  {loc.options.map((opt, optIdx) => {
                     const letter = String.fromCharCode(65 + optIdx);
                     const isCorrect = optIdx === q.answerIndex;
                     const isPicked = picked === optIdx;
@@ -482,7 +509,15 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:text-teal-900 cursor-pointer"
                   >
                     {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                    <span>{isRevealed ? "Hide Answer" : "Show Answer & Explanation"}</span>
+                    <span>
+                      {medium === "hi"
+                        ? isRevealed
+                          ? "उत्तर छिपाएं"
+                          : "उत्तर एवं व्याख्या देखें"
+                        : isRevealed
+                        ? "Hide Answer"
+                        : "Show Answer & Explanation"}
+                    </span>
                   </button>
                 </div>
 
@@ -494,10 +529,11 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
                   <div className="font-bold text-emerald-900 flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>
-                      Answer: ({String.fromCharCode(65 + q.answerIndex)}) {q.options[q.answerIndex]}
+                      {medium === "hi" ? "सही उत्तर:" : "Answer:"} ({String.fromCharCode(65 + q.answerIndex)}){" "}
+                      {loc.options[q.answerIndex]}
                     </span>
                   </div>
-                  <p className="leading-relaxed text-slate-600">{q.explanation}</p>
+                  <p className="leading-relaxed text-slate-600">{loc.explanation}</p>
                 </div>
               </article>
             );

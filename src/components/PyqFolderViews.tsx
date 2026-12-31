@@ -13,6 +13,8 @@ import {
   type ExamId,
   type MainsPaperType,
 } from "@/data/pyqData";
+import { usePyqMedium, EXAM_HI_META } from "@/data/pyqI18n";
+import { PyqMediumToggle } from "@/components/PyqMediumToggle";
 
 function matchesSmartQuery(haystack: string, query: string): boolean {
   const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -28,6 +30,8 @@ function matchesSmartQuery(haystack: string, query: string): boolean {
 
 export function PyqExamFoldersGrid() {
   const [query, setQuery] = useState("");
+  const [medium, setMedium] = usePyqMedium();
+  const isHi = medium === "hi";
 
   const allPaperHits = useMemo(() => {
     if (!query.trim()) return [];
@@ -100,30 +104,33 @@ export function PyqExamFoldersGrid() {
 
   return (
     <div className="space-y-3 sm:space-y-5">
-      <div>
+      <div className="flex items-center justify-between gap-2">
         <Link
           href="/"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Home</span>
+          <span>{isHi ? "होम पर वापस" : "Back to Home"}</span>
         </Link>
+        <PyqMediumToggle medium={medium} onChange={setMedium} />
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-teal-800">
-            UPSC &amp; State PCS Prelims + Mains
+            {isHi ? "UPSC एवं राज्य PCS प्रारंभिक + मुख्य परीक्षा" : "UPSC & State PCS Prelims + Mains"}
           </span>
           <span className="text-[11px] font-semibold text-slate-500">
-            Auto-synced: {LAST_PYQ_SYNC_DATE}
+            {isHi ? "अपडेट:" : "Auto-synced:"} {LAST_PYQ_SYNC_DATE}
           </span>
         </div>
         <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-          Previous Year Question Papers (PYQs)
+          {isHi ? "विगत वर्षों के प्रश्न पत्र (PYQs)" : "Previous Year Question Papers (PYQs)"}
         </h1>
         <p className="hidden sm:block text-sm text-slate-600 max-w-2xl">
-          Select an exam below to browse year-wise Prelims &amp; Mains papers, practice online, or download/print a clean A4 PDF.
+          {isHi
+            ? "वर्ष-वार प्रारंभिक एवं मुख्य परीक्षा के प्रश्न पत्र देखने, ऑनलाइन अभ्यास करने या A4 PDF प्रिंट करने के लिए नीचे परीक्षा चुनें।"
+            : "Select an exam below to browse year-wise Prelims & Mains papers, practice online, or download/print a clean A4 PDF."}
         </p>
         <div className="pt-2">
           <div className="relative max-w-xl">
@@ -132,7 +139,11 @@ export function PyqExamFoldersGrid() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Smart search by year, exam, or paper (e.g. 2026, UPSC GS-2, BPSC 2023, Essay)..."
+              placeholder={
+                isHi
+                  ? "वर्ष, परीक्षा या पेपर से खोजें (जैसे 2026, UPSC GS-2, BPSC 2023)..."
+                  : "Smart search by year, exam, or paper (e.g. 2026, UPSC GS-2, BPSC 2023, Essay)..."
+              }
               aria-label="Search PYQ papers by year, exam, or paper name"
               className="w-full min-h-[44px] pl-10 pr-10 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-teal-600"
             />
@@ -251,20 +262,22 @@ export function PyqExamFoldersGrid() {
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full">
-                      {years.length} Prelims
+                      {years.length} {isHi ? "प्रारंभिक" : "Prelims"}
                     </span>
                     {mainsYears.length > 0 && (
                       <span className="text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-0.5 rounded-full">
-                        {mainsYears.length} Mains
+                        {mainsYears.length} {isHi ? "मुख्य" : "Mains"}
                       </span>
                     )}
                   </div>
                 </div>
                 <div>
                   <h2 className="text-lg font-extrabold text-slate-900 group-hover:text-teal-700 transition-colors">
-                    {exam.shortName}
+                    {isHi ? EXAM_HI_META[exam.id].shortName : exam.shortName}
                   </h2>
-                  <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">{exam.commission}</p>
+                  <p className="text-xs text-slate-500 mt-0.5 line-clamp-1">
+                    {isHi ? EXAM_HI_META[exam.id].fullName : exam.commission}
+                  </p>
                 </div>
                 {latestYear && oldestYear && (
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-slate-600 pt-0.5">
@@ -293,6 +306,8 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
   const [prelimsPaperFilter, setPrelimsPaperFilter] = useState<"all" | "gs1" | "csat">("all");
   const [yearFilter, setYearFilter] = useState<number | "all">("all");
   const [mainsPaperFilter, setMainsPaperFilter] = useState<MainsPaperType | "all">("all");
+  const [medium, setMedium] = usePyqMedium();
+  const isHi = medium === "hi";
   const exam = EXAMS.find((e) => e.id === examId);
   if (!exam) return null;
 
@@ -389,25 +404,32 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
 
   return (
     <div className="space-y-3 sm:space-y-5">
-      <div>
+      <div className="flex items-center justify-between gap-2">
         <Link
           href="/pyq/"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to PYQ Papers</span>
+          <span>{isHi ? "सभी परीक्षाओं पर वापस" : "Back to PYQ Papers"}</span>
         </Link>
+        <PyqMediumToggle medium={medium} onChange={setMedium} />
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-6 shadow-xs space-y-3">
         <div className="space-y-1.5">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-teal-800 truncate">
-            {exam.latestCycle}
+            {isHi ? EXAM_HI_META[exam.id].latestCycle : exam.latestCycle}
           </span>
           <h1 className="text-lg sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
-            {exam.shortName} Papers <span className="text-slate-500 font-bold text-sm sm:text-xl">(Prelims &amp; Mains)</span>
+            {isHi ? EXAM_HI_META[exam.id].shortName : exam.shortName}{" "}
+            {isHi ? "प्रश्न पत्र" : "Papers"}{" "}
+            <span className="text-slate-500 font-bold text-sm sm:text-xl">
+              {isHi ? "(प्रारंभिक एवं मुख्य)" : "(Prelims & Mains)"}
+            </span>
           </h1>
-          <p className="hidden sm:block text-sm text-slate-600 max-w-2xl">{exam.description}</p>
+          <p className="hidden sm:block text-sm text-slate-600 max-w-2xl">
+            {isHi ? EXAM_HI_META[exam.id].description : exam.description}
+          </p>
         </div>
 
         <div className="space-y-2 pt-0.5">
@@ -415,9 +437,9 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
           <div className="grid grid-cols-3 sm:inline-flex gap-1.5 sm:gap-2 rounded-xl bg-slate-100/80 p-1 sm:bg-transparent sm:p-0">
             {(
               [
-                { id: "all", label: "All Papers" },
-                { id: "prelims", label: `Prelims (${years.length})` },
-                { id: "mains", label: `Mains (${mainsYears.length})` },
+                { id: "all", label: isHi ? "सभी पेपर" : "All Papers" },
+                { id: "prelims", label: `${isHi ? "प्रारंभिक" : "Prelims"} (${years.length})` },
+                { id: "mains", label: `${isHi ? "मुख्य" : "Mains"} (${mainsYears.length})` },
               ] as const
             ).map((tab) => (
               <button
