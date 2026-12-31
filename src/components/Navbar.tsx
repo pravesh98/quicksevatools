@@ -7,7 +7,11 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { VisitorCounter } from "@/components/VisitorCounter";
 import { SITE_CONFIG, TOOLS, TOOL_GROUPS, type ToolGroup } from "@/lib/siteConfig";
 
-const EXTRA_LINKS_BY_GROUP: Record<ToolGroup, { href: string; label: string }[]> = {
+type NavGroup = ToolGroup | "Exams & PYQs";
+
+const NAV_GROUPS: NavGroup[] = [...TOOL_GROUPS, "Exams & PYQs"];
+
+const EXTRA_LINKS_BY_GROUP: Record<NavGroup, { href: string; label: string }[]> = {
   "Tax & Money": [
     { href: "/rent-receipt-generator/", label: "Rent Receipt Generator" },
     { href: "/hra-calculator/", label: "HRA Exemption Calculator" },
@@ -25,20 +29,27 @@ const EXTRA_LINKS_BY_GROUP: Record<ToolGroup, { href: string; label: string }[]>
   "Photos & Social": [
     { href: "/upsc-photo-resizer/", label: "UPSC Photo (550×550)" },
     { href: "/ssc-photo-resizer/", label: "SSC Photo & Signature" },
-    { href: "/pyq/", label: "UPSC & State PCS PYQs" },
-    { href: "/civil-services-exams/", label: "Exam Pattern & Syllabus" },
     { href: "/passport-photo-resizer/", label: "Passport Photo (35×45 mm)" },
     { href: "/reels-image-resizer/", label: "Instagram Reels (9:16)" },
     { href: "/linkedin-image-resizer/", label: "LinkedIn Portrait (4:5)" },
     { href: "/youtube-thumbnail-resizer/", label: "YouTube Thumbnail (16:9)" },
   ],
+  "Exams & PYQs": [
+    { href: "/pyq/", label: "UPSC & State PCS PYQs" },
+    { href: "/civil-services-exams/", label: "Exam Pattern & Syllabus" },
+    { href: "/civil-services-exams/compare/", label: "Compare UPSC vs State PCS" },
+    { href: "/civil-services-exams/common-syllabus/", label: "Common Syllabus Guide" },
+  ],
 };
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openGroup, setOpenGroup] = useState<ToolGroup | null>(null);
+  const [openGroup, setOpenGroup] = useState<NavGroup | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
+  const isPyqPortal = pathname?.startsWith("/pyq");
+  const isExamDirPortal = pathname?.startsWith("/civil-services-exams");
+  const isExamPortal = Boolean(isPyqPortal || isExamDirPortal);
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
@@ -64,24 +75,42 @@ export function Navbar() {
     <header ref={navRef} className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
         <Link
-          href="/"
+          href={isPyqPortal ? "/pyq/" : isExamDirPortal ? "/civil-services-exams/" : "/"}
           onClick={() => {
             setMobileOpen(false);
             setOpenGroup(null);
           }}
           className="flex items-center gap-2.5 font-extrabold text-slate-900 text-lg tracking-tight shrink-0"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-700 text-white text-xs font-black tracking-tighter">
-            QS
-          </span>
-          <span>
-            Quick<span className="text-purple-700">SevaTool</span>
-          </span>
+          {isExamPortal ? (
+            <>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-700 text-white text-xs font-black tracking-tighter">
+                CS
+              </span>
+              <span className="flex items-baseline gap-1.5">
+                <span>
+                  Civil<span className="text-teal-700">Seva</span>
+                </span>
+                <span className="hidden sm:inline text-[11px] font-semibold text-slate-400">
+                  by QuickSevaTool
+                </span>
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-700 text-white text-xs font-black tracking-tighter">
+                QS
+              </span>
+              <span>
+                Quick<span className="text-purple-700">SevaTool</span>
+              </span>
+            </>
+          )}
         </Link>
 
-        {/* Clean 3-Category Desktop Dropdowns */}
+        {/* Clean Category Desktop Dropdowns */}
         <nav className="hidden lg:flex items-center gap-2 text-sm font-semibold text-slate-700">
-          {TOOL_GROUPS.map((group) => {
+          {NAV_GROUPS.map((group) => {
             const isOpen = openGroup === group;
             const items = EXTRA_LINKS_BY_GROUP[group];
             const hasActive = items.some((i) => pathname?.startsWith(i.href.replace(/\/$/, "")));
@@ -152,7 +181,7 @@ export function Navbar() {
       {/* Grouped Mobile Drawer */}
       {mobileOpen && (
         <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-4 shadow-lg max-h-[80vh] overflow-y-auto">
-          {TOOL_GROUPS.map((group) => (
+          {NAV_GROUPS.map((group) => (
             <div key={group} className="space-y-1.5">
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-2">
                 {group}
