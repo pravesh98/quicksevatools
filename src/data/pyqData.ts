@@ -5,7 +5,9 @@ import upsc2023Csat from "./pyq/upsc_2023_csat.json";
 import upsc2022Csat from "./pyq/upsc_2022_csat.json";
 import upsc2020Csat from "./pyq/upsc_2020_csat.json";
 import uppcs2024Mains from "./pyq/uppcs_2024_mains.json";
+import uppcs2023Mains from "./pyq/uppcs_2023_mains.json";
 import bpsc70Mains from "./pyq/bpsc_70_mains.json";
+import bpsc69Mains from "./pyq/bpsc_69_mains.json";
 
 export type ExamId = "upsc" | "uppcs" | "bpsc" | "hcs" | "wbcs" | "hpas";
 
@@ -22797,5 +22799,7 @@ const CORE_MAINS_QUESTIONS: MainsQuestion[] = [
 export const MAINS_QUESTIONS: MainsQuestion[] = [
   ...CORE_MAINS_QUESTIONS,
   ...(uppcs2024Mains as unknown as MainsQuestion[]),
+  ...(uppcs2023Mains as unknown as MainsQuestion[]),
   ...(bpsc70Mains as unknown as MainsQuestion[]),
+  ...(bpsc69Mains as unknown as MainsQuestion[]),
 ];
