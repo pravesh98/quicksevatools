@@ -594,15 +594,11 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                 : gs1Qs[0]?.paper || yearQs[0]?.paper || "Prelims GS Paper";
             const targetHref =
               prelimsPaperFilter === "csat" ? `/pyq/${exam.id}/${yr}/?paper=csat` : `/pyq/${exam.id}/${yr}/`;
-            const printHref =
-              prelimsPaperFilter === "csat"
-                ? `/pyq/${exam.id}/${yr}/?paper=csat&print=1`
-                : `/pyq/${exam.id}/${yr}/?print=1`;
-
             return (
-              <div
+              <Link
                 key={yr}
-                className="group relative rounded-2xl border border-slate-200 bg-white hover:border-teal-400 hover:shadow-md p-4 sm:p-5 shadow-xs transition-all flex flex-col justify-between gap-4"
+                href={targetHref}
+                className="group rounded-2xl border border-slate-200 bg-white hover:border-teal-400 hover:shadow-md p-4 sm:p-5 shadow-xs transition-all flex flex-col justify-between gap-2.5"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
@@ -614,12 +610,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                     </span>
                   </div>
                   <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-teal-700 transition-colors leading-snug">
-                    <Link
-                      href={targetHref}
-                      className="after:absolute after:inset-0 focus:outline-none"
-                    >
-                      {exam.shortName} {yr} {prelimsPaperFilter === "csat" ? "CSAT (Paper-II)" : "Prelims"} Question Paper
-                    </Link>
+                    {exam.shortName} {yr} {prelimsPaperFilter === "csat" ? "CSAT (Paper-II)" : "Prelims"} Question Paper
                   </h3>
                   <p className="text-xs text-slate-500 line-clamp-1">
                     {activeQs.length > 0
@@ -627,26 +618,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                       : `Official ${exam.shortName} ${yr} ${prelimsPaperFilter === "csat" ? "CSAT Paper-II" : "Prelims"} PDF Booklet`}
                   </p>
                 </div>
-
-                {/* 2 Action Buttons: Download PDF & Practice Exam */}
-                <div className="relative z-10 grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
-                  <Link
-                    href={printHref}
-                    rel="nofollow"
-                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold transition-colors"
-                  >
-                    <Printer className="w-4 h-4 text-teal-700 shrink-0" />
-                    <span>Download PDF</span>
-                  </Link>
-                  <Link
-                    href={targetHref}
-                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-colors"
-                  >
-                    <PlayCircle className="w-4 h-4 text-teal-400 shrink-0" />
-                    <span>Practice Exam</span>
-                  </Link>
-                </div>
-              </div>
+              </Link>
             );
           })}
         </div>
@@ -661,9 +633,10 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {filteredMainsCards.map(({ yr, paperName, paperQs, paperSlug }) => (
-              <div
+              <Link
                 key={`mains-${yr}-${paperSlug}`}
-                className="group relative rounded-2xl border border-indigo-200/80 bg-white hover:border-indigo-400 hover:shadow-md p-4 sm:p-5 shadow-xs transition-all flex flex-col justify-between gap-4"
+                href={`/pyq/${exam.id}/mains/${yr}/${paperSlug}/`}
+                className="group rounded-2xl border border-indigo-200/80 bg-white hover:border-indigo-400 hover:shadow-md p-4 sm:p-5 shadow-xs transition-all flex flex-col justify-between gap-2.5"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
@@ -673,12 +646,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                     <span className="text-[11px] font-semibold text-indigo-700 shrink-0">Mains</span>
                   </div>
                   <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-indigo-700 transition-colors">
-                    <Link
-                      href={`/pyq/${exam.id}/mains/${yr}/${paperSlug}/`}
-                      className="after:absolute after:inset-0 focus:outline-none"
-                    >
-                      {exam.shortName} {yr} Mains {paperName} Paper
-                    </Link>
+                    {exam.shortName} {yr} Mains {paperName} Paper
                   </h3>
                   <p className="text-xs text-slate-500">
                     {paperQs.length > 0
@@ -686,25 +654,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                       : `Official ${exam.shortName} ${yr} Mains ${paperName} PDF`}
                   </p>
                 </div>
-
-                <div className="relative z-10 grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
-                  <Link
-                    href={`/pyq/${exam.id}/mains/${yr}/${paperSlug}/?print=1`}
-                    rel="nofollow"
-                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs sm:text-sm font-bold transition-colors"
-                  >
-                    <Printer className="w-4 h-4 text-teal-700 shrink-0" />
-                    <span>Download PDF</span>
-                  </Link>
-                  <Link
-                    href={`/pyq/${exam.id}/mains/${yr}/${paperSlug}/`}
-                    className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold transition-colors"
-                  >
-                    <FileText className="w-4 h-4 text-indigo-200 shrink-0" />
-                    <span>Open Paper</span>
-                  </Link>
-                </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
