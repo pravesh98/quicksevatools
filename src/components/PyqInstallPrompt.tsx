@@ -88,7 +88,7 @@ export function PyqInstallPrompt() {
         <div className="flex items-center gap-2 min-w-0">
           <Smartphone className="w-4 h-4 text-teal-700 shrink-0" />
           <span className="font-medium truncate">
-            <strong>SevaPYQ</strong> — Practice &amp; print PYQs offline
+            <strong>SevaExamBank</strong> — Practice &amp; print PYQs offline
           </span>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">

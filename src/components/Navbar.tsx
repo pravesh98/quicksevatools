@@ -85,11 +85,11 @@ export function Navbar() {
           {isExamPortal ? (
             <>
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-700 text-white text-xs font-black tracking-tighter">
-                CS
+                SE
               </span>
               <span className="flex items-baseline gap-1.5">
                 <span>
-                  Civil<span className="text-teal-700">Seva</span>
+                  Seva<span className="text-teal-700">ExamBank</span>
                 </span>
                 <span className="hidden sm:inline text-[11px] font-semibold text-slate-400">
                   by QuickSevaTool
