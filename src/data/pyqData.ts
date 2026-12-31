@@ -12,6 +12,7 @@ import uppcs2024Mains from "./pyq/uppcs_2024_mains.json";
 import uppcs2023Mains from "./pyq/uppcs_2023_mains.json";
 import bpsc70Mains from "./pyq/bpsc_70_mains.json";
 import bpsc69Mains from "./pyq/bpsc_69_mains.json";
+import bpsc71Prelims from "./pyq/bpsc_71_prelims.json";
 import bpsc70Prelims from "./pyq/bpsc_70_prelims.json";
 import hcs2023Prelims from "./pyq/hcs_2023_prelims.json";
 
@@ -10269,6 +10270,7 @@ export const PYQ_QUESTIONS: PyqQuestion[] = [
   ...(upsc2020Csat as unknown as PyqQuestion[]),
   ...(upsc2019Csat as unknown as PyqQuestion[]),
   ...(upsc2018Csat as unknown as PyqQuestion[]),
+  ...(bpsc71Prelims as unknown as PyqQuestion[]),
   ...(bpsc70Prelims as unknown as PyqQuestion[]),
   ...(hcs2023Prelims as unknown as PyqQuestion[]),
 ];
