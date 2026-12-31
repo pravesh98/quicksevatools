@@ -6,6 +6,7 @@ import upsc2022Csat from "./pyq/upsc_2022_csat.json";
 import upsc2021Csat from "./pyq/upsc_2021_csat.json";
 import upsc2020Csat from "./pyq/upsc_2020_csat.json";
 import upsc2019Csat from "./pyq/upsc_2019_csat.json";
+import upsc2018Csat from "./pyq/upsc_2018_csat.json";
 import uppcs2024Mains from "./pyq/uppcs_2024_mains.json";
 import uppcs2023Mains from "./pyq/uppcs_2023_mains.json";
 import bpsc70Mains from "./pyq/bpsc_70_mains.json";
@@ -10292,6 +10293,7 @@ export const PYQ_QUESTIONS: PyqQuestion[] = [
   ...(upsc2021Csat as unknown as PyqQuestion[]),
   ...(upsc2020Csat as unknown as PyqQuestion[]),
   ...(upsc2019Csat as unknown as PyqQuestion[]),
+  ...(upsc2018Csat as unknown as PyqQuestion[]),
 ];
 
 export type MainsPaperType = "GS-I" | "GS-II" | "GS-III" | "GS-IV" | "GS-V" | "GS-VI" | "Essay";
