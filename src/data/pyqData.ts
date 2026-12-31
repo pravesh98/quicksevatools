@@ -4,6 +4,7 @@ import upsc2024Csat from "./pyq/upsc_2024_csat.json";
 import upsc2023Csat from "./pyq/upsc_2023_csat.json";
 import upsc2022Csat from "./pyq/upsc_2022_csat.json";
 import upsc2020Csat from "./pyq/upsc_2020_csat.json";
+import uppcs2024Mains from "./pyq/uppcs_2024_mains.json";
 
 export type ExamId = "upsc" | "uppcs" | "bpsc" | "hcs" | "wbcs" | "hpas";
 
@@ -10286,13 +10287,15 @@ export const PYQ_QUESTIONS: PyqQuestion[] = [
   ...(upsc2020Csat as unknown as PyqQuestion[]),
 ];
 
-export type MainsPaperType = "GS-I" | "GS-II" | "GS-III" | "GS-IV" | "Essay";
+export type MainsPaperType = "GS-I" | "GS-II" | "GS-III" | "GS-IV" | "GS-V" | "GS-VI" | "Essay";
 
 export const MAINS_PAPER_SLUGS: Record<MainsPaperType, string> = {
   "GS-I": "gs-1",
   "GS-II": "gs-2",
   "GS-III": "gs-3",
   "GS-IV": "gs-4",
+  "GS-V": "gs-5",
+  "GS-VI": "gs-6",
   Essay: "essay",
 };
 
@@ -10331,7 +10334,7 @@ export const LAST_PYQ_SYNC_DATE: string = officialPapersData.lastSyncedAt;
 export const OFFICIAL_PAPER_PDFS: OfficialPaperPdf[] =
   officialPapersData.upscPdfs as OfficialPaperPdf[];
 
-export const MAINS_QUESTIONS: MainsQuestion[] = [
+const CORE_MAINS_QUESTIONS: MainsQuestion[] = [
   // ── UPSC CSE Mains 2026: GS-I (All 20 Questions) ────────────────────────────
   {
     id: "upsc-mains-2026-gs1-1",
@@ -22788,4 +22791,9 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     approachHint:
       "Discuss fragile Himalayan geology, unregulated road widening/hydropower, slope stability audits, carrying-capacity studies, and community-based early warning systems.",
   },
+];
+
+export const MAINS_QUESTIONS: MainsQuestion[] = [
+  ...CORE_MAINS_QUESTIONS,
+  ...(uppcs2024Mains as unknown as MainsQuestion[]),
 ];
