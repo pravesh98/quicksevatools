@@ -15924,6 +15924,1133 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
     approachHint:
       "Examine false binaries, lesser-evil dilemmas in policy/ethics, critical thinking, and creating better third alternatives.",
   },
+  // ── UPSC CSE Mains 2021 (Verbatim Official Papers) ────────────────────────
+  {
+    id: "upsc-mains-2021-gs1-1",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Art & Culture",
+    question:
+      "Evaluate the nature of the Bhakti literature and its contribution to Indian culture.",
+    approachHint:
+      "Discuss vernacularisation of literature, egalitarian and devotional themes, regional diversity (Alvars, Nayanars, Kabir, Nanak, Mirabai, Tulsidas), and synthesis of traditions.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-2",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Modern Indian History",
+    question:
+      "Trace the rise and growth of socio-religious reform movements with special reference to Young Bengal and Brahmo Samaj.",
+    approachHint:
+      "Compare Derozio's Young Bengal (rationalism, radicalism, limits of outreach) and Raja Ram Mohan Roy's Brahmo Samaj (monotheism, abolition of Sati, Debendranath/Keshab Chandra Sen).",
+  },
+  {
+    id: "upsc-mains-2021-gs1-3",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Post-Independence India",
+    question:
+      "Assess the main administrative issues and socio-cultural problems in the integration process of Indian Princely States.",
+    approachHint:
+      "Cover lapse of paramountcy, Instrument of Accession, Junagadh/Hyderabad/Kashmir, privy purses, linguistic-cultural integration, and administrative reorganisation.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-4",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Physical Geography",
+    question:
+      "Differentiate the causes of landslides in the Himalayan region and Western Ghats.",
+    approachHint:
+      "Contrast young tectonically active fold mountains, seismic activity, glacial/freeze-thaw and steep slopes in the Himalayas with intense monsoonal rainfall, weathered basalt/laterite and anthropogenic slope cutting in the Western Ghats.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-5",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Resources & Economic Geography",
+    question:
+      "Despite India being one of the countries of the Gondwanaland, its mining industry contributes much less to its Gross Domestic Product (GDP) in percentage. Discuss.",
+    approachHint:
+      "Note Gondwana mineral richness (coal, iron ore) versus regulatory delays, environmental clearances, fragmented leases, low exploration spend, export of raw ore over value addition, and service-led GDP.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-6",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Urban Geography & Environment",
+    question:
+      "What are the environmental implications of the reclamation of water bodies into urban land use? Explain with examples.",
+    approachHint:
+      "Cite urban flooding (Chennai, Bengaluru, Mumbai), loss of groundwater recharge, urban heat island effect, biodiversity loss, and sewage overload.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-7",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Geophysical Phenomena",
+    question:
+      "Mention the global occurrence of volcanic eruptions in 2021 and their impact on regional environment.",
+    approachHint:
+      "Mention La Palma (Cumbre Vieja), Mount Nyiragongo, Mount Etna, Fukutoku-Okanoba, Mount Semeru; impacts on air quality, aviation, displacement, acid rain, and marine ecosystems.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-8",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Geography",
+    question: "Why is India considered as a subcontinent? Elaborate your answer.",
+    approachHint:
+      "Highlight geographical isolation (Himalayas, Hindukush, oceans), tectonic identity (Indian Plate), climatic diversity, size, and distinct cultural-historical continuity.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-9",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society",
+    question:
+      "Examine the uniqueness of tribal knowledge system when compared with mainstream knowledge and cultural systems.",
+    approachHint:
+      "Discuss oral transmission, ecological harmony, ethno-medicine, sustainable resource management, community ownership, and contrast with formal codified knowledge.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-10",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Society • Women",
+    question:
+      "Examine the role of 'Gig Economy' in the process of empowerment of women in India.",
+    approachHint:
+      "Balance flexible hours, low entry barriers, and financial independence with challenges like lack of social security, algorithmic bias, safety concerns, and digital divide.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-11",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Modern Indian History",
+    question:
+      "To what extent did the role of the Moderates prepare a base for the wider freedom movement? Comment.",
+    approachHint:
+      "Discuss economic critique (Drain Theory), constitutional agitation, political awakening, building of INC, and limitations (narrow social base) that led to Extremist and Gandhian phases.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-12",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Modern Indian History",
+    question:
+      "Bring out the constructive programmes of Mahatma Gandhi during Non-Cooperation Movement and Civil Disobedience Movement.",
+    approachHint:
+      "Cover khadi/spinning, Hindu-Muslim unity, removal of untouchability, national schools/vidyapiths, temperance, village sanitation, and Harijan upliftment as mass mobilisation tools.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-13",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "World History",
+    question:
+      "\"There arose a serious challenge to the Democratic State System between the two World Wars.\" Evaluate the statement.",
+    approachHint:
+      "Examine the Great Depression, Treaty of Versailles fallout, rise of Fascism in Italy, Nazism in Germany, militarism in Japan, Spanish Civil War, and weakness of the League of Nations.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-14",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Physical Geography",
+    question:
+      "Briefly mention the alignment of major mountain ranges of the world and explain their impact on local weather conditions, with examples.",
+    approachHint:
+      "Contrast North-South ranges (Andes, Rockies) vs East-West ranges (Himalayas, Alps): orographic rainfall, rain shadows (Patagonia, Deccan), blocking cold winds/monsoon deflection, and foehn/chinook winds.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-15",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Climatology & Oceanography",
+    question:
+      "How do the melting of the Arctic ice and glaciers of the Antarctic differently affect the weather patterns and human activities on the Earth? Explain.",
+    approachHint:
+      "Distinguish sea-ice albedo feedback, weakened jet stream/polar vortex, and shipping routes in the Arctic vs continental ice-sheet melt, sea-level rise, and thermohaline circulation shifts in Antarctica.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-16",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Resources & Economic Geography",
+    question:
+      "Discuss the multi-dimensional implications of uneven distribution of mineral oil in the world.",
+    approachHint:
+      "Cover geopolitics and West Asian conflicts, OPEC pricing power, energy security and import bills, petrodollar economies, resource curse, and acceleration of green transition.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-17",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Urbanisation & Society",
+    question:
+      "What are the main socio-economic implications arising out of the development of IT industries in major cities of India?",
+    approachHint:
+      "Discuss job creation, middle-class expansion, women's workforce participation, peripheral urbanisation, alongside housing affordability, traffic congestion, water stress, and regional inequality.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-18",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society • Population",
+    question:
+      "Discuss the main objectives of Population Education and point out the measures to achieve them in India in detail.",
+    approachHint:
+      "Explain demographic awareness, reproductive health, gender equality, and sustainable family planning; cover school curricula, ASHA/health outreach, adolescent counselling, and women's education.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-19",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Globalisation & Society",
+    question:
+      "What is Cryptocurrency? How does it affect global society? Has it been affecting Indian society also?",
+    approachHint:
+      "Define decentralised blockchain-based digital currency; examine financial inclusion vs volatility, illicit finance, regulatory dilemmas, retail investor craze in Tier-2/3 India, and CBDC debate.",
+  },
+  {
+    id: "upsc-mains-2021-gs1-20",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-I",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Society",
+    question:
+      "How does Indian society maintain continuity in traditional social values? Enumerate the changes taking place in it.",
+    approachHint:
+      "Balance enduring family ties, festivals, tolerance, and community solidarity with shifts toward nuclear families, delayed marriage, women's agency, digital connectivity, and urbanisation.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-1",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Polity • Constitution",
+    question:
+      "'Constitutional Morality' is rooted in the Constitution itself and is founded on its essential facets. Explain the doctrine of 'Constitutional Morality' with the help of relevant judicial decisions.",
+    approachHint:
+      "Cite Ambedkar's Constituent Assembly speech and SC rulings in Naz Foundation, Navtej Singh Johar, Sabarimala, and NCT of Delhi v. Union of India.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-2",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Judiciary",
+    question:
+      "Discuss the desirability of greater representation to women in the higher judiciary to ensure diversity, equity and inclusiveness.",
+    approachHint:
+      "Cite low share of women judges in SC/HCs, empathetic gender-sensitive jurisprudence, public trust, and reforms in collegium transparency and bar-to-bench pipelines.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-3",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Federalism & Fiscal Relations",
+    question:
+      "How have the recommendations of the 14th Finance Commission of India enabled the States to improve their fiscal position?",
+    approachHint:
+      "Highlight increase in vertical devolution from 32% to 42%, shift toward untied formula-based transfers, revenue deficit grants, and enhanced fiscal autonomy for states.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-4",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Parliament & Executive",
+    question:
+      "To what extent, in your view, the Parliament is able to ensure accountability of the executive in India?",
+    approachHint:
+      "Evaluate tools (Question Hour, No-Confidence Motion, CAG, PAC/DRSCs) against declining sitting days, ordinance route, anti-defection whip, and rushing of bills without committee scrutiny.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-5",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Governance • Pressure Groups",
+    question:
+      "\"Pressure groups play a vital role in influencing public policy making in India.\" Explain how the business associations contribute to public policies.",
+    approachHint:
+      "Discuss FICCI, CII, ASSOCHAM, NASSCOM: pre-budget consultations, regulatory feedback, ease of doing business, trade policy inputs, and risks of crony lobbying.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-6",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Social Justice • Health",
+    question:
+      "\"Besides being a moral imperative of a Welfare State, primary health structure is a necessary precondition for sustainable development.\" Analyze.",
+    approachHint:
+      "Link preventive primary care (HWCs, Ayushman Bharat) to lower out-of-pocket expenditure, human capital productivity, pandemic resilience, and SDG 3.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-7",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Social Justice • Education & Skill",
+    question:
+      "\" 'Earn while you learn' scheme needs to be strengthened to make vocational education and skill training meaningful.\" Comment.",
+    approachHint:
+      "Discuss NEP 2020 vocational integration, NAPS apprenticeships, reducing dropout rates among low-income youth, industry-academia stipends, and bridging skill-employability gaps.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-8",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Welfare & SHGs",
+    question:
+      "Can the vicious cycle of gender inequality, poverty and malnutrition be broken through microfinancing of women SHGs? Explain with examples.",
+    approachHint:
+      "Cite DAY-NRLM, Kudumbashree, SEWA, Jeevika: financial agency, household nutrition decisions, and limitations like over-indebtedness and market linkage gaps.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-9",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "International Relations",
+    question:
+      "\"If the last few decades were of Asia's growth story, the next few are expected to be of Africa's.\" In the light of this statement, examine India's influence in Africa in recent years.",
+    approachHint:
+      "Cover SAGAR/10 Guiding Principles, ITEC capacity building, Lines of Credit, e-VidyaBharati/e-ArogyaBharati, solar/digital diplomacy, and balancing China's BRI footprint.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-10",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 10,
+    wordLimit: 150,
+    topic: "International Relations",
+    question:
+      "\"The USA is facing an existential threat in the form of a China, that is much more challenging than the erstwhile Soviet Union.\" Explain.",
+    approachHint:
+      "Contrast USSR's mainly military-ideological challenge with China's deep economic integration, tech/supply-chain dominance, BRI, naval expansion, and global governance influence.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-11",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Federalism & Institutions",
+    question:
+      "The jurisdiction of the Central Bureau of Investigation (CBI) regarding lodging an FIR and conducting probe within a particular State is being questioned by various States. However, the power of the States to withhold consent to the CBI is not absolute. Explain with special reference to the federal character of India.",
+    approachHint:
+      "Explain Section 6 of DSPE Act, withdrawal of general consent, exceptions (Constitutional Court directions, central government employees/anti-corruption, ongoing probes), and federal balance.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-12",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Statutory & Quasi-Judicial Bodies",
+    question:
+      "Though the Human Rights Commissions have contributed immensely to the protection of human rights in India, yet they have failed to assert themselves against the mighty and powerful. Analyzing their structural and practical limitations, suggest remedial measures.",
+    approachHint:
+      "Note recommendatory powers, 1-year limitation, dependence on government for staff/funds, exclusion of armed forces; suggest binding follow-up, independent investigative wing, and Paris Principles alignment.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-13",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Comparison of Constitutions",
+    question:
+      "Analyze the distinguishing features of the notion of Right to Equality in the Constitutions of the USA and India.",
+    approachHint:
+      "Compare India's Articles 14–18 (equality before law, equal protection, explicit substantive equality/affirmative action, abolition of untouchability/titles) with the US 14th Amendment Equal Protection Clause and judicial scrutiny tiers.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-14",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "State Legislature",
+    question:
+      "Explain the constitutional provisions under which Legislative Councils are established. Review the working and current status of Legislative Councils with suitable illustrations.",
+    approachHint:
+      "Cite Article 169 and 171, role as revising chamber, examples of 6 existing states and states seeking creation/abolition (AP, Odisha, Rajasthan, WB), and criticisms of political rehabilitation.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-15",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Parliamentary Committees",
+    question:
+      "Do Department-related Parliamentary Standing Committees keep the administration on its toes and inspire reverence for parliamentary control? Evaluate the working of such committees with suitable examples.",
+    approachHint:
+      "Cover non-partisan consensus, budget demand scrutiny, expert consultations vs declining percentage of bills referred, non-binding recommendations, and low attendance.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-16",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Governance • Digital Divide",
+    question:
+      "Has digital illiteracy, particularly in rural areas, coupled with lack of Information and Communication Technology (ICT) accessibility hindered socio-economic development? Examine with justification.",
+    approachHint:
+      "Discuss e-governance, DBT, tele-education/COVID-19 learning loss, tele-medicine, gender digital divide, and initiatives like BharatNet, PMGDISHA, and CSCs.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-17",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Social Justice • Women",
+    question:
+      "\"Though women in post-Independent India have excelled in various fields, the social attitude towards women and feminist movement has been patriarchal.\" Apart from women education and women empowerment schemes, what interventions can help change this milieu?",
+    approachHint:
+      "Suggest legal/police sensitisation, political representation (local to Parliament), unpaid care economy recognition, media/textbook reform, safe public infrastructure, and engaging men.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-18",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Governance • Civil Society",
+    question:
+      "Can Civil Society and Non-Governmental Organizations present an alternative model of public service delivery to benefit the common citizen? Discuss the challenges of this alternative model.",
+    approachHint:
+      "Highlight last-mile reach (Pratham, Akshaya Patra) vs challenges: funding/FCRA constraints, accountability/governance deficits, scalability limits, and state abdication risks.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-19",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "International Organisations",
+    question:
+      "Critically examine the aims and objectives of SCO. What importance does it hold for India?",
+    approachHint:
+      "Discuss RATS counter-terrorism, Central Asia connectivity, energy security, balancing China-Russia ties, alongside friction over Pakistan-sponsored terror and BRI differences.",
+  },
+  {
+    id: "upsc-mains-2021-gs2-20",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-II",
+    marks: 15,
+    wordLimit: 250,
+    topic: "International Relations • Indo-Pacific",
+    question:
+      "The newly tri-nation partnership AUKUS is aimed at countering China's ambitions in the Indo-Pacific region. Is it going to supersede the existing partnerships in the region? Discuss the strength and impact of AUKUS in the present scenario.",
+    approachHint:
+      "Examine AUKUS nuclear submarine/tech-sharing focus vs Quad's broader non-military agenda and ASEAN centrality; discuss deterrence, nuclear proliferation debate, and France/EU reactions.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-1",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Economy • National Income",
+    question:
+      "Explain the difference between computing methodology of India's Gross Domestic Product (GDP) before the year 2015 and after the year 2015.",
+    approachHint:
+      "Contrast factor cost vs market prices (GVA at basic prices), base year 2004-05 vs 2011-12, MCA-21 corporate database over IIP/ASI, and SNA 2008 alignment.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-2",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Indian Economy • Budgeting",
+    question:
+      "Distinguish between Capital Budget and Revenue Budget. Explain the components of both these Budgets.",
+    approachHint:
+      "Define Revenue Budget (tax/non-tax receipts; salaries, subsidies, interest, grants) vs Capital Budget (borrowings, disinvestment, recoveries; asset creation, capex, loan repayments).",
+  },
+  {
+    id: "upsc-mains-2021-gs3-3",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Agriculture & Land Reforms",
+    question:
+      "How did land reforms in some parts of the country help to improve the socio-economic conditions of marginal and small farmers?",
+    approachHint:
+      "Cite abolition of intermediaries, tenancy security (Operation Barga in WB, Kerala), consolidation, and digital land records (SVAMITVA/DILRMP) boosting credit access and productivity.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-4",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Agriculture & Irrigation",
+    question:
+      "How and to what extent would micro-irrigation help in solving India's water crisis?",
+    approachHint:
+      "Discuss drip/sprinkler efficiency ('Per Drop More Crop'), reducing groundwater extraction, fertigation benefits, alongside high upfront costs and power/water subsidy distortions.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-5",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Science & Tech • Defence",
+    question:
+      "How is S-400 air defence system technically superior to any other system presently available in the world?",
+    approachHint:
+      "Cover multi-layered range (up to 400 km), 4 missile types, simultaneous multi-target tracking, stealth/hypersonic/ballistic interception, rapid deployment, and electronic warfare resilience.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-6",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment & Energy",
+    question:
+      "Explain the purpose of the Green Grid Initiative launched at World Leaders Summit of the COP26 UN Climate Change Conference in Glasgow in November, 2021. When was this idea first floated in the International Solar Alliance (ISA)?",
+    approachHint:
+      "Explain OSOWOG (One Sun One World One Grid) for trans-national solar power transfer across time zones; idea first floated by PM Modi at the First ISA Assembly in October 2018.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-7",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Environment & Pollution",
+    question:
+      "Describe the key points of the revised Global Air Quality Guidelines (AQGs) recently released by the World Health Organisation (WHO). How are these different from its last update in 2005? What changes in India's National Clean Air Programme are required to achieve these revised standards?",
+    approachHint:
+      "Note tighter thresholds (PM2.5 halved from 10 to 5 ug/m3, PM10 from 20 to 15, NO2 cut fourfold) and suggest tightening India's NAAQS and making NCAP legally binding with sectoral targets.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-8",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Disaster Management",
+    question:
+      "Discuss about the vulnerability of India to earthquake related hazards. Give examples including the salient features of major disasters caused by earthquakes in different parts of India during the last three decades.",
+    approachHint:
+      "Reference Himalayan collision zone and seismic zones II–V; cite Uttarkashi (1991), Latur (1993), Chamoli (1999), Bhuj (2001), Kashmir (2005), Sikkim (2011) and non-engineered buildings.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-9",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security • Money Laundering",
+    question:
+      "Discuss how emerging technologies and globalisation contribute to money laundering. Elaborate measures to tackle the problem of money laundering both at national and international levels.",
+    approachHint:
+      "Cover crypto-mixers, dark web, shell companies/tax havens, fintech speed; cite PMLA, FIU-IND, ED, FATF 40 Recommendations, and OECD CRS/information exchange.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-10",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Internal Security • Cyber Security",
+    question:
+      "Keeping in view India's internal security, analyse the impact of cross-border cyber attacks. Also discuss defensive measures against these sophisticated attacks.",
+    approachHint:
+      "Discuss attacks on power grids, healthcare, banking, and defence; cite CERT-In, NCIIPC, Cyber Swachhta Kendra, National Cyber Security Policy, and international cyber norms.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-11",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Indian Economy • Growth & Recovery",
+    question:
+      "Do you agree that the Indian economy has recently experienced V-shaped recovery? Give reasons in support of your answer.",
+    approachHint:
+      "Examine sharp post-lockdown rebound in GDP, GST, PMI, and exports vs K-shaped divergence (informal sector, MSMEs, rural demand, employment recovery lagging formal corporate profits).",
+  },
+  {
+    id: "upsc-mains-2021-gs3-12",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Infrastructure & Investment",
+    question:
+      "\"Investment in infrastructure is essential for more rapid and inclusive economic growth.\" Discuss in the light of India's experience.",
+    approachHint:
+      "Discuss multiplier effects, logistics cost reduction (PM Gati Shakti, NIP, Golden Quadrilateral, rural roads/PMGSY, digital infra), alongside land acquisition, PPP stress, and regional gaps.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-13",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Agriculture & Food Security",
+    question:
+      "What are the salient features of the National Food Security Act, 2013? How has the Food Security Bill helped in eliminating hunger and malnutrition in India?",
+    approachHint:
+      "Cover legal entitlement (75% rural, 50% urban), Antyodaya/priority households, maternity/ICDS/MDM provisions, ONORC portability, and remaining gaps in hidden hunger/protein diversity.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-14",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Agriculture • Crop Diversification",
+    question:
+      "What are the present challenges before crop diversification? How do emerging technologies provide an opportunity for crop diversification?",
+    approachHint:
+      "Cite MSP/procurement skew toward rice-wheat, water-power subsidies, fragmented holdings, market risk; explain precision farming, remote sensing, soil health apps, drought-tolerant seeds, and e-NAM.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-15",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Science & Tech • Biotechnology",
+    question:
+      "What are the research and developmental achievements in applied biotechnology? How will these achievements help to uplift the poorer sections of the society?",
+    approachHint:
+      "Cover mRNA/indigenous vaccines, GM/bio-fortified crops, CRISPR, affordable biosimilars, bioremediation, and bio-fertilisers lowering healthcare and farming costs for low-income households.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-16",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Science & Tech • Physics",
+    question:
+      "The Nobel Prize in Physics of 2014 was jointly awarded to Akasaki, Amano and Nakamura for the invention of Blue LEDs in 1990s. How has this invention impacted the everyday life of human beings?",
+    approachHint:
+      "Explain how blue LED enabled energy-efficient white LED lighting (UJALA in India), smartphone/TV screens, Blu-ray storage, UV water sterilisation, and massive carbon/energy savings.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-17",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Environment • Climate Change",
+    question:
+      "Describe the major outcomes of the 26th session of the Conference of the Parties (COP) to the United Nations Framework Convention on Climate Change (UNFCCC). What are the commitments made by India in this conference?",
+    approachHint:
+      "Cover Glasgow Climate Pact, coal phase-down, Article 6 carbon markets, methane pledge; detail India's Panchamrit targets (500 GW non-fossil, 50% renewables, 1B tonne cut, 45% intensity, Net Zero 2070) and LiFE.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-18",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Disaster Management",
+    question:
+      "Describe the various causes and the effects of landslides. Mention the important components of the National Landslide Risk Management Strategy.",
+    approachHint:
+      "Cover natural (tectonics, cloudbursts, slope) and anthropogenic (deforestation, unplanned roads/hydel) causes; detail NDMA 2019 strategy: hazard zonation, early warning, awareness, slope stabilisation, and building codes.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-19",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security",
+    question:
+      "Analyse the multidimensional challenges posed by external state and non-state actors, to the internal security of India. Also discuss measures required to be taken to combat these threats.",
+    approachHint:
+      "Examine proxy terror, narco-terrorism, fake currency, drone drops, cyber warfare, and radicalisation; suggest border tech (CIBMS), intelligence fusion (NATGRID/MAC), financial choking, and neighbourhood diplomacy.",
+  },
+  {
+    id: "upsc-mains-2021-gs3-20",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-III",
+    marks: 15,
+    wordLimit: 250,
+    topic: "Internal Security • Terrorism",
+    question:
+      "Analyse the complexity and intensity of terrorism, its causes, linkages and obnoxious nexus. Also suggest measures required to be taken to eradicate the menace of terrorism.",
+    approachHint:
+      "Discuss terror-crime-drug-hawala nexus, lone-wolf/digital radicalisation, cross-border sanctuaries; suggest NIA/UAPA enforcement, FATF compliance, de-radicalisation, community policing, and CCIT.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-1a",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Ethics & Public Service",
+    question:
+      "Identify five ethical traits on which one can plot the performance of a civil servant. Justify their inclusion in the matrix.",
+    approachHint:
+      "Select five core traits (e.g., integrity, impartiality, empathy, accountability, moral courage) and justify each with governance outcomes.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-1b",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Probity in Governance",
+    question:
+      "Identify ten essential values that are needed to be an effective public servant. Describe the ways and means to prevent non-ethical behaviour in the public servants.",
+    approachHint:
+      "List ten foundational values (Nolan/2nd ARC) and suggest preventive tools: e-governance, Citizen's Charters, social audits, whistleblower protection, and value-based training.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-2a",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Ethics in Digital Governance",
+    question:
+      "Impact of digital technology as reliable source of input for rational decision making is a debatable issue. Critically evaluate with suitable example.",
+    approachHint:
+      "Balance data-driven transparency (DBT, GIS) with algorithmic bias, digital exclusion, Aadhaar authentication failures, and privacy concerns.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-2b",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Ethical Dilemmas",
+    question:
+      "Besides domain knowledge, a public official needs innovativeness and creativity of a high order as well, while resolving ethical dilemmas. Discuss with suitable example.",
+    approachHint:
+      "Explain reconciling rigid rules with compassion and public interest using creative administrative solutions (e.g., Armstrong Pame's People's Road, innovative disaster relief).",
+  },
+  {
+    id: "upsc-mains-2021-gs4-3a",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers (Quote)",
+    question:
+      "What does each of the following quotations mean to you?\n(a) \"Every work has got to pass through hundreds of difficulties before succeeding. Those that persevere will see the light, sooner or later.\" - Swami Vivekananda",
+    approachHint:
+      "Reflect on fortitude, resilience against systemic inertia, and ethical perseverance in public life.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-3b",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers (Quote)",
+    question:
+      "What does each of the following quotations mean to you?\n(b) \"We can never obtain peace in the outer world until and unless we obtain peace within ourselves.\" - Dalai Lama",
+    approachHint:
+      "Connect inner equanimity, self-awareness, and freedom from greed/anger to peaceful conflict resolution and just administration.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-3c",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Moral Thinkers (Quote)",
+    question:
+      "What does each of the following quotations mean to you?\n(c) \"Life doesn't make any sense without interdependence. We need each other, and the sooner we learn that, it is better for us all.\" - Erik Erikson",
+    approachHint:
+      "Discuss social solidarity, teamwork in governance, Vasudhaiva Kutumbakam, and global interdependence (climate, pandemics).",
+  },
+  {
+    id: "upsc-mains-2021-gs4-4a",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Attitude",
+    question:
+      "Attitude is an important component that goes as input in the development of human being. How to build a suitable attitude needed for a public servant?",
+    approachHint:
+      "Explain cognitive, affective, and behavioural components; build democratic, empathetic attitude via field immersion, mentorship, reflection, and citizen feedback.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-4b",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Emotional Intelligence",
+    question:
+      "In case of crisis of conscience does emotional intelligence help to overcome the same without compromising the ethical or moral stand that you are likely to follow? Critically examine.",
+    approachHint:
+      "Show how EI aids calm negotiation, persuasion, and resilience under pressure while noting that EI must be anchored in moral values rather than used for self-rationalisation.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-5a",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • International Ethics",
+    question:
+      "\"Refugees should not be turned back to the country where they would face persecution or human right violation.\" Examine the statement with reference to ethical dimension being violated by the nation claiming to be democratic with open society.",
+    approachHint:
+      "Discuss non-refoulement, humanitarian duty, and Kantian dignity versus national security/resource constraints.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-5b",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Foundational Values",
+    question:
+      "Should impartial and being non-partisan be considered as indispensable qualities to make a successful civil servant? Discuss with illustrations.",
+    approachHint:
+      "Explain neutrality toward political parties, fairness toward citizens regardless of identity, and fearless advice to elected ministers.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-6a",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Accountability & Social Audit",
+    question:
+      "An independent and empowered social audit mechanism is an absolute must in every sphere of public service, including judiciary, to ensure performance, accountability and ethical conduct. Elaborate.",
+    approachHint:
+      "Cite MGNREGA/Meghalaya social audits, public trust, and balancing transparency with institutional independence in the judiciary.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-6b",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 10,
+    wordLimit: 150,
+    topic: "Section A • Human Values",
+    question:
+      "\"Integrity is a value that empowers the human being.\" Justify with suitable illustration.",
+    approachHint:
+      "Show how alignment of thought, word, and action builds inner strength, moral authority, and credibility (e.g., Gandhi, Satyendra Dubey, T.N. Seshan).",
+  },
+  {
+    id: "upsc-mains-2021-gs4-7",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Law & Order / Mafia)",
+    question:
+      "Sunil is a young civil servant and has a reputation for his competence, integrity, dedication and relentless pursuit of difficult and onerous jobs. Considering his profile, he was picked up by his bosses to handle a very challenging and sensitive assignment. He was posted in a tribal dominated district notorious for illegal sand mining. Excavating sand from river belt and transporting through trucks and selling them in black market was rampant. This illegal sand mining mafia was operating with the support of local functionaries and tribal musclemen who in turn were bribing selected poor tribals and had kept the tribals under fear and intimidation.\nSunil being a sharp and energetic officer immediately grasped the ground realities and the modus operandi followed by the mafia through their devious and dubious mechanism. On making inquiries, he gathered that some of their own office employees are in hand and glove with them and have developed close unholy nexus.\nSunil initiated stringent action against them and started conducting raids on their illegal operations of movement of trucks filled with sand. The mafia got rattled as not many officers in the past had taken such strong steps against the mafia. Some of the office employees who were allegedly close to mafia informed them that the officer is determined to clean up the mafia's illegal sand mining operations in that district and may cause them irreparable damage.\nThe mafia turned hostile and launched counter-offensive. The tribal musclemen and mafia started threatening him with dire consequences. His family (wife and old mother) were stalked and were under virtual surveillance and thus causing mental torture, agony and stress to all of them. The matter assumed serious proportions when a muscleman came to his office and threatened him to stop raids, etc., otherwise, his fate will not be different than some of his predecessors (ten years back one officer was killed by the mafia).\n(a) Identify the different options available to Sunil in attending to this situation.\n(b) Critically evaluate each of the options listed by you.\n(c) Which of the above, do you think, would be the most appropriate for Sunil to adopt and why?",
+    approachHint:
+      "Balance personal/family safety with rule of law: file FIRs under criminal intimidation, seek police protection, brief District Magistrate/SP and senior leadership, transfer/suspend complicit insiders, and institutionalise joint multi-department raids and GPS/drone monitoring.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-8",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Academic Integrity)",
+    question:
+      "You are Vice Principal of a degree college in one of the middle-class towns. Principal has recently retired and management is looking for his replacement. There are also feelers that the management may promote you as Principal. In the meantime, during annual examination the flying squad which came from the university caught two students red-handed involving in unfair means. A senior lecturer of the college was personally helping these students in this act. This senior lecturer also happens to be close to the management. One of the students was son of a local politician who was responsible in getting college affiliated to the present reputed university. The second student was son of a local businessman who has donated maximum funds for running of the college. You immediately informed the management regarding this unfortunate incident. The management told you to resolve the issue with flying squad at any cost. They further said that such incident will not only tarnish the image of the college but also the politician and businessman are very important personalities for the functioning of the college. You were also given hint that your further promotion to Principal depends on your capability in resolving this issue with flying squad. In the meantime, you were intimated by your administrative officer that certain members of the student union are protesting outside the college gate against the senior lecturer and the students involved in this incident and demanding strict action against defaulters.\n(a) Discuss the ethical issues involved in the case.\n(b) Critically examine the options available with you as Vice Principal. What option will you adopt and why?",
+    approachHint:
+      "Address conflict of interest (promotion vs fairness), academic integrity, institutional reputation, and rule of law; refuse to influence the flying squad, cooperate fully with university inquiry, initiate disciplinary proceedings against the lecturer, and engage protesting students transparently.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-9",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Public Safety vs Political Pressure)",
+    question:
+      "An elevated corridor is being constructed to reduce traffic congestion in the capital of a particular state. You have been selected as project manager of this prestigious project on your professional competence and experience. The deadline is to complete the project in next two years by 30 June, 2021, since this project is to be inaugurated by the Chief Minister before the elections are announced in the second week of July 2021. While carrying out the surprise inspection by inspecting team, a minor crack was noticed in one of the piers of the elevated corridor possibly due to poor material used. You immediately informed the chief engineer and stopped further work. It was assessed by you that minimum three piers of the elevated corridor have to be demolished and reconstructed. But this process will delay the project minimum by four to six months. But the chief engineer overruled the observation of inspecting team on the ground that it was a minor crack which will not in any way impact the strength and durability of the bridge. He ordered you to overlook the observation of inspecting team and continue working with same speed and tempo. He informed you that the minister does not want any delay as he wants the Chief Minister to inaugurate the elevated corridor before the elections are declared. Also informed you that the contractor is far relative of the minister and he wants him to finish the project. He also gave you hint that your further promotion as additional chief engineer is under consideration with the ministry. However, you strongly felt that the minor crack in the pier of the elevated corridor will adversely affect the health and life of the bridge and therefore it will be very dangerous not to repair the elevated corridor.\n(a) Under the given conditions, what are the options available to you as a project manager?\n(b) What are the ethical dilemmas being faced by the project manager?\n(c) What are the professional challenges likely to be faced by the project manager and his response to overcome such challenges?\n(d) What can be the consequences of overlooking the observation raised by the inspecting team?",
+    approachHint:
+      "Prioritise public safety over political expediency and career promotion; put technical findings on official record, demand written orders/independent third-party structural audit (IIT/NIT), and refuse to compromise structural integrity.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-10",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Public Health Crisis)",
+    question:
+      "The coronavirus disease (COVID-19) pandemic has quickly spread to various countries. As on May 8th, 2020, in India 56342 positive cases of corona had been reported. India with a population of more than 1.35 billion had difficulty in controlling the transmission of coronavirus among its population. Multiple strategies became necessary to handle this outbreak. The Ministry of Health and Family Welfare of India raised awareness about this outbreak and to take all necessary actions to control the spread of COVID-19. Indian Government implemented a 55-day lockdown throughout the country to reduce the transmission of the virus. Schools and colleges had shifted to alternative mode of teaching-learning-evaluation and certification. Online mode became popular during these days.\nIndia was not prepared for a sudden onslaught of such a crisis due to limited infrastructure in terms of human resource, money and other facilities needed for taking care of this situation. This disease did not spare anybody irrespective of caste, creed, religion on the one hand and 'have and have not' on the other. Deficiencies in hospital beds, oxygen cylinders, ambulances, hospital staff and crematorium were the most crucial aspects.\nYou are a hospital administrator in a public hospital at the time when coronavirus had attacked large number of people and patients were pouring into hospital day in and day out.\n(a) What are your criteria and justification for putting your clinical and non-clinical staff to attend to the patients knowing fully well that it is highly infectious disease and resources and infrastructure are limited?\n(b) If yours is a private hospital, whether your justification and decision would remain same as that of a public hospital?",
+    approachHint:
+      "Use ethical triage, duty of care, rotational shifts, risk-based deployment (protecting older/comorbid staff), strict PPE/infection protocols, and compare public vs private obligations under disaster/epidemic laws.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-11",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Corporate Ethics & Regulation)",
+    question:
+      "A reputed food product company based in India developed a food product for the international market and started exporting the same after getting necessary approvals. The company announced this achievement and also indicated that soon the product will be made available for the domestic consumers with almost same quality and health benefits. Accordingly, the company got its product approved by the domestic competent authority and launched the product in Indian market. The company could increase its market share over a period of time and earned substantial profit both domestically and internationally. However, the random sample test conducted by inspecting team found the product being sold domestically in variance with the approval obtained from the competent authority. On further investigation, it was also discovered that the food company was not only selling products which were not meeting the health standard of the country but also selling the rejected export products in the domestic market. This episode adversely affected the reputation and profitability of the food company.\n(a) What action do you visualize should be taken by the competent authority against the food company for violating the laid down domestic food standard and selling rejected export products in domestic market?\n(b) What course of action is available with the food company to resolve the crisis and bring back its lost reputation?\n(c) Examine the ethical dilemma involved in the case.",
+    approachHint:
+      "Competent authority (FSSAI) should order immediate product recall, heavy penalties, prosecution, and suspension of licence; company should issue public apology, voluntary recall, refund, overhaul QA/governance, and end double standards.",
+  },
+  {
+    id: "upsc-mains-2021-gs4-12",
+    examId: "upsc",
+    year: 2021,
+    paper: "GS-IV",
+    marks: 20,
+    wordLimit: 250,
+    topic: "Section B • Case Study (Workplace Ethics & Mental Health)",
+    question:
+      "Pawan is working as an officer in the State Government for the last ten years. As a part of routine transfer, he was posted to another department. He joined in a new office along with five other colleagues. The head of the office was a senior officer conversant with the functioning of the office. As a part of general inquiry, Pawan gathered that his senior officer carries the reputation of being difficult and insensitive person having his own disturbed family life. Initially, all seem to go well. However, after some time Pawan felt that the senior officer was belittling him and at times unreasonable. Whatever suggestions given or views expressed by Pawan in the meetings were summarily rejected and the senior officer would express displeasure in the presence of others. It became a pattern of boss's style of functioning to show him in bad light highlighting his shortcomings and humiliating publically. It became apparent that though there are no serious work-related problems/shortcomings, the senior officer was always on one pretext or the other and would scold and shout at him. The continuous harassment and public criticism of Pawan resulted in loss of confidence, self-esteem and equanimity. Pawan realized that his relations with his senior officer are becoming more toxic and due to this, he felt perpetually tensed, anxious and stressed. His mind was occupied with negativity and caused him mental torture, anguish and agony. Eventually, it badly affected his personal and family life. He was no longer joyous, happy and contented even at home. Rather without any reason he would loose his temper with his wife and other family members. The family environment was no longer pleasant and congenial. His wife who was always supportive to him also became a victim of his negativity and hostile behaviour. Due to harassment and humiliation suffering by him in the office, comfort and happiness virtually vanished from his life. Thus it damaged his physical and mental health.\n(a) What are the options available with Pawan to cope up with the situation?\n(b) What approach Pawan should adopt for bringing peace, tranquillity and congenial environment in the office and home?\n(c) As an outsider, what are your suggestions for both boss and subordinate to overcome this situation and for improving the work performance, mental and emotional hygiene?\n(d) In the above scenario, what type of training would you suggest for officers at various levels in the government offices?",
+    approachHint:
+      "Cover emotional self-regulation, documenting work objectively, respectful one-on-one dialogue, formal grievance redressal/transfer if needed, apologising to family, and institutional EI/leadership/stress-management training.",
+  },
+  {
+    id: "upsc-mains-2021-essay-1",
+    examId: "upsc",
+    year: 2021,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Philosophy & Technology",
+    question:
+      "The process of self-discovery has now been technologically outsourced.",
+    approachHint:
+      "Examine algorithmic echo chambers, quantified self, social media identity curation vs authentic introspection, mindfulness, and real-world human struggle.",
+  },
+  {
+    id: "upsc-mains-2021-essay-2",
+    examId: "upsc",
+    year: 2021,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Psychology & Self-Awareness",
+    question:
+      "Your perception of me is a reflection of you; my reaction to you is an awareness of me.",
+    approachHint:
+      "Explore cognitive biases, projection, emotional intelligence, Viktor Frankl's space between stimulus and response, and empathetic leadership.",
+  },
+  {
+    id: "upsc-mains-2021-essay-3",
+    examId: "upsc",
+    year: 2021,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Philosophy & Economics",
+    question:
+      "Philosophy of wantlessness is Utopian, while materialism is a chimera.",
+    approachHint:
+      "Contrast ascetic ideals with consumerist illusion; synthesise via Gandhi's 'enough for need, not greed', Buddha's Middle Path, and sustainable development.",
+  },
+  {
+    id: "upsc-mains-2021-essay-4",
+    examId: "upsc",
+    year: 2021,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section A • Hegelian Philosophy",
+    question: "The real is rational and the rational is real.",
+    approachHint:
+      "Unpack Hegel's maxim across history, law, science, social institutions, and critique its misuse to justify the status quo versus progressive reason.",
+  },
+  {
+    id: "upsc-mains-2021-essay-5",
+    examId: "upsc",
+    year: 2021,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Society & Gender",
+    question: "Hand that rocks the cradle rules the world.",
+    approachHint:
+      "Discuss foundational role of motherhood/caregivers in shaping values, alongside moving beyond confining women to domestic roles toward shared parenting and leadership.",
+  },
+  {
+    id: "upsc-mains-2021-essay-6",
+    examId: "upsc",
+    year: 2021,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Science & Knowledge",
+    question: "What is research, but a blind date with knowledge!",
+    approachHint:
+      "Celebrate curiosity, serendipity, hypothesis-testing, failure as discovery, and ethical guardrails in scientific inquiry.",
+  },
+  {
+    id: "upsc-mains-2021-essay-7",
+    examId: "upsc",
+    year: 2021,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • History & Society",
+    question:
+      "History repeats itself, first as a tragedy, second as a farce.",
+    approachHint:
+      "Examine Marx's observation on historical cycles, populism, economic crises, and how institutional memory and critical education prevent repeating follies.",
+  },
+  {
+    id: "upsc-mains-2021-essay-8",
+    examId: "upsc",
+    year: 2021,
+    paper: "Essay",
+    marks: 125,
+    wordLimit: 1000,
+    topic: "Section B • Governance & Innovation",
+    question: "There are better practices to \"best practices\".",
+    approachHint:
+      "Critique blind replication of 'best practices'; advocate context-sensitive innovation, local adaptation, continuous iteration, and learning from failure.",
+  },
 
   // ── UPPCS Mains ─────────────────────────────────────────────────────────────
   {
