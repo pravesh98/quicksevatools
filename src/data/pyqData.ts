@@ -12,6 +12,7 @@ import uppcs2023Mains from "./pyq/uppcs_2023_mains.json";
 import bpsc70Mains from "./pyq/bpsc_70_mains.json";
 import bpsc69Mains from "./pyq/bpsc_69_mains.json";
 import bpsc70Prelims from "./pyq/bpsc_70_prelims.json";
+import hcs2023Prelims from "./pyq/hcs_2023_prelims.json";
 
 export type ExamId = "upsc" | "uppcs" | "bpsc" | "hcs" | "wbcs" | "hpas";
 
@@ -10147,37 +10148,7 @@ const CORE_PRELIMS_QUESTIONS: PyqQuestion[] = [
   },
 
   // ── Haryana PCS (HCS) ───────────────────────────────────────────────────────
-  {
-    id: "hcs-2023-har-1",
-    examId: "hcs",
-    year: 2023,
-    paper: "HCS Prelims GS",
-    topic: "State Special",
-    question:
-      "Sultanpur National Park, famous for migratory birds, is situated in which district of Haryana?",
-    options: ["Faridabad", "Gurugram", "Rewari", "Jhajjar"],
-    answerIndex: 1,
-    explanation:
-      "Sultanpur National Park (a designated Ramsar site) is located in Gurugram district, Haryana.",
-  },
-  {
-    id: "hcs-2023-pol-1",
-    examId: "hcs",
-    year: 2023,
-    paper: "HCS Prelims GS",
-    topic: "Indian Polity",
-    question:
-      "The 73rd Constitutional Amendment Act, 1992 deals with which of the following?",
-    options: [
-      "Municipalities",
-      "Panchayati Raj Institutions",
-      "Cooperative Societies",
-      "Anti-Defection Law",
-    ],
-    answerIndex: 1,
-    explanation:
-      "The 73rd Amendment added Part IX and the Eleventh Schedule to provide constitutional status to Panchayati Raj Institutions.",
-  },
+  // Full HCS 2023 Prelims GS (100 Qs) loaded from ./pyq/hcs_2023_prelims.json
   {
     id: "hcs-2021-his-1",
     examId: "hcs",
@@ -10296,6 +10267,7 @@ export const PYQ_QUESTIONS: PyqQuestion[] = [
   ...(upsc2019Csat as unknown as PyqQuestion[]),
   ...(upsc2018Csat as unknown as PyqQuestion[]),
   ...(bpsc70Prelims as unknown as PyqQuestion[]),
+  ...(hcs2023Prelims as unknown as PyqQuestion[]),
 ];
 
 export type MainsPaperType = "GS-I" | "GS-II" | "GS-III" | "GS-IV" | "GS-V" | "GS-VI" | "Essay";
