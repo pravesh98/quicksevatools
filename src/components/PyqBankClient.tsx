@@ -55,7 +55,7 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
     }
   }, []);
   const [searchText, setSearchText] = useState("");
-  const [printWithAnswers, setPrintWithAnswers] = useState(true);
+  const [printMode, setPrintMode] = useState<"questions" | "answer-key">("questions");
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
 
@@ -129,15 +129,18 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
     }).sort((a, b) => b.year - a.year);
   }, [selectedExam, selectedTopic, selectedYear, effectivePaper, searchText]);
 
-  const handlePrint = () => {
+  const handlePrint = (mode: "questions" | "answer-key") => {
+    setPrintMode(mode);
     trackEvent("pyq_print", {
       exam: selectedExam,
       topic: selectedTopic,
-      with_answers: printWithAnswers,
+      with_answers: mode === "answer-key",
       count: filteredQuestions.length,
     });
     if (typeof window !== "undefined") {
-      window.print();
+      setTimeout(() => {
+        window.print();
+      }, 40);
     }
   };
 
@@ -193,7 +196,7 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
                 : "UPSC & State PCS Topic-Wise PYQs"}
             </h1>
             <p className="text-[11px] font-semibold text-slate-500">
-              English Medium Paper • Separate Hindi/regional medium papers are issued officially by the commission
+              English Medium
             </p>
             {!isSinglePaperView && (
               <p className="text-xs sm:text-sm text-slate-600 max-w-2xl">
@@ -208,17 +211,30 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
             )}
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             {filteredQuestions.length > 0 && (
-              <button
-                type="button"
-                onClick={handlePrint}
-                aria-label="Print / Save A4 PDF"
-                title="Print / Save A4 PDF"
-                className="shrink-0 h-9 w-9 sm:h-10 sm:w-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white hover:border-slate-900 text-slate-700 inline-flex items-center justify-center transition-colors cursor-pointer"
-              >
-                <Printer className="w-4 h-4" />
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={() => handlePrint("questions")}
+                  aria-label="Print Question Paper"
+                  title="Print Question Paper (No Answers)"
+                  className="shrink-0 h-9 px-2.5 sm:px-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-900 hover:text-white hover:border-slate-900 text-slate-700 inline-flex items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <Printer className="w-3.5 h-3.5 shrink-0" />
+                  <span>Print Paper</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handlePrint("answer-key")}
+                  aria-label="Print Answer Key"
+                  title="Print Official Answer Key"
+                  className="shrink-0 h-9 px-2.5 sm:px-3 rounded-xl border border-teal-200 bg-teal-50 hover:bg-teal-700 hover:text-white hover:border-teal-700 text-teal-800 inline-flex items-center gap-1.5 text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>Answer Key</span>
+                </button>
+              </>
             )}
           </div>
         </div>
@@ -252,30 +268,6 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
               </div>
             )}
 
-            <div className="grid grid-cols-2 sm:inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1 text-[11px] font-semibold w-full sm:w-auto">
-              <button
-                type="button"
-                onClick={() => setPrintWithAnswers(false)}
-                className={`min-h-[34px] px-3 py-1 rounded-lg transition-colors cursor-pointer ${
-                  !printWithAnswers
-                    ? "bg-slate-900 text-white shadow-2xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                {medium === "hi" ? "अभ्यास मोड" : "Practice"}
-              </button>
-              <button
-                type="button"
-                onClick={() => setPrintWithAnswers(true)}
-                className={`min-h-[34px] px-3 py-1 rounded-lg transition-colors cursor-pointer ${
-                  printWithAnswers
-                    ? "bg-teal-700 text-white shadow-2xs"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                {medium === "hi" ? "उत्तर सहित" : "With Answers"}
-              </button>
-            </div>
           </div>
         )}
 
@@ -417,10 +409,31 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
         <p className="text-xs text-slate-600 mt-1">
           Topic: {selectedTopic === "all" ? "All Topics" : selectedTopic} • Year:{" "}
           {selectedYear === "all" ? "All Years" : selectedYear} • Mode:{" "}
-          {printWithAnswers ? "Revision (With Answer Key)" : "Practice (Questions Only)"} •{" "}
+          {printMode === "answer-key" ? "Official Answer Key" : "Question Paper (Questions Only)"} •{" "}
           {filteredQuestions.length} Questions
         </p>
       </div>
+
+      {/* Print-Only Answer Key Sheet */}
+      {printMode === "answer-key" && filteredQuestions.length > 0 && (
+        <div className="hidden print:block space-y-3">
+          <div className="grid grid-cols-4 gap-2 text-xs">
+            {filteredQuestions.map((q, idx) => (
+              <div
+                key={`key-${q.id}`}
+                className="flex items-center justify-between border border-slate-300 rounded px-2.5 py-1.5"
+              >
+                <span className="font-bold text-slate-900">Q{idx + 1}</span>
+                <span className="font-extrabold text-slate-900">
+                  {q.answerIndex !== null && q.answerIndex !== undefined
+                    ? `(${String.fromCharCode(65 + q.answerIndex)})`
+                    : "Pending"}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Questions List */}
       {filteredQuestions.length === 0 ? (
@@ -433,12 +446,12 @@ export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqB
           </div>
         )
       ) : (
-        <div className="space-y-4">
+        <div className={`space-y-4 ${printMode === "answer-key" ? "print:hidden" : ""}`}>
           {filteredQuestions.map((q, idx) => {
             const examLabel = EXAMS.find((e) => e.id === q.examId)?.shortName || q.examId.toUpperCase();
             const picked = selectedAnswers[q.id];
             const isRevealed = Boolean(revealedIds[q.id]) || picked !== undefined;
-            const showAnswerInPrint = printWithAnswers ? "print:block" : "print:hidden";
+            const showAnswerInPrint = "print:hidden";
             const loc = getLocalizedPrelimsQuestion(q, medium);
 
             return (

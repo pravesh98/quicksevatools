@@ -143,7 +143,7 @@ export function MainsPaperClient({ examId, year, paper }: MainsPaperClientProps)
                 : `${examMeta.shortName} ${year} Mains ${paper || ""}`}
             </h1>
             <p className="text-[11px] font-semibold text-slate-500 mt-0.5">
-              English Medium Paper • Separate Hindi/regional medium papers are issued officially by the commission
+              English Medium
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
