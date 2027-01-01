@@ -88,7 +88,7 @@ export default async function ExamYearPyqPage({ params }: Props) {
     <div className="mx-auto max-w-5xl px-3 sm:px-4 py-3 sm:py-6 space-y-4 sm:space-y-6">
       <SeoJsonLd
         name={`${meta.shortName} ${yearNum} Prelims PYQ Bank`}
-        description={`${meta.shortName} ${yearNum} Prelims Previous Year Questions with official answer key and printable A4 PDF.`}
+        description={`${meta.shortName} ${yearNum} Prelims Previous Year Questions with official answer key and printable question paper PDF.`}
         path={`/pyq/${meta.id}/${yearNum}/`}
         category="EducationalApplication"
         breadcrumbs={[
@@ -127,14 +127,14 @@ export default async function ExamYearPyqPage({ params }: Props) {
               text: "Filter this year's paper by History, Polity, Geography, Economy, Environment, Science & Tech, or State Special.",
             },
             {
-              heading: "Practice & Revision A4 PDF",
+              heading: "Practice & Revision Printable PDF",
               text: "Print without answers for timed practice or with full explanations for quick revision.",
             },
           ]}
           faqs={[
             {
               q: `Where can I download the official ${meta.shortName} ${yearNum} PDF?`,
-              a: `You can visit ${meta.commission}'s official archive at ${meta.officialPapersUrl} or use the Print / Save A4 PDF button above.`,
+              a: `You can visit ${meta.commission}'s official archive at ${meta.officialPapersUrl} or use the Print Paper / Save PDF button above.`,
             },
           ]}
         />

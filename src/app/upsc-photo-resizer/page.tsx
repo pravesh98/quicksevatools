@@ -28,7 +28,7 @@ export default function UpscPhotoPage() {
             Preparing for UPSC Civil Services?
           </div>
           <p className="text-xs text-slate-600">
-            Browse UPSC CSE Prelims &amp; Mains previous year papers, official PDFs, and printable A4 sheets.
+            Browse UPSC CSE Prelims &amp; Mains previous year papers, official PDFs, and printable question papers.
           </p>
         </div>
         <Link

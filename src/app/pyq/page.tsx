@@ -7,9 +7,9 @@ import { SITE_CONFIG } from "@/lib/siteConfig";
 
 export const metadata: Metadata = {
   title:
-    "UPSC, IAS / CSE Prelims & Mains PYQs + State PCS (UPPCS, BPSC, HCS, WBCS, HPAS) — Free A4 PDF",
+    "UPSC, IAS / CSE Prelims & Mains PYQs + State PCS (UPPCS, BPSC, HCS, WBCS, HPAS) — Printable PDF",
   description:
-    "Practice UPSC Prelims & Mains PYQs (IAS / CSE Pre GS Paper-I, CSAT Paper-II, GS 1-4, Essay) and State PCS papers (UPPCS / UPPSC, 70th & 71st BPSC, HPSC HCS, WBCS, HPAS) with official answer keys and free A4 PDF print.",
+    "Practice UPSC Prelims & Mains PYQs (IAS / CSE Pre GS Paper-I, CSAT Paper-II, GS 1-4, Essay) and State PCS papers (UPPCS / UPPSC, 70th & 71st BPSC, HPSC HCS, WBCS, HPAS) with official answer keys and printable PDF.",
   keywords: [
     "upsc prelims pyq",
     "prelims upsc pyq",
@@ -31,9 +31,9 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${SITE_CONFIG.domain}/pyq/` },
   openGraph: {
-    title: "UPSC (IAS / CSE) & State PCS PYQs — Prelims, CSAT & Mains (Free A4 PDF)",
+    title: "UPSC (IAS / CSE) & State PCS PYQs — Prelims, CSAT & Mains (Printable PDF)",
     description:
-      "Practice UPSC IAS/CSE Prelims, CSAT & Mains PYQs plus UPPCS, BPSC, HPSC HCS, WBCS, and HPAS papers with official answer keys and free A4 Print / Save as PDF.",
+      "Practice UPSC IAS/CSE Prelims, CSAT & Mains PYQs plus UPPCS, BPSC, HPSC HCS, WBCS, and HPAS papers with official answer keys and printable question paper PDF.",
     url: `${SITE_CONFIG.domain}/pyq/`,
     type: "website",
   },
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "UPSC (IAS / CSE) & State PCS PYQs — Prelims & Mains PDF",
     description:
-      "Practice UPSC IAS/CSE, UPPCS, BPSC, HCS, WBCS & HPAS Prelims & Mains PYQs or save clean A4 PDFs.",
+      "Practice UPSC IAS/CSE, UPPCS, BPSC, HCS, WBCS & HPAS Prelims & Mains PYQs or save printable PDFs.",
   },
 };
 
@@ -50,7 +50,7 @@ export default function PyqHubPage() {
     <div className="mx-auto max-w-5xl px-3 sm:px-4 py-3 sm:py-6 space-y-4 sm:space-y-6">
       <SeoJsonLd
         name="UPSC & State PCS Topic-Wise PYQ Bank"
-        description="Topic-wise Previous Year Questions for UPSC CSE, UPPCS, BPSC, Haryana PCS, WBCS, and HPAS with printable A4 PDF mode."
+        description="Topic-wise Previous Year Questions for UPSC CSE, UPPCS, BPSC, Haryana PCS, WBCS, and HPAS with printable PDF mode."
         path="/pyq/"
         category="EducationalApplication"
         breadcrumbs={[
@@ -68,8 +68,12 @@ export default function PyqHubPage() {
           intro="Segregated across Polity, History, Geography, Economy, Environment, Science & State Special for UPSC and 5 major State PCS exams."
           points={[
             {
+              heading: "All Civil Services Exams & Synonyms Covered",
+              text: "Browse UPSC CSE / IAS Prelims & CSAT, UPPCS / UPPSC PCS, 71st / 70th / 69th BPSC Bihar PCS, Haryana PCS (HPSC HCS), WBCS (WBPSC), and HPAS (HPPSC Himachal PCS) Prelims & Mains papers.",
+            },
+            {
               heading: "Practice vs Revision Print Modes",
-              text: "Pick 'Practice (Questions Only)' to print a clean mock sheet without answers, or 'Revision (With Answers)' to save solved notes as A4 PDF.",
+              text: "Pick 'Practice (Questions Only)' to print a clean mock sheet without answers, or 'Revision (With Answers)' to save solved notes as PDF.",
             },
             {
               heading: "Updated After Official Exam Cycles",
@@ -79,7 +83,7 @@ export default function PyqHubPage() {
           faqs={[
             {
               q: "How do I save these PYQs as a PDF on phone or laptop?",
-              a: "Filter by your Exam and Topic, choose Practice or Revision mode, click 'Print / Save A4 PDF', and select 'Save as PDF' as the destination.",
+              a: "Filter by your Exam and Topic, choose Practice or Revision mode, click 'Print Paper / Save PDF', and select 'Save as PDF' as the destination.",
             },
             {
               q: "Which State PCS exams are covered?",

@@ -93,19 +93,19 @@ export default function HomePage() {
             <span>Prelims + Mains • Year-Wise Papers</span>
           </div>
           <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900">
-            UPSC &amp; State PCS Previous Year Papers (Practice &amp; A4 PDF)
+            UPSC &amp; State PCS Previous Year Question Papers (PYQ &amp; PDF)
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Open clean exam folders for UPSC CSE, UPPCS, BPSC, Haryana PCS, WBCS, and HPAS — practice Prelims &amp; Mains papers online, access official commission PDFs, or save printable A4 sheets.
+            Browse UPSC CSE, UPPSC, HPSC, BPSC, JPSC, and WBCS Prelims &amp; Mains question papers — practice online, view official PDFs, or print question papers.
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             {[
-              { href: "/pyq/upsc/", label: "UPSC CSE" },
-              { href: "/pyq/uppcs/", label: "UPPCS" },
-              { href: "/pyq/bpsc/", label: "BPSC" },
-              { href: "/pyq/hcs/", label: "Haryana PCS" },
-              { href: "/pyq/wbcs/", label: "WBCS" },
-              { href: "/pyq/hpas/", label: "HPAS" },
+              { href: "/civil-services-exams/upsc/pyq/", label: "UPSC CSE" },
+              { href: "/civil-services-exams/uppsc/pyq/", label: "UPPSC" },
+              { href: "/civil-services-exams/hpsc/pyq/", label: "HPSC HCS" },
+              { href: "/civil-services-exams/bpsc/pyq/", label: "BPSC" },
+              { href: "/civil-services-exams/jpsc/pyq/", label: "JPSC" },
+              { href: "/civil-services-exams/wbcs/pyq/", label: "WBCS" },
             ].map((item) => (
               <Link
                 key={item.href}

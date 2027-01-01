@@ -45,12 +45,13 @@ export default async function ExamPyqPage({ params }: Props) {
   const { exam } = await params;
   const meta = EXAMS.find((e) => e.id === (exam as ExamId));
   if (!meta) notFound();
+  const seo = buildExamHubSeo(meta.id, meta.shortName, meta.commission);
 
   return (
     <div className="mx-auto max-w-5xl px-3 sm:px-4 py-3 sm:py-6 space-y-4 sm:space-y-6">
       <SeoJsonLd
-        name={`${meta.shortName} Topic-Wise PYQ Bank`}
-        description={meta.description}
+        name={seo.title}
+        description={seo.description}
         path={`/pyq/${meta.id}/`}
         category="EducationalApplication"
         breadcrumbs={[
@@ -69,12 +70,16 @@ export default async function ExamPyqPage({ params }: Props) {
           intro={meta.description}
           points={[
             {
+              heading: "Common Search Terms Covered",
+              text: `Also searched as: ${seo.alsoSearchedAs}.`,
+            },
+            {
               heading: "Topic-Wise Practice",
               text: "Filter questions by History, Polity, Geography, Economy, Environment, Science & Tech, or State Special.",
             },
             {
-              heading: "Save Clean A4 PDF",
-              text: "Click 'Print / Save A4 PDF' and pick Practice (Questions Only) or Revision (With Answers) to save offline.",
+              heading: "Save Printable PDF",
+              text: "Click 'Print Paper / Save PDF' and pick Practice (Questions Only) or Revision (With Answers) to save offline.",
             },
           ]}
           faqs={[
@@ -84,7 +89,7 @@ export default async function ExamPyqPage({ params }: Props) {
             },
             {
               q: "Can I print without the answer key for mock practice?",
-              a: "Yes. Select 'Practice (Questions Only)' before clicking Print / Save A4 PDF.",
+              a: "Yes. Select 'Practice (Questions Only)' before clicking Print Paper / Save PDF.",
             },
           ]}
         />

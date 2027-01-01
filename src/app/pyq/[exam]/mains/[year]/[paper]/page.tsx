@@ -100,7 +100,7 @@ export default async function ExamMainsIndividualPaperPage({ params }: Props) {
     <div className="mx-auto max-w-5xl px-3 sm:px-4 py-3 sm:py-6 space-y-4 sm:space-y-6">
       <SeoJsonLd
         name={`${meta.shortName} ${yearNum} Mains ${paperType} Question Paper`}
-        description={`${meta.shortName} ${yearNum} Mains ${paperType} descriptive questions with marks, word limits, and printable A4 PDF.`}
+        description={`${meta.shortName} ${yearNum} Mains ${paperType} descriptive questions with marks, word limits, and printable question paper PDF.`}
         path={`/pyq/${meta.id}/mains/${yearNum}/${paper}/`}
         category="EducationalApplication"
         breadcrumbs={[
@@ -134,7 +134,7 @@ export default async function ExamMainsIndividualPaperPage({ params }: Props) {
             },
             {
               heading: "Timed Answer Writing Mode",
-              text: "Switch to 'Practice (Questions)' and print the A4 sheet without approach hints for timed 150/250-word practice.",
+              text: "Switch to 'Practice (Questions)' and print the question paper without approach hints for timed 150/250-word practice.",
             },
             {
               heading: "Revision With Key Points",
