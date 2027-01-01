@@ -17,6 +17,11 @@ import bpsc71Prelims from "./pyq/bpsc_71_prelims.json";
 import bpsc70Prelims from "./pyq/bpsc_70_prelims.json";
 import hcs2023Prelims from "./pyq/hcs_2023_prelims.json";
 import wbcs2024Prelims from "./pyq/wbcs_2024_prelims.json";
+import wbcs2022Prelims from "./pyq/wbcs_2022_prelims.json";
+import wbcs2019Prelims from "./pyq/wbcs_2019_prelims.json";
+import wbcs2018Prelims from "./pyq/wbcs_2018_prelims.json";
+import wbcs2017Prelims from "./pyq/wbcs_2017_prelims.json";
+import bpsc69Prelims from "./pyq/bpsc_69_prelims.json";
 import jpsc2025Prelims from "./pyq/jpsc_2025_prelims.json";
 
 export type ExamId = "upsc" | "uppcs" | "bpsc" | "hcs" | "wbcs" | "jpsc" | "hpas";
@@ -10289,6 +10294,11 @@ export const PYQ_QUESTIONS: PyqQuestion[] = [
   ...(bpsc70Prelims as unknown as PyqQuestion[]),
   ...(hcs2023Prelims as unknown as PyqQuestion[]),
   ...(wbcs2024Prelims as unknown as PyqQuestion[]),
+  ...(wbcs2022Prelims as unknown as PyqQuestion[]),
+  ...(wbcs2019Prelims as unknown as PyqQuestion[]),
+  ...(wbcs2018Prelims as unknown as PyqQuestion[]),
+  ...(wbcs2017Prelims as unknown as PyqQuestion[]),
+  ...(bpsc69Prelims as unknown as PyqQuestion[]),
   ...(jpsc2025Prelims as unknown as PyqQuestion[]),
 ];
 
