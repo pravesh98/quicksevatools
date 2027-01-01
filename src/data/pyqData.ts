@@ -105,7 +105,7 @@ export const EXAMS: ExamMeta[] = [
   },
   {
     id: "hcs",
-    shortName: "HPSC HCS",
+    shortName: "HPSC",
     fullName: "HPSC Haryana Civil Services (HCS) Prelims",
     commission: "Haryana Public Service Commission",
     officialPortal: "https://hpsc.gov.in",

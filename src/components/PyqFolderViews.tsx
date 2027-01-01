@@ -530,11 +530,16 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
             const gs1Qs = yearQs.filter((q) => !q.paper.toLowerCase().includes("csat"));
             const activeQs =
               prelimsPaperFilter === "csat" ? csatQs : prelimsPaperFilter === "gs1" ? gs1Qs : yearQs;
-            const topics = Array.from(new Set(activeQs.map((q) => q.topic)));
             const paperName =
               prelimsPaperFilter === "csat"
-                ? "CSAT (Paper-II)"
-                : gs1Qs[0]?.paper || yearQs[0]?.paper || "Prelims GS Paper";
+                ? "CSAT"
+                : prelimsPaperFilter === "gs1"
+                ? "GS-I"
+                : csatQs.length > 0 && gs1Qs.length > 0
+                ? "GS-I / CSAT"
+                : gs1Qs.length > 0
+                ? "GS-I"
+                : "CSAT";
             const targetHref =
               prelimsPaperFilter === "csat" ? `/pyq/${exam.id}/${yr}/?paper=csat` : `/pyq/${exam.id}/${yr}/`;
             return (
@@ -546,19 +551,17 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-[11px] font-bold">
-                      {exam.shortName} {yr}
+                      {yr}
                     </span>
                     <span className="text-[11px] font-semibold text-slate-500 truncate text-right">
                       {paperName}
                     </span>
                   </div>
                   <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-teal-700 transition-colors leading-snug">
-                    {exam.shortName} {yr} {prelimsPaperFilter === "csat" ? "CSAT (Paper-II)" : "Prelims"} Question Paper
+                    {yr} {prelimsPaperFilter === "csat" ? "CSAT (Paper-II)" : "Prelims Question Paper"}
                   </h3>
-                  <p className="text-xs text-slate-500 line-clamp-1">
-                    {activeQs.length > 0
-                      ? `${activeQs.length} ${activeQs.length === 1 ? "Question" : "Questions"} • ${topics.slice(0, 3).join(", ")}${topics.length > 3 ? " & more" : ""}`
-                      : `Official ${exam.shortName} ${yr} ${prelimsPaperFilter === "csat" ? "CSAT Paper-II" : "Prelims"} PDF Booklet`}
+                  <p className="text-xs text-slate-500">
+                    {activeQs.length} {activeQs.length === 1 ? "Question" : "Questions"}
                   </p>
                 </div>
               </Link>
@@ -584,16 +587,16 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span className="shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-indigo-700 text-white text-[11px] font-bold">
-                      {exam.shortName} {yr} • {paperName}
+                      {yr} • {paperName}
                     </span>
                     <span className="text-[11px] font-semibold text-indigo-700 shrink-0">Mains</span>
                   </div>
                   <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-indigo-700 transition-colors">
-                    {exam.shortName} {yr} Mains {paperName} Paper
+                    {yr} Mains {paperName}
                   </h3>
                   <p className="text-xs text-slate-500">
                     {paperQs.length > 0
-                      ? `${paperQs.length} ${paperQs.length === 1 ? "Question" : "Questions"} • Printable A4 PDF & Approach Hints`
+                      ? `${paperQs.length} ${paperQs.length === 1 ? "Question" : "Questions"}`
                       : `Official ${exam.shortName} ${yr} Mains ${paperName} PDF`}
                   </p>
                 </div>
