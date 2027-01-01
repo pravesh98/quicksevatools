@@ -51,7 +51,9 @@ export function PyqExamFoldersGrid() {
 
     for (const exam of EXAMS) {
       const examQs = PYQ_QUESTIONS.filter((q) => q.examId === exam.id);
-      const prelimsYears = Array.from(new Set(examQs.map((q) => q.year))).sort((a, b) => b - a);
+      const prelimsYears = Array.from(new Set(examQs.map((q) => q.year)))
+        .filter((yr) => examQs.filter((q) => q.year === yr).length >= 5)
+        .sort((a, b) => b - a);
 
       for (const yr of prelimsYears) {
         const yearQs = examQs.filter((q) => q.year === yr);
@@ -73,7 +75,12 @@ export function PyqExamFoldersGrid() {
 
       const examMains = MAINS_QUESTIONS.filter((q) => q.examId === exam.id);
       const mainsPairs = new Map<string, { year: number; paper: (typeof examMains)[number]["paper"] }>();
-      for (const q of examMains) mainsPairs.set(`${q.year}-${q.paper}`, { year: q.year, paper: q.paper });
+      for (const q of examMains) {
+        const count = examMains.filter((m) => m.year === q.year && m.paper === q.paper).length;
+        if (count >= 5) {
+          mainsPairs.set(`${q.year}-${q.paper}`, { year: q.year, paper: q.paper });
+        }
+      }
 
       for (const { year: yr, paper } of Array.from(mainsPairs.values()).sort((a, b) => b.year - a.year)) {
         const paperSlug = mainsPaperToSlug(paper);
@@ -223,12 +230,13 @@ export function PyqExamFoldersGrid() {
         {EXAMS.map((exam) => {
           const examQuestions = PYQ_QUESTIONS.filter((q) => q.examId === exam.id);
           const examMains = MAINS_QUESTIONS.filter((q) => q.examId === exam.id);
-          const years = Array.from(new Set(examQuestions.map((q) => q.year))).sort(
-            (a, b) => b - a
-          );
-          const mainsYears = Array.from(new Set(examMains.map((q) => q.year))).sort(
-            (a, b) => b - a
-          );
+          const years = Array.from(new Set(examQuestions.map((q) => q.year)))
+            .filter((yr) => examQuestions.filter((q) => q.year === yr).length >= 5)
+            .sort((a, b) => b - a);
+          const mainsYears = Array.from(new Set(examMains.map((q) => q.year)))
+            .filter((yr) => examMains.filter((q) => q.year === yr).length >= 5)
+            .sort((a, b) => b - a);
+          if (years.length === 0 && mainsYears.length === 0) return null;
           const allYears = Array.from(new Set([...years, ...mainsYears])).sort((a, b) => b - a);
           const latestYear = allYears[0];
           const oldestYear = allYears[allYears.length - 1];
@@ -295,9 +303,13 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
   if (!exam) return null;
 
   const examQuestions = PYQ_QUESTIONS.filter((q) => q.examId === exam.id);
-  const years = Array.from(new Set(examQuestions.map((q) => q.year))).sort((a, b) => b - a);
+  const years = Array.from(new Set(examQuestions.map((q) => q.year)))
+    .filter((yr) => examQuestions.filter((q) => q.year === yr).length >= 5)
+    .sort((a, b) => b - a);
   const examMains = MAINS_QUESTIONS.filter((q) => q.examId === exam.id);
-  const mainsYears = Array.from(new Set(examMains.map((q) => q.year))).sort((a, b) => b - a);
+  const mainsYears = Array.from(new Set(examMains.map((q) => q.year)))
+    .filter((yr) => examMains.filter((q) => q.year === yr).length >= 5)
+    .sort((a, b) => b - a);
 
   const allExamYears = Array.from(new Set([...years, ...mainsYears])).sort((a, b) => b - a);
 
@@ -312,7 +324,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
       : years.filter((yr) => {
           if (yearFilter !== "all" && yr !== yearFilter) return false;
           const yearQs = examQuestions.filter((q) => q.year === yr);
-          if (yearQs.length === 0) return false;
+          if (yearQs.length < 5) return false;
           if (prelimsPaperFilter === "csat") {
             const hasCsatQ = yearQs.some((q) => q.paper.toLowerCase().includes("csat"));
             if (!hasCsatQ) return false;
@@ -340,7 +352,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
             .filter((paperName) => {
               if (mainsPaperFilter !== "all" && paperName !== mainsPaperFilter) return false;
               const paperQs = yearMains.filter((q) => q.paper === paperName);
-              if (paperQs.length === 0) return false;
+              if (paperQs.length < 5) return false;
               const topics = Array.from(new Set(paperQs.map((q) => q.topic))).join(" ");
               return matchesSmartQuery(
                 `${exam.shortName} ${yr} mains ${paperName} ${topics}`,

@@ -374,7 +374,7 @@ export function Footer() {
 
       <div className="border-t border-slate-100 py-4 px-4">
         <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-          <span>© {new Date().getFullYear()} {SITE_CONFIG.name}. Made with ❤️ in India.</span>
+          <span>© 2027 {SITE_CONFIG.name}. Made with ❤️ in India.</span>
           <VisitorCounter />
         </div>
       </div>

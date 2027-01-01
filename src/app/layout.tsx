@@ -41,9 +41,9 @@ export const metadata: Metadata = {
       "Fast, free online helpers for India: Rent Receipts, HRA Calculator, PDF Merge/Split/Compress, Exam Photos & Social Sizing.",
   },
   icons: {
-    icon: "icon.svg",
+    icon: "/icon.svg",
   },
-  manifest: "manifest.webmanifest",
+  manifest: "/manifest.webmanifest",
   robots: {
     index: true,
     follow: true,
