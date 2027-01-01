@@ -108,9 +108,16 @@ export const EXAM_HI_META: Record<
   wbcs: {
     shortName: "WBCS",
     fullName: "डब्ल्यूबीपीएससी पश्चिम बंगाल सिविल सेवा (WBCS)",
-    latestCycle: "WBCS 2025–26 चक्र तक अद्यतन",
+    latestCycle: "WBCS 2024–26 चक्र तक अद्यतन",
     description:
       "पश्चिम बंगाल पीसीएस (WBCS) प्रारंभिक एवं मुख्य परीक्षा के प्रश्न पत्र — भारतीय राष्ट्रीय आंदोलन, राजव्यवस्था, अर्थव्यवस्था और पश्चिम बंगाल विशेष सहित।",
+  },
+  jpsc: {
+    shortName: "JPSC",
+    fullName: "जेपीएससी संयुक्त सिविल सेवा (JPSC CCE)",
+    latestCycle: "JPSC 2025 PT अद्यतन",
+    description:
+      "झारखंड पीसीएस (JPSC) प्रारंभिक परीक्षा के प्रश्न पत्र — सामान्य अध्ययन पेपर-I एवं झारखंड विशेष पेपर-II।",
   },
   hpas: {
     shortName: "HPAS",

@@ -84,6 +84,18 @@ export const EXAM_SEO_MAP: Record<ExamId, ExamSeoAliases> = {
     prelimsTerms: ["Prelims", "Pre", "Preliminary"],
     mainsTerms: ["Mains", "GS"],
   },
+  jpsc: {
+    primary: "JPSC",
+    aliases: [
+      "JPSC",
+      "JPSC CCE",
+      "Jharkhand PCS",
+      "Jharkhand Civil Services",
+      "JPSC PT",
+    ],
+    prelimsTerms: ["Prelims", "PT", "GS-I", "GS-II"],
+    mainsTerms: ["Mains", "GS"],
+  },
   hpas: {
     primary: "HPAS",
     aliases: [

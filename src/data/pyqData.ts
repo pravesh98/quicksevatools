@@ -16,8 +16,10 @@ import bpsc69Mains from "./pyq/bpsc_69_mains.json";
 import bpsc71Prelims from "./pyq/bpsc_71_prelims.json";
 import bpsc70Prelims from "./pyq/bpsc_70_prelims.json";
 import hcs2023Prelims from "./pyq/hcs_2023_prelims.json";
+import wbcs2024Prelims from "./pyq/wbcs_2024_prelims.json";
+import jpsc2025Prelims from "./pyq/jpsc_2025_prelims.json";
 
-export type ExamId = "upsc" | "uppcs" | "bpsc" | "hcs" | "wbcs" | "hpas";
+export type ExamId = "upsc" | "uppcs" | "bpsc" | "hcs" | "wbcs" | "jpsc" | "hpas";
 
 export type PyqTopic =
   | "History & Culture"
@@ -120,10 +122,21 @@ export const EXAMS: ExamMeta[] = [
     fullName: "WBPSC West Bengal Civil Service (Exe.) Prelims",
     commission: "West Bengal Public Service Commission",
     officialPortal: "https://psc.wb.gov.in",
-    officialPapersUrl: "https://psc.wb.gov.in/",
-    latestCycle: "Updated for WBCS 2025–26 Cycle",
+    officialPapersUrl: "https://psc.wb.gov.in/previous_year_question_paper.jsp",
+    latestCycle: "Updated for WBCS 2024–26",
     description:
-      "Topic-wise & year-wise West Bengal PCS (WBCS) Prelims Previous Year Questions covering Indian National Movement, Polity, Geography, Economy, and West Bengal Special.",
+      "Topic-wise & year-wise West Bengal PCS (WBCS) Prelims Previous Year Questions covering English, History, Polity, Economy, Geography, and West Bengal Special.",
+  },
+  {
+    id: "jpsc",
+    shortName: "JPSC",
+    fullName: "JPSC Combined Civil Services PT (GS-I & GS-II)",
+    commission: "Jharkhand Public Service Commission",
+    officialPortal: "https://jpsc.gov.in",
+    officialPapersUrl: "https://jpsc.gov.in/sam_question_paper.php",
+    latestCycle: "Updated for JPSC 2025 PT",
+    description:
+      "Topic-wise & year-wise JPSC Combined Civil Services Prelims Previous Year Questions covering GS Paper-I and Jharkhand-specific GS Paper-II.",
   },
   {
     id: "hpas",
@@ -10275,6 +10288,8 @@ export const PYQ_QUESTIONS: PyqQuestion[] = [
   ...(bpsc71Prelims as unknown as PyqQuestion[]),
   ...(bpsc70Prelims as unknown as PyqQuestion[]),
   ...(hcs2023Prelims as unknown as PyqQuestion[]),
+  ...(wbcs2024Prelims as unknown as PyqQuestion[]),
+  ...(jpsc2025Prelims as unknown as PyqQuestion[]),
 ];
 
 export type MainsPaperType = "GS-I" | "GS-II" | "GS-III" | "GS-IV" | "GS-V" | "GS-VI" | "Essay";
