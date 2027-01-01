@@ -32,14 +32,19 @@ import {
 interface PyqBankClientProps {
   initialExam?: ExamId | "all";
   initialYear?: number | "all";
+  initialPaper?: "all" | "gs1" | "csat";
 }
 
-export function PyqBankClient({ initialExam = "all", initialYear = "all" }: PyqBankClientProps) {
+export function PyqBankClient({
+  initialExam = "all",
+  initialYear = "all",
+  initialPaper = "all",
+}: PyqBankClientProps) {
   const [medium, setMedium] = usePyqMedium();
   const [selectedExam, setSelectedExam] = useState<ExamId | "all">(initialExam);
   const [selectedTopic, setSelectedTopic] = useState<PyqTopic | "all">("all");
   const [selectedYear, setSelectedYear] = useState<number | "all">(initialYear);
-  const [selectedPaper, setSelectedPaper] = useState<"all" | "gs1" | "csat">("all");
+  const [selectedPaper, setSelectedPaper] = useState<"all" | "gs1" | "csat">(initialPaper);
 
   useEffect(() => {
     if (typeof window === "undefined") return;

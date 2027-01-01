@@ -9,6 +9,7 @@ import {
   findExamBySlugOrAlias,
   getAllCanonicalAndAliasParams,
 } from "@/data/civilServicesExams";
+import { generateExamMetadata, getExamH1 } from "@/lib/civilServicesSeo";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
 interface Props {
@@ -25,26 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!exam) return {};
 
   const isAlias = slug !== exam.slug;
-  const canonicalUrl = `${SITE_CONFIG.domain}/civil-services-exams/${exam.slug}/`;
-
-  return {
-    title: exam.seoMetadata.title,
-    description: exam.seoMetadata.description,
-    keywords: exam.seoMetadata.keywords,
-    alternates: { canonical: canonicalUrl },
-    ...(isAlias ? { robots: { index: false, follow: true } } : {}),
-    openGraph: {
-      title: exam.seoMetadata.title,
-      description: exam.seoMetadata.description,
-      url: canonicalUrl,
-      type: "article",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: exam.seoMetadata.title,
-      description: exam.seoMetadata.description,
-    },
-  };
+  const baseMeta = generateExamMetadata(exam);
+  return isAlias ? { ...baseMeta, robots: { index: false, follow: true } } : baseMeta;
 }
 
 export default async function CivilServiceExamPage({ params }: Props) {
@@ -64,10 +47,11 @@ export default async function CivilServiceExamPage({ params }: Props) {
   return (
     <div className="mx-auto max-w-5xl px-3 sm:px-4 py-4 sm:py-6 space-y-6">
       <ExamDirectoryJsonLd
-        name={`${exam.fullName} (${exam.shortName}) Pattern & Syllabus`}
+        name={getExamH1(exam)}
         description={exam.seoMetadata.description}
         path={`/civil-services-exams/${exam.slug}/`}
         lastUpdated={exam.officialSources.lastVerifiedAt}
+        alternateName={exam.aliases}
         breadcrumbs={[
           { name: "Home", path: "/" },
           { name: "Civil Services Exams", path: "/civil-services-exams/" },

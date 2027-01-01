@@ -19,6 +19,7 @@ import {
   type CivilServiceExam,
 } from "@/data/civilServicesExams";
 import { ExamDetailActions } from "@/components/ExamDetailActions";
+import { getExamH1, getExamPyqStages } from "@/lib/civilServicesSeo";
 
 function StatusBadge({ label, variant }: { label: string; variant: string }) {
   const styles: Record<string, string> = {
@@ -106,13 +107,57 @@ export function ExamDetailView({ exam }: { exam: CivilServiceExam }) {
 
         <div className="space-y-1.5">
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            {exam.fullName} ({exam.shortName}) — Exam Pattern &amp; Syllabus
+            {getExamH1(exam)}
           </h1>
           <p className="text-xs sm:text-sm text-slate-600">
             Conducted by <strong>{exam.commission}</strong> • Also known as:{" "}
             <span className="font-semibold text-slate-800">{exam.aliases.join(", ")}</span>
           </p>
         </div>
+
+        <nav
+          aria-label="Exam subpages"
+          className="flex flex-wrap gap-1.5 pt-1 text-xs font-bold no-print"
+        >
+          <Link
+            href={`/civil-services-exams/${exam.slug}/syllabus/`}
+            className="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800"
+          >
+            Syllabus
+          </Link>
+          <Link
+            href={`/civil-services-exams/${exam.slug}/exam-pattern/`}
+            className="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800"
+          >
+            Exam Pattern
+          </Link>
+          <Link
+            href={`/civil-services-exams/${exam.slug}/prelims/`}
+            className="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800"
+          >
+            Prelims
+          </Link>
+          <Link
+            href={`/civil-services-exams/${exam.slug}/mains/`}
+            className="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800"
+          >
+            Mains
+          </Link>
+          <Link
+            href={`/civil-services-exams/${exam.slug}/interview/`}
+            className="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800"
+          >
+            Interview
+          </Link>
+          {getExamPyqStages(exam.slug).length > 0 && (
+            <Link
+              href={`/civil-services-exams/${exam.slug}/pyq/`}
+              className="px-2.5 py-1 rounded-lg border border-teal-200 bg-teal-50 hover:bg-teal-100 text-teal-800"
+            >
+              Previous Year Question Papers (PYQ) →
+            </Link>
+          )}
+        </nav>
 
         {/* Quick Overview Cards */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
@@ -491,20 +536,16 @@ export function ExamDetailView({ exam }: { exam: CivilServiceExam }) {
             >
               UPSC &amp; State PCS Common Syllabus →
             </Link>
-            {exam.slug !== "upsc-cse" && (
+            {exam.slug !== "upsc" && (
               <Link
                 href={`/civil-services-exams/compare/upsc-vs-${
-                  exam.slug === "uppsc-pcs"
+                  exam.slug === "uppsc"
                     ? "uppcs"
-                    : exam.slug === "haryana-hcs"
+                    : exam.slug === "hpsc"
                     ? "hcs"
-                    : exam.slug === "bpsc-cce"
-                    ? "bpsc"
-                    : exam.slug === "jharkhand-jpsc"
-                    ? "jpsc"
-                    : exam.slug === "rajasthan-ras"
+                    : exam.slug === "rpsc"
                     ? "ras"
-                    : "wbcs"
+                    : exam.slug
                 }/`}
                 className="text-teal-700 hover:underline"
               >

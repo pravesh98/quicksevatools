@@ -36,6 +36,7 @@ export interface OfficialSourceInfo {
 
 export interface ExamSeoMetadata {
   title: string;
+  h1?: string;
   description: string;
   keywords: string[];
 }
@@ -111,8 +112,8 @@ export function computeFinalMeritMarks(exam: CivilServiceExam): number {
 export const CIVIL_SERVICES_EXAMS: CivilServiceExam[] = [
   {
     examId: "upsc",
-    slug: "upsc-cse",
-    aliasSlugs: ["ias", "upsc", "cse"],
+    slug: "upsc",
+    aliasSlugs: ["upsc-cse", "ias", "cse"],
     fullName: "Civil Services Examination",
     shortName: "UPSC CSE",
     aliases: ["UPSC CSE", "IAS Exam", "Civil Services Exam", "UPSC Civil Services"],
@@ -318,8 +319,8 @@ export const CIVIL_SERVICES_EXAMS: CivilServiceExam[] = [
   },
   {
     examId: "uppcs",
-    slug: "uppsc-pcs",
-    aliasSlugs: ["uppcs", "uppsc"],
+    slug: "uppsc",
+    aliasSlugs: ["uppsc-pcs", "uppcs"],
     fullName: "UP Combined State/Upper Subordinate Services",
     shortName: "UPPCS",
     aliases: ["UPPCS", "UP PCS", "UPPSC PCS", "UP Civil Services"],
@@ -502,8 +503,8 @@ export const CIVIL_SERVICES_EXAMS: CivilServiceExam[] = [
   },
   {
     examId: "hcs",
-    slug: "haryana-hcs",
-    aliasSlugs: ["hcs", "hpsc"],
+    slug: "hpsc",
+    aliasSlugs: ["haryana-hcs", "hcs"],
     fullName: "Haryana Civil Services",
     shortName: "HCS",
     aliases: ["HCS", "Haryana PCS", "HPSC HCS", "HPSC PCS", "Haryana Civil Services"],
@@ -667,7 +668,7 @@ export const CIVIL_SERVICES_EXAMS: CivilServiceExam[] = [
   {
     examId: "wbcs",
     slug: "wbcs",
-    aliasSlugs: ["wbpcs"],
+    aliasSlugs: ["wbpcs", "wbpsc"],
     fullName: "West Bengal Civil Service",
     shortName: "WBCS",
     aliases: ["WBCS", "WBPCS", "West Bengal Civil Service", "West Bengal PCS"],
@@ -843,8 +844,8 @@ export const CIVIL_SERVICES_EXAMS: CivilServiceExam[] = [
   },
   {
     examId: "jpsc",
-    slug: "jharkhand-jpsc",
-    aliasSlugs: ["jpsc"],
+    slug: "jpsc",
+    aliasSlugs: ["jharkhand-jpsc"],
     fullName: "Jharkhand Combined Civil Services",
     shortName: "JPSC",
     aliases: ["JPSC CCE", "Jharkhand PCS", "Jharkhand Combined Civil Services"],
@@ -1022,8 +1023,8 @@ export const CIVIL_SERVICES_EXAMS: CivilServiceExam[] = [
   },
   {
     examId: "bpsc",
-    slug: "bpsc-cce",
-    aliasSlugs: ["bpsc"],
+    slug: "bpsc",
+    aliasSlugs: ["bpsc-cce"],
     fullName: "Bihar Combined Competitive Examination",
     shortName: "BPSC",
     aliases: ["BPSC CCE", "Bihar PCS", "Bihar Combined Competitive Examination"],
@@ -1171,8 +1172,8 @@ export const CIVIL_SERVICES_EXAMS: CivilServiceExam[] = [
   },
   {
     examId: "ras",
-    slug: "rajasthan-ras",
-    aliasSlugs: ["ras", "rpsc"],
+    slug: "rpsc",
+    aliasSlugs: ["rajasthan-ras", "ras"],
     fullName: "Rajasthan State and Subordinate Services",
     shortName: "RPSC RAS",
     aliases: ["RAS", "RAS Exam", "Rajasthan Administrative Services", "Rajasthan PCS", "RPSC RAS"],

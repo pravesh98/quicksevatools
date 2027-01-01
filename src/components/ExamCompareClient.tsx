@@ -31,7 +31,7 @@ export function ExamCompareClient() {
   };
 
   const compareUpscWith = (stateSlug: string) => {
-    setSelectedSlugs(["upsc-cse", stateSlug]);
+    setSelectedSlugs(["upsc", stateSlug]);
   };
 
   return (

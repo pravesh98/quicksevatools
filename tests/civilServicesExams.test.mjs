@@ -37,13 +37,13 @@ test("All 7 examinations are present with required official metadata", () => {
 
 test("Paper-wise marks, qualifying exclusions, and final merit calculations are exact", () => {
   const expectations = {
-    "upsc-cse": { preTotal: 400, preMerit: 200, mainsWritten: 2350, mainsExcluded: 600, mainsMerit: 1750, interview: 275, finalMerit: 2025 },
-    "uppsc-pcs": { preTotal: 400, preMerit: 200, mainsWritten: 1500, mainsExcluded: 0, mainsMerit: 1500, interview: 100, finalMerit: 1600 },
-    "haryana-hcs": { preTotal: 200, preMerit: 100, mainsWritten: 600, mainsExcluded: 0, mainsMerit: 600, interview: 75, finalMerit: 675 },
-    "wbcs": { preTotal: 200, preMerit: 200, mainsWritten: 1600, mainsExcluded: 0, mainsMerit: 1600, interview: 200, finalMerit: 1800 },
-    "jharkhand-jpsc": { preTotal: 400, preMerit: 400, mainsWritten: 1050, mainsExcluded: 100, mainsMerit: 950, interview: 100, finalMerit: 1050 },
-    "bpsc-cce": { preTotal: 150, preMerit: 150, mainsWritten: 1100, mainsExcluded: 200, mainsMerit: 900, interview: 120, finalMerit: 1020 },
-    "rajasthan-ras": { preTotal: 200, preMerit: 200, mainsWritten: 800, mainsExcluded: 0, mainsMerit: 800, interview: 100, finalMerit: 900 },
+    upsc: { preTotal: 400, preMerit: 200, mainsWritten: 2350, mainsExcluded: 600, mainsMerit: 1750, interview: 275, finalMerit: 2025 },
+    uppsc: { preTotal: 400, preMerit: 200, mainsWritten: 1500, mainsExcluded: 0, mainsMerit: 1500, interview: 100, finalMerit: 1600 },
+    hpsc: { preTotal: 200, preMerit: 100, mainsWritten: 600, mainsExcluded: 0, mainsMerit: 600, interview: 75, finalMerit: 675 },
+    wbcs: { preTotal: 200, preMerit: 200, mainsWritten: 1600, mainsExcluded: 0, mainsMerit: 1600, interview: 200, finalMerit: 1800 },
+    jpsc: { preTotal: 400, preMerit: 400, mainsWritten: 1050, mainsExcluded: 100, mainsMerit: 950, interview: 100, finalMerit: 1050 },
+    bpsc: { preTotal: 150, preMerit: 150, mainsWritten: 1100, mainsExcluded: 200, mainsMerit: 900, interview: 120, finalMerit: 1020 },
+    rpsc: { preTotal: 200, preMerit: 200, mainsWritten: 800, mainsExcluded: 0, mainsMerit: 800, interview: 100, finalMerit: 900 },
   };
 
   for (const [slug, exp] of Object.entries(expectations)) {
@@ -61,17 +61,18 @@ test("Paper-wise marks, qualifying exclusions, and final merit calculations are 
 
 test("All search aliases resolve to their canonical examination slug", () => {
   const aliasCases = [
-    ["ias", "upsc-cse"],
-    ["IAS Exam", "upsc-cse"],
-    ["uppcs", "uppsc-pcs"],
-    ["UP PCS", "uppsc-pcs"],
-    ["hcs", "haryana-hcs"],
-    ["HPSC PCS", "haryana-hcs"],
+    ["ias", "upsc"],
+    ["IAS Exam", "upsc"],
+    ["upsc-cse", "upsc"],
+    ["uppcs", "uppsc"],
+    ["UP PCS", "uppsc"],
+    ["hcs", "hpsc"],
+    ["HPSC PCS", "hpsc"],
     ["wbpcs", "wbcs"],
-    ["jpsc", "jharkhand-jpsc"],
-    ["Bihar PCS", "bpsc-cce"],
-    ["ras", "rajasthan-ras"],
-    ["RPSC RAS", "rajasthan-ras"],
+    ["jpsc", "jpsc"],
+    ["Bihar PCS", "bpsc"],
+    ["ras", "rpsc"],
+    ["RPSC RAS", "rpsc"],
   ];
 
   for (const [alias, expectedSlug] of aliasCases) {
@@ -91,22 +92,26 @@ test("Built static pages exist for all 7 canonical exams, stages, compare, and a
   const requiredPaths = [
     "index.html",
     "compare/index.html",
-    "upsc-cse/index.html",
-    "upsc-cse/prelims/index.html",
-    "upsc-cse/mains/index.html",
-    "upsc-cse/interview/index.html",
-    "uppsc-pcs/index.html",
-    "haryana-hcs/index.html",
+    "common-syllabus/index.html",
+    "upsc/index.html",
+    "upsc/prelims/index.html",
+    "upsc/mains/index.html",
+    "upsc/interview/index.html",
+    "upsc/syllabus/index.html",
+    "upsc/exam-pattern/index.html",
+    "upsc/pyq/index.html",
+    "upsc/pyq/prelims/2025/gs-1/index.html",
+    "upsc/pyq/prelims/2025/csat/index.html",
+    "uppsc/index.html",
+    "hpsc/index.html",
     "wbcs/index.html",
-    "jharkhand-jpsc/index.html",
-    "bpsc-cce/index.html",
-    "rajasthan-ras/index.html",
+    "jpsc/index.html",
+    "bpsc/index.html",
+    "rpsc/index.html",
     "ias/index.html",
     "uppcs/index.html",
     "hcs/index.html",
     "wbpcs/index.html",
-    "jpsc/index.html",
-    "bpsc/index.html",
     "ras/index.html",
   ];
   for (const rel of requiredPaths) {

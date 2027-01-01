@@ -1,0 +1,14 @@
+/civil-services-exams/haryana-hcs /civil-services-exams/hpsc/ 301
+/civil-services-exams/haryana-hcs/* /civil-services-exams/hpsc/:splat 301
+/civil-services-exams/bpsc-cce /civil-services-exams/bpsc/ 301
+/civil-services-exams/bpsc-cce/* /civil-services-exams/bpsc/:splat 301
+/civil-services-exams/upsc-cse /civil-services-exams/upsc/ 301
+/civil-services-exams/upsc-cse/* /civil-services-exams/upsc/:splat 301
+/civil-services-exams/uppsc-pcs /civil-services-exams/uppsc/ 301
+/civil-services-exams/uppsc-pcs/* /civil-services-exams/uppsc/:splat 301
+/civil-services-exams/jharkhand-jpsc /civil-services-exams/jpsc/ 301
+/civil-services-exams/jharkhand-jpsc/* /civil-services-exams/jpsc/:splat 301
+/civil-services-exams/rajasthan-ras /civil-services-exams/rpsc/ 301
+/civil-services-exams/rajasthan-ras/* /civil-services-exams/rpsc/:splat 301
+/civil-services-exams/:exam/previous-year-papers /civil-services-exams/:exam/pyq/ 301
+/civil-services-exams/:exam/previous-year-papers/* /civil-services-exams/:exam/pyq/:splat 301

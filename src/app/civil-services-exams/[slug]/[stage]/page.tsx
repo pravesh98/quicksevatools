@@ -15,7 +15,14 @@ import {
 } from "@/data/civilServicesExams";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
-const STAGES = ["prelims", "mains", "interview"] as const;
+import {
+  generateSyllabusMetadata,
+  generateExamPatternMetadata,
+  generateStageMetadata,
+  getExamPyqStages,
+} from "@/lib/civilServicesSeo";
+
+const STAGES = ["prelims", "mains", "interview", "syllabus", "exam-pattern"] as const;
 type StageSlug = (typeof STAGES)[number];
 
 interface Props {
@@ -37,32 +44,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const exam = CIVIL_SERVICES_EXAMS.find((e) => e.slug === slug);
   if (!exam || !STAGES.includes(stage as StageSlug)) return {};
 
-  const stageTitleMap: Record<StageSlug, string> = {
-    prelims: `${exam.shortName} Prelims Pattern & Syllabus (${computePrelimsTotalMarks(
-      exam
-    )} Marks)`,
-    mains: `${exam.shortName} Mains Papers, Marks & Syllabus (${computeMainsMeritMarks(
-      exam
-    )} Merit Marks)`,
-    interview: `${exam.shortName} ${exam.interviewName} & Final Merit (${computeFinalMeritMarks(
-      exam
-    )} Marks)`,
-  };
-
-  const title = stageTitleMap[stage as StageSlug];
-  const description = `Detailed ${stage} exam pattern, paper-wise marks, qualifying criteria, and syllabus for ${exam.fullName} (${exam.aliases.join(
-    ", "
-  )}).`;
-  const url = `${SITE_CONFIG.domain}/civil-services-exams/${exam.slug}/${stage}/`;
-
-  return {
-    title,
-    description,
-    keywords: [...exam.seoMetadata.keywords, `${exam.shortName.toLowerCase()} ${stage}`],
-    alternates: { canonical: url },
-    openGraph: { title, description, url, type: "article" },
-    twitter: { card: "summary_large_image", title, description },
-  };
+  const st = stage as StageSlug;
+  if (st === "syllabus") return generateSyllabusMetadata(exam);
+  if (st === "exam-pattern") return generateExamPatternMetadata(exam);
+  return generateStageMetadata(exam, st);
 }
 
 export default async function ExamStagePage({ params }: Props) {
@@ -79,15 +64,25 @@ export default async function ExamStagePage({ params }: Props) {
   const finalMerit = computeFinalMeritMarks(exam);
 
   const stageLabel =
-    st === "prelims" ? "Prelims" : st === "mains" ? "Mains" : exam.interviewName;
+    st === "prelims"
+      ? "Prelims"
+      : st === "mains"
+      ? "Mains"
+      : st === "syllabus"
+      ? "Syllabus"
+      : st === "exam-pattern"
+      ? "Exam Pattern"
+      : exam.interviewName;
+  const hasPyq = getExamPyqStages(exam.slug).length > 0;
 
   return (
     <div className="mx-auto max-w-5xl px-3 sm:px-4 py-4 sm:py-6 space-y-6">
       <ExamDirectoryJsonLd
-        name={`${exam.shortName} ${stageLabel} Pattern & Syllabus`}
-        description={`Detailed ${stageLabel} pattern, marks, and syllabus for ${exam.fullName}.`}
+        name={`${exam.shortName} ${stageLabel}`}
+        description={`Detailed ${stageLabel} for ${exam.fullName}.`}
         path={`/civil-services-exams/${exam.slug}/${st}/`}
         lastUpdated={exam.officialSources.lastVerifiedAt}
+        alternateName={exam.aliases}
         breadcrumbs={[
           { name: "Home", path: "/" },
           { name: "Civil Services Exams", path: "/civil-services-exams/" },
@@ -115,9 +110,17 @@ export default async function ExamStagePage({ params }: Props) {
                   : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
               }`}
             >
-              {s}
+              {s.replace("-", " ")}
             </Link>
           ))}
+          {hasPyq && (
+            <Link
+              href={`/civil-services-exams/${exam.slug}/pyq/`}
+              className="px-2.5 py-1 rounded-lg font-bold border bg-teal-50 text-teal-800 border-teal-200 hover:bg-teal-100"
+            >
+              PYQ
+            </Link>
+          )}
         </div>
       </div>
 
@@ -247,6 +250,100 @@ export default async function ExamStagePage({ params }: Props) {
           {exam.interviewNote && (
             <p className="text-xs text-slate-600 leading-relaxed">{exam.interviewNote}</p>
           )}
+        </section>
+      )}
+
+      {st === "syllabus" && (
+        <section className="space-y-5">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+            <h2 className="text-lg font-extrabold text-slate-900">
+              Preliminary Examination Syllabus
+            </h2>
+            <div className="space-y-3">
+              {exam.prelimsSubjects.map((grp) => (
+                <div
+                  key={grp.groupName}
+                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5"
+                >
+                  <h3 className="text-sm font-extrabold text-slate-900">
+                    {grp.groupName} ({grp.subjects.length} Topics)
+                  </h3>
+                  <ul className="mt-2 grid gap-1.5 sm:grid-cols-2 lg:grid-cols-3 text-xs text-slate-700">
+                    {grp.subjects.map((sub) => (
+                      <li key={sub} className="flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-teal-700 shrink-0" />
+                        <span>{sub}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+            <h2 className="text-lg font-extrabold text-slate-900">
+              Mains Paper-Wise Syllabus &amp; Optional Rules
+            </h2>
+            <div className="space-y-2.5">
+              {exam.mainsPapers.map((p) => (
+                <div
+                  key={p.paperCode}
+                  className="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-sm font-bold text-slate-900">
+                      {p.paperCode}: {p.subject}
+                    </h3>
+                    <span className="text-xs font-bold text-teal-800">
+                      {p.marks} Marks • {p.meritStatus}
+                    </span>
+                  </div>
+                  {p.breakdown && (
+                    <p className="text-xs text-slate-600 mt-1">{p.breakdown}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+            <p className="text-xs sm:text-sm text-slate-700">
+              <strong>Optional Subject:</strong> {exam.optionalSubjectNote}
+            </p>
+          </div>
+        </section>
+      )}
+
+      {st === "exam-pattern" && (
+        <section className="space-y-5">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3">
+            <h2 className="text-lg font-extrabold text-slate-900">
+              Selection Stages &amp; Final Merit ({finalMerit} Marks)
+            </h2>
+            <div className="grid gap-3 sm:grid-cols-3 text-xs">
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                <span className="text-slate-500 block">Prelims (Screening)</span>
+                <strong className="text-lg font-extrabold text-slate-900">
+                  {prelimsTotal} Marks ({prelimsMerit} Cutoff)
+                </strong>
+              </div>
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+                <span className="text-slate-500 block">Mains Merit</span>
+                <strong className="text-lg font-extrabold text-slate-900">
+                  {mainsMerit} Marks
+                  {mainsExcluded > 0 ? ` (${mainsExcluded} Qualifying)` : ""}
+                </strong>
+              </div>
+              <div className="rounded-xl bg-teal-50 border border-teal-200 p-3.5">
+                <span className="text-teal-800 block">
+                  {exam.interviewName} + Final Merit
+                </span>
+                <strong className="text-lg font-extrabold text-teal-900">
+                  {exam.interviewMarks} + {mainsMerit} = {finalMerit}
+                </strong>
+              </div>
+            </div>
+            <p className="text-xs text-slate-600">{exam.prelimsQualifyingNote}</p>
+            <p className="text-xs font-semibold text-slate-800">{exam.finalMeritNote}</p>
+          </div>
         </section>
       )}
 

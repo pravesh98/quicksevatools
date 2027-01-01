@@ -25,7 +25,7 @@ interface ComparisonPairConfig {
 const COMPARISON_PAIRS: ComparisonPairConfig[] = [
   {
     pair: "upsc-vs-uppcs",
-    targetSlug: "uppsc-pcs",
+    targetSlug: "uppsc",
     title: "UPSC vs UPPCS Exam Pattern, Mains Papers & Syllabus Comparison",
     h1: "UPSC CSE vs UPPSC PCS (UPPCS) – Exam Pattern & Syllabus Comparison",
     description:
@@ -39,7 +39,7 @@ const COMPARISON_PAIRS: ComparisonPairConfig[] = [
   },
   {
     pair: "upsc-vs-hcs",
-    targetSlug: "haryana-hcs",
+    targetSlug: "hpsc",
     title: "UPSC vs Haryana HCS (HPSC) Exam Pattern & Marks Comparison",
     h1: "UPSC CSE vs Haryana HCS (HPSC) – Exam Pattern & Syllabus Comparison",
     description:
@@ -52,7 +52,7 @@ const COMPARISON_PAIRS: ComparisonPairConfig[] = [
   },
   {
     pair: "upsc-vs-bpsc",
-    targetSlug: "bpsc-cce",
+    targetSlug: "bpsc",
     title: "UPSC vs BPSC CCE Exam Pattern, Mains & Optional Comparison",
     h1: "UPSC CSE vs Bihar BPSC CCE – Exam Pattern & Syllabus Comparison",
     description:
@@ -66,7 +66,7 @@ const COMPARISON_PAIRS: ComparisonPairConfig[] = [
   },
   {
     pair: "upsc-vs-jpsc",
-    targetSlug: "jharkhand-jpsc",
+    targetSlug: "jpsc",
     title: "UPSC vs JPSC CCE Exam Pattern, Prelims GS-II & Mains Comparison",
     h1: "UPSC CSE vs Jharkhand JPSC CCE – Exam Pattern & Syllabus Comparison",
     description:
@@ -79,7 +79,7 @@ const COMPARISON_PAIRS: ComparisonPairConfig[] = [
   },
   {
     pair: "upsc-vs-ras",
-    targetSlug: "rajasthan-ras",
+    targetSlug: "rpsc",
     title: "UPSC vs RPSC RAS Exam Pattern, Mains & Syllabus Comparison",
     h1: "UPSC CSE vs Rajasthan RPSC RAS – Exam Pattern & Syllabus Comparison",
     description:
@@ -149,7 +149,7 @@ export default async function UpscVsStateComparePage({
   const cfg = COMPARISON_PAIRS.find((p) => p.pair === pair);
   if (!cfg) notFound();
 
-  const upsc = CIVIL_SERVICES_EXAMS.find((e) => e.slug === "upsc-cse")!;
+  const upsc = CIVIL_SERVICES_EXAMS.find((e) => e.slug === "upsc")!;
   const stateExam = CIVIL_SERVICES_EXAMS.find((e) => e.slug === cfg.targetSlug)!;
 
   const upscPrelims = computePrelimsTotalMarks(upsc);

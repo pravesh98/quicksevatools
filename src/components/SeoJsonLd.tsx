@@ -115,30 +115,63 @@ export function ExamDirectoryJsonLd({
   description,
   path,
   lastUpdated,
+  alternateName,
   breadcrumbs,
   faqs,
+  collectionItems,
+  digitalDocument,
 }: {
   name: string;
   description: string;
   path: string;
   lastUpdated?: string;
+  alternateName?: string[];
   breadcrumbs: Array<{ name: string; path: string }>;
   faqs?: Array<{ q: string; a: string }>;
+  collectionItems?: Array<{ name: string; path: string }>;
+  digitalDocument?: { name: string; description: string; year: number; language: string };
 }) {
   const url = `${SITE_CONFIG.domain}${path}`;
   const webPageLd = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": collectionItems ? "CollectionPage" : "WebPage",
     name,
     url,
     description,
+    ...(alternateName && alternateName.length > 0 ? { alternateName } : {}),
     ...(lastUpdated ? { dateModified: lastUpdated } : {}),
     isPartOf: {
       "@type": "WebSite",
       name: SITE_CONFIG.name,
       url: SITE_CONFIG.domain,
     },
+    ...(collectionItems && collectionItems.length > 0
+      ? {
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: collectionItems.map((item, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              name: item.name,
+              url: `${SITE_CONFIG.domain}${item.path}`,
+            })),
+          },
+        }
+      : {}),
   };
+
+  const documentLd = digitalDocument
+    ? {
+        "@context": "https://schema.org",
+        "@type": "DigitalDocument",
+        name: digitalDocument.name,
+        description: digitalDocument.description,
+        url,
+        inLanguage: digitalDocument.language,
+        datePublished: String(digitalDocument.year),
+        encodingFormat: "text/html",
+      }
+    : null;
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -177,6 +210,12 @@ export function ExamDirectoryJsonLd({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
+      {documentLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(documentLd) }}
+        />
+      )}
       {faqLd && (
         <script
           type="application/ld+json"

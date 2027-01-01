@@ -239,7 +239,7 @@ export default function CommonSyllabusPage() {
           Additional Preparation Needed After UPSC for Each State PCS
         </h2>
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {CIVIL_SERVICES_EXAMS.filter((e) => e.slug !== "upsc-cse").map((exam) => (
+          {CIVIL_SERVICES_EXAMS.filter((e) => e.slug !== "upsc").map((exam) => (
             <div
               key={exam.slug}
               className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2"
@@ -263,17 +263,13 @@ export default function CommonSyllabusPage() {
                 </Link>
                 <Link
                   href={`/civil-services-exams/compare/upsc-vs-${
-                    exam.slug === "uppsc-pcs"
+                    exam.slug === "uppsc"
                       ? "uppcs"
-                      : exam.slug === "haryana-hcs"
+                      : exam.slug === "hpsc"
                       ? "hcs"
-                      : exam.slug === "bpsc-cce"
-                      ? "bpsc"
-                      : exam.slug === "jharkhand-jpsc"
-                      ? "jpsc"
-                      : exam.slug === "rajasthan-ras"
+                      : exam.slug === "rpsc"
                       ? "ras"
-                      : "wbcs"
+                      : exam.slug
                   }/`}
                   className="text-slate-700 hover:underline"
                 >
