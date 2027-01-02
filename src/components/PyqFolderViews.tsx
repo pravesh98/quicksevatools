@@ -293,33 +293,46 @@ export function PyqExamFoldersGrid() {
 
 export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
   const [query, setQuery] = useState("");
-  const [stageFilter, setStageFilter] = useState<"all" | "prelims" | "mains">("all");
+  const [stageFilter, setStageFilter] = useState<"all" | "prelims" | "mains" | "optional">("all");
   const [prelimsPaperFilter, setPrelimsPaperFilter] = useState<"all" | "gs1" | "csat">("all");
   const [yearFilter, setYearFilter] = useState<number | "all">("all");
   const [mainsPaperFilter, setMainsPaperFilter] = useState<MainsPaperType | "all">("all");
+  const [optionalPaperFilter, setOptionalPaperFilter] = useState<MainsPaperType | "all">("all");
   const [medium, setMedium] = usePyqMedium();
   const isHi = medium === "hi";
   const exam = EXAMS.find((e) => e.id === examId);
   if (!exam) return null;
 
+  const isOptionalPaper = (paperName: MainsPaperType) =>
+    paperName === "PSIR-I" || paperName === "PSIR-II";
+
   const examQuestions = PYQ_QUESTIONS.filter((q) => q.examId === exam.id);
   const years = Array.from(new Set(examQuestions.map((q) => q.year)))
     .filter((yr) => examQuestions.filter((q) => q.year === yr).length >= 5)
     .sort((a, b) => b - a);
-  const examMains = MAINS_QUESTIONS.filter((q) => q.examId === exam.id);
+  const examMainsAll = MAINS_QUESTIONS.filter((q) => q.examId === exam.id);
+  const examMains = examMainsAll.filter((q) => !isOptionalPaper(q.paper));
+  const examOptionals = examMainsAll.filter((q) => isOptionalPaper(q.paper));
+
   const mainsYears = Array.from(new Set(examMains.map((q) => q.year)))
     .filter((yr) => examMains.filter((q) => q.year === yr).length >= 5)
     .sort((a, b) => b - a);
+  const optionalYears = Array.from(new Set(examOptionals.map((q) => q.year)))
+    .filter((yr) => examOptionals.filter((q) => q.year === yr).length >= 5)
+    .sort((a, b) => b - a);
 
-  const allExamYears = Array.from(new Set([...years, ...mainsYears])).sort((a, b) => b - a);
+  const allExamYears = Array.from(new Set([...years, ...mainsYears, ...optionalYears])).sort((a, b) => b - a);
 
   const MAINS_ORDER: MainsPaperType[] = ["GS-I", "GS-II", "GS-III", "GS-IV", "GS-V", "GS-VI", "Essay", "PSIR-I", "PSIR-II"];
   const availableMainsPapers = Array.from(new Set(examMains.map((q) => q.paper))).sort(
     (a, b) => MAINS_ORDER.indexOf(a) - MAINS_ORDER.indexOf(b)
   );
+  const availableOptionalPapers = Array.from(new Set(examOptionals.map((q) => q.paper))).sort(
+    (a, b) => MAINS_ORDER.indexOf(a) - MAINS_ORDER.indexOf(b)
+  );
 
   const filteredPrelimsYears =
-    stageFilter === "mains"
+    stageFilter === "mains" || stageFilter === "optional"
       ? []
       : years.filter((yr) => {
           if (yearFilter !== "all" && yr !== yearFilter) return false;
@@ -342,7 +355,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
         });
 
   const filteredMainsCards =
-    stageFilter === "prelims"
+    stageFilter === "prelims" || stageFilter === "optional"
       ? []
       : mainsYears.flatMap((yr) => {
           if (yearFilter !== "all" && yr !== yearFilter) return [];
@@ -367,6 +380,32 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
             }));
         });
 
+  const filteredOptionalCards =
+    stageFilter === "prelims" || stageFilter === "mains"
+      ? []
+      : optionalYears.flatMap((yr) => {
+          if (yearFilter !== "all" && yr !== yearFilter) return [];
+          const yearOptionals = examOptionals.filter((q) => q.year === yr);
+          const papers = Array.from(new Set(yearOptionals.map((q) => q.paper)));
+          return papers
+            .filter((paperName) => {
+              if (optionalPaperFilter !== "all" && paperName !== optionalPaperFilter) return false;
+              const paperQs = yearOptionals.filter((q) => q.paper === paperName);
+              if (paperQs.length < 5) return false;
+              const topics = Array.from(new Set(paperQs.map((q) => q.topic))).join(" ");
+              return matchesSmartQuery(
+                `${exam.shortName} ${yr} optional mains ${paperName} ${topics}`,
+                query
+              );
+            })
+            .map((paperName) => ({
+              yr,
+              paperName,
+              paperQs: yearOptionals.filter((q) => q.paper === paperName),
+              paperSlug: mainsPaperToSlug(paperName),
+            }));
+        });
+
   return (
     <div className="space-y-3 sm:space-y-5">
       <div className="flex items-center justify-between gap-2">
@@ -387,19 +426,22 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
           <h1 className="text-lg sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
             {exam.shortName} Papers{" "}
             <span className="text-slate-500 font-bold text-sm sm:text-xl">
-              (Prelims &amp; Mains)
+              {optionalYears.length > 0 ? "(Prelims, Mains & Optional)" : "(Prelims & Mains)"}
             </span>
           </h1>
         </div>
 
         <div className="space-y-2 pt-0.5">
-          {/* 1. Stage Filter: All Papers, Prelims, Mains */}
-          <div className="grid grid-cols-3 sm:inline-flex gap-1.5 sm:gap-2 rounded-xl bg-slate-100/80 p-1 sm:bg-transparent sm:p-0">
+          {/* 1. Stage Filter: All Papers, Prelims, Mains, Optional */}
+          <div className={`grid ${optionalYears.length > 0 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"} sm:inline-flex gap-1.5 sm:gap-2 rounded-xl bg-slate-100/80 p-1 sm:bg-transparent sm:p-0`}>
             {(
               [
                 { id: "all", label: isHi ? "सभी पेपर" : "All Papers" },
                 { id: "prelims", label: `${isHi ? "प्रारंभिक" : "Prelims"} (${years.length})` },
                 { id: "mains", label: `${isHi ? "मुख्य" : "Mains"} (${mainsYears.length})` },
+                ...(optionalYears.length > 0
+                  ? [{ id: "optional" as const, label: `${isHi ? "वैकल्पिक" : "Optional"} (${optionalYears.length})` }]
+                  : []),
               ] as const
             ).map((tab) => (
               <button
@@ -407,8 +449,18 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                 type="button"
                 onClick={() => {
                   setStageFilter(tab.id);
-                  if (tab.id === "prelims") setMainsPaperFilter("all");
-                  if (tab.id === "mains") setPrelimsPaperFilter("all");
+                  if (tab.id === "prelims") {
+                    setMainsPaperFilter("all");
+                    setOptionalPaperFilter("all");
+                  }
+                  if (tab.id === "mains") {
+                    setPrelimsPaperFilter("all");
+                    setOptionalPaperFilter("all");
+                  }
+                  if (tab.id === "optional") {
+                    setPrelimsPaperFilter("all");
+                    setMainsPaperFilter("all");
+                  }
                 }}
                 className={`min-h-[36px] px-2 sm:px-3.5 py-1.5 rounded-lg sm:rounded-full text-[11px] sm:text-xs font-bold sm:border transition-colors cursor-pointer truncate ${
                   stageFilter === tab.id
@@ -469,6 +521,36 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
                     mainsPaperFilter === p
                       ? "bg-indigo-700 text-white border-indigo-700"
                       : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-indigo-50"
+                  }`}
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {stageFilter === "optional" && availableOptionalPapers.length > 1 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setOptionalPaperFilter("all")}
+                className={`shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
+                  optionalPaperFilter === "all"
+                    ? "bg-purple-700 text-white border-purple-700"
+                    : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-purple-50"
+                }`}
+              >
+                All
+              </button>
+              {availableOptionalPapers.map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => setOptionalPaperFilter(p)}
+                  className={`shrink-0 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold border transition-colors cursor-pointer ${
+                    optionalPaperFilter === p
+                      ? "bg-purple-700 text-white border-purple-700"
+                      : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-purple-50"
                   }`}
                 >
                   {p}
@@ -606,7 +688,42 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
         </div>
       )}
 
-      {filteredPrelimsYears.length === 0 && filteredMainsCards.length === 0 && (
+      {/* Optional Question Papers (Separate Card per Paper: PSIR-I, PSIR-II, etc.) */}
+      {filteredOptionalCards.length > 0 && (
+        <div className="space-y-3 pt-2">
+          <h2 className="text-sm font-extrabold uppercase tracking-wider text-slate-700">
+            Optional Question Papers ({filteredOptionalCards.length})
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {filteredOptionalCards.map(({ yr, paperName, paperQs, paperSlug }) => (
+              <Link
+                key={`optional-${yr}-${paperSlug}`}
+                href={`/pyq/${exam.id}/mains/${yr}/${paperSlug}/`}
+                className="group rounded-2xl border border-purple-200/80 bg-white hover:border-purple-400 hover:shadow-md p-4 sm:p-5 shadow-xs transition-all flex flex-col justify-between gap-2.5"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="shrink-0 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-purple-700 text-white text-[11px] font-bold">
+                      {yr} • {paperName}
+                    </span>
+                    <span className="text-[11px] font-semibold text-purple-700 shrink-0">Optional</span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-purple-700 transition-colors">
+                    {yr} Optional {paperName}
+                  </h3>
+                  <p className="text-xs text-slate-500">
+                    {paperQs.length > 0
+                      ? `${paperQs.length} ${paperQs.length === 1 ? "Question" : "Questions"}`
+                      : `Official ${exam.shortName} ${yr} Optional ${paperName} PDF`}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {filteredPrelimsYears.length === 0 && filteredMainsCards.length === 0 && filteredOptionalCards.length === 0 && (
         <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center space-y-2">
           <p className="text-sm font-bold text-slate-900">No matching papers for this selection</p>
           <button
@@ -617,6 +734,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
               setPrelimsPaperFilter("all");
               setYearFilter("all");
               setMainsPaperFilter("all");
+              setOptionalPaperFilter("all");
             }}
             className="text-xs font-bold text-teal-700 hover:underline"
           >
