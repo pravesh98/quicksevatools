@@ -23,6 +23,9 @@ import wbcs2018Prelims from "./pyq/wbcs_2018_prelims.json";
 import wbcs2017Prelims from "./pyq/wbcs_2017_prelims.json";
 import bpsc69Prelims from "./pyq/bpsc_69_prelims.json";
 import jpsc2025Prelims from "./pyq/jpsc_2025_prelims.json";
+import jpsc2023Prelims from "./pyq/jpsc_2023_prelims.json";
+import jpsc2021Prelims from "./pyq/jpsc_2021_prelims.json";
+import jpsc2016Prelims from "./pyq/jpsc_2016_prelims.json";
 
 export type ExamId = "upsc" | "uppcs" | "bpsc" | "hcs" | "wbcs" | "jpsc" | "hpas";
 
@@ -10300,6 +10303,9 @@ export const PYQ_QUESTIONS: PyqQuestion[] = [
   ...(wbcs2017Prelims as unknown as PyqQuestion[]),
   ...(bpsc69Prelims as unknown as PyqQuestion[]),
   ...(jpsc2025Prelims as unknown as PyqQuestion[]),
+  ...(jpsc2023Prelims as unknown as PyqQuestion[]),
+  ...(jpsc2021Prelims as unknown as PyqQuestion[]),
+  ...(jpsc2016Prelims as unknown as PyqQuestion[]),
 ];
 
 export type MainsPaperType = "GS-I" | "GS-II" | "GS-III" | "GS-IV" | "GS-V" | "GS-VI" | "Essay";
