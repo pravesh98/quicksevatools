@@ -23,7 +23,7 @@ export const EXAM_SLUG_TO_PYQ_ID: Record<string, ExamId | null> = {
   bpsc: "bpsc",
   jpsc: "jpsc",
   wbcs: "wbcs",
-  rpsc: null,
+  rpsc: "rpsc",
 };
 
 export interface PyqPaperEntry {

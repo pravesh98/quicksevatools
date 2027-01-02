@@ -313,7 +313,7 @@ export function ExamYearsFolderView({ examId }: { examId: ExamId }) {
 
   const allExamYears = Array.from(new Set([...years, ...mainsYears])).sort((a, b) => b - a);
 
-  const MAINS_ORDER: MainsPaperType[] = ["GS-I", "GS-II", "GS-III", "GS-IV", "GS-V", "GS-VI", "Essay"];
+  const MAINS_ORDER: MainsPaperType[] = ["GS-I", "GS-II", "GS-III", "GS-IV", "GS-V", "GS-VI", "Essay", "PSIR-I", "PSIR-II"];
   const availableMainsPapers = Array.from(new Set(examMains.map((q) => q.paper))).sort(
     (a, b) => MAINS_ORDER.indexOf(a) - MAINS_ORDER.indexOf(b)
   );

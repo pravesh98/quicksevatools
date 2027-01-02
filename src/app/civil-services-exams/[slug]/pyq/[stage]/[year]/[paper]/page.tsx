@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/AdSlot";
-import { ExamDirectoryJsonLd } from "@/components/SeoJsonLd";
+import { ExamDirectoryJsonLd, PyqQuestionsJsonLd } from "@/components/SeoJsonLd";
 import { PyqBankClient } from "@/components/PyqBankClient";
 import { MainsPaperClient } from "@/components/MainsPaperClient";
 import { CIVIL_SERVICES_EXAMS } from "@/data/civilServicesExams";
-import type { MainsPaperType } from "@/data/pyqData";
+import {
+  PYQ_QUESTIONS,
+  MAINS_QUESTIONS,
+  type MainsPaperType,
+} from "@/data/pyqData";
 import {
   generatePaperPyqMetadata,
   getExamPyqStages,
@@ -71,8 +75,35 @@ export default async function ExamIndividualPaperPyqPage({
   );
   const siblingPapers = yearPapers.filter((p) => p.paperSlug !== entry.paperSlug);
 
+  const seoQuestions =
+    st === "prelims"
+      ? PYQ_QUESTIONS.filter((q) => {
+          if (q.examId !== pyqExamId || q.year !== yr) return false;
+          if (entry.paperSlug === "csat") return q.paper.toLowerCase().includes("csat");
+          if (entry.paperSlug === "gs-2")
+            return !q.paper.toLowerCase().includes("csat") && q.paper.toLowerCase().includes("paper-ii");
+          return !q.paper.toLowerCase().includes("csat") && !q.paper.toLowerCase().includes("paper-ii");
+        }).map((q) => ({
+          question: q.question,
+          answerText:
+            q.answerIndex !== null && q.answerIndex !== undefined
+              ? `(${String.fromCharCode(65 + q.answerIndex)}) ${q.options[q.answerIndex]}. ${q.explanation}`
+              : q.explanation,
+        }))
+      : MAINS_QUESTIONS.filter(
+          (q) => q.examId === pyqExamId && q.year === yr && q.paper === entry.paperName
+        ).map((q) => ({
+          question: q.question,
+          answerText: q.approachHint,
+        }));
+
   return (
     <div className="mx-auto max-w-5xl px-3 sm:px-4 py-4 sm:py-6 space-y-5">
+      <PyqQuestionsJsonLd
+        paperName={`${exam.shortName} ${stageLabel} ${yr} ${entry.paperName}`}
+        path={`/civil-services-exams/${exam.slug}/pyq/${st}/${yr}/${entry.paperSlug}/`}
+        questions={seoQuestions}
+      />
       <ExamDirectoryJsonLd
         name={`${exam.shortName} ${stageLabel} ${yr} ${entry.paperName}`}
         description={`${exam.fullName} ${stageLabel} ${yr} ${entry.paperName} question paper (${entry.questionCount} questions).`}

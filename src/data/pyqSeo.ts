@@ -96,6 +96,20 @@ export const EXAM_SEO_MAP: Record<ExamId, ExamSeoAliases> = {
     prelimsTerms: ["Prelims", "PT", "GS-I", "GS-II"],
     mainsTerms: ["Mains", "GS"],
   },
+  rpsc: {
+    primary: "RPSC RAS",
+    aliases: [
+      "RPSC",
+      "RAS",
+      "RAS RTS",
+      "Rajasthan RAS",
+      "Rajasthan PCS",
+      "Rajasthan Civil Services",
+      "RPSC RAS",
+    ],
+    prelimsTerms: ["Prelims", "Pre", "GK & GS"],
+    mainsTerms: ["Mains", "GS"],
+  },
   hpas: {
     primary: "HPAS",
     aliases: [

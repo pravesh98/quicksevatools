@@ -26,8 +26,30 @@ import jpsc2025Prelims from "./pyq/jpsc_2025_prelims.json";
 import jpsc2023Prelims from "./pyq/jpsc_2023_prelims.json";
 import jpsc2021Prelims from "./pyq/jpsc_2021_prelims.json";
 import jpsc2016Prelims from "./pyq/jpsc_2016_prelims.json";
+import jpsc2014Prelims from "./pyq/jpsc_2014_prelims.json";
+import wbcs2016Prelims from "./pyq/wbcs_2016_prelims.json";
+import wbcs2015Prelims from "./pyq/wbcs_2015_prelims.json";
+import hcs2023Csat from "./pyq/hcs_2023_csat.json";
+import hcs2023Mains from "./pyq/hcs_2023_mains.json";
+import uppcs2023Prelims from "./pyq/uppcs_2023_prelims.json";
+import uppcs2025Prelims from "./pyq/uppcs_2025_prelims.json";
+import uppcs2024Prelims from "./pyq/uppcs_2024_prelims.json";
+import uppcs2022Prelims from "./pyq/uppcs_2022_prelims.json";
+import uppcs2021Prelims from "./pyq/uppcs_2021_prelims.json";
+import uppcs2017Prelims from "./pyq/uppcs_2017_prelims.json";
+import uppcs2025Mains from "./pyq/uppcs_2025_mains.json";
+import hcs2026Prelims from "./pyq/hcs_2026_prelims.json";
+import hcs2024Prelims from "./pyq/hcs_2024_prelims.json";
+import hcs2022Prelims from "./pyq/hcs_2022_prelims.json";
+import hcs2021Csat from "./pyq/hcs_2021_csat.json";
+import rpsc2024Prelims from "./pyq/rpsc_2024_prelims.json";
+import rpsc2023Prelims from "./pyq/rpsc_2023_prelims.json";
+import rpsc2021Prelims from "./pyq/rpsc_2021_prelims.json";
+import rpsc2018Prelims from "./pyq/rpsc_2018_prelims.json";
+import rpsc2016Prelims from "./pyq/rpsc_2016_prelims.json";
+import upscPsirMains from "./pyq/upsc_psir_mains.json";
 
-export type ExamId = "upsc" | "uppcs" | "bpsc" | "hcs" | "wbcs" | "jpsc" | "hpas";
+export type ExamId = "upsc" | "uppcs" | "bpsc" | "hcs" | "wbcs" | "jpsc" | "rpsc" | "hpas";
 
 export type PyqTopic =
   | "History & Culture"
@@ -145,6 +167,17 @@ export const EXAMS: ExamMeta[] = [
     latestCycle: "Updated for JPSC 2025 PT",
     description:
       "Topic-wise & year-wise JPSC Combined Civil Services Prelims Previous Year Questions covering GS Paper-I and Jharkhand-specific GS Paper-II.",
+  },
+  {
+    id: "rpsc",
+    shortName: "RPSC RAS",
+    fullName: "RPSC Rajasthan RAS Prelims & Mains",
+    commission: "Rajasthan Public Service Commission",
+    officialPortal: "https://rpsc.rajasthan.gov.in",
+    officialPapersUrl: "https://rpsc.rajasthan.gov.in/questionpapers",
+    latestCycle: "Updated for RAS 2024",
+    description:
+      "Year-wise RPSC RAS (Rajasthan Administrative Service) Prelims General Knowledge & General Science Previous Year Questions.",
   },
   {
     id: "hpas",
@@ -10306,9 +10339,28 @@ export const PYQ_QUESTIONS: PyqQuestion[] = [
   ...(jpsc2023Prelims as unknown as PyqQuestion[]),
   ...(jpsc2021Prelims as unknown as PyqQuestion[]),
   ...(jpsc2016Prelims as unknown as PyqQuestion[]),
+  ...(jpsc2014Prelims as unknown as PyqQuestion[]),
+  ...(wbcs2016Prelims as unknown as PyqQuestion[]),
+  ...(wbcs2015Prelims as unknown as PyqQuestion[]),
+  ...(hcs2023Csat as unknown as PyqQuestion[]),
+  ...(uppcs2023Prelims as unknown as PyqQuestion[]),
+  ...(uppcs2025Prelims as unknown as PyqQuestion[]),
+  ...(uppcs2024Prelims as unknown as PyqQuestion[]),
+  ...(uppcs2022Prelims as unknown as PyqQuestion[]),
+  ...(uppcs2021Prelims as unknown as PyqQuestion[]),
+  ...(uppcs2017Prelims as unknown as PyqQuestion[]),
+  ...(hcs2026Prelims as unknown as PyqQuestion[]),
+  ...(hcs2024Prelims as unknown as PyqQuestion[]),
+  ...(hcs2022Prelims as unknown as PyqQuestion[]),
+  ...(hcs2021Csat as unknown as PyqQuestion[]),
+  ...(rpsc2024Prelims as unknown as PyqQuestion[]),
+  ...(rpsc2023Prelims as unknown as PyqQuestion[]),
+  ...(rpsc2021Prelims as unknown as PyqQuestion[]),
+  ...(rpsc2018Prelims as unknown as PyqQuestion[]),
+  ...(rpsc2016Prelims as unknown as PyqQuestion[]),
 ];
 
-export type MainsPaperType = "GS-I" | "GS-II" | "GS-III" | "GS-IV" | "GS-V" | "GS-VI" | "Essay";
+export type MainsPaperType = "GS-I" | "GS-II" | "GS-III" | "GS-IV" | "GS-V" | "GS-VI" | "Essay" | "PSIR-I" | "PSIR-II";
 
 export const MAINS_PAPER_SLUGS: Record<MainsPaperType, string> = {
   "GS-I": "gs-1",
@@ -10318,6 +10370,8 @@ export const MAINS_PAPER_SLUGS: Record<MainsPaperType, string> = {
   "GS-V": "gs-5",
   "GS-VI": "gs-6",
   Essay: "essay",
+  "PSIR-I": "psir-1",
+  "PSIR-II": "psir-2",
 };
 
 export function mainsPaperToSlug(paper: MainsPaperType): string {
@@ -22820,4 +22874,7 @@ export const MAINS_QUESTIONS: MainsQuestion[] = [
   ...(uppcs2023Mains as unknown as MainsQuestion[]),
   ...(bpsc70Mains as unknown as MainsQuestion[]),
   ...(bpsc69Mains as unknown as MainsQuestion[]),
+  ...(hcs2023Mains as unknown as MainsQuestion[]),
+  ...(uppcs2025Mains as unknown as MainsQuestion[]),
+  ...(upscPsirMains as unknown as MainsQuestion[]),
 ];

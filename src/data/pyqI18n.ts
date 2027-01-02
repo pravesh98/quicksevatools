@@ -119,6 +119,13 @@ export const EXAM_HI_META: Record<
     description:
       "झारखंड पीसीएस (JPSC) प्रारंभिक परीक्षा के प्रश्न पत्र — सामान्य अध्ययन पेपर-I एवं झारखंड विशेष पेपर-II।",
   },
+  rpsc: {
+    shortName: "RPSC RAS",
+    fullName: "आरपीएससी राजस्थान प्रशासनिक सेवा (RPSC RAS)",
+    latestCycle: "RAS 2024 चक्र तक अद्यतन",
+    description:
+      "राजस्थान पीसीएस (RPSC RAS) प्रारंभिक एवं मुख्य परीक्षा के प्रश्न पत्र — सामान्य ज्ञान व सामान्य विज्ञान सहित।",
+  },
   hpas: {
     shortName: "HPAS",
     fullName: "एचपीपीएससी हिमाचल प्रदेश प्रशासनिक सेवा (HPAS)",
